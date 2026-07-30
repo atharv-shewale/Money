@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Internal Server Error — MAISON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .error-page-container {
+      min-height: calc(100vh - 80px); /* minus nav */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--space-8);
+    }
+    
+    .error-code {
+      font-size: 8rem;
+      line-height: 1;
+      font-family: var(--font-serif);
+      font-weight: 300;
+      color: var(--color-ink-tertiary);
+      margin-bottom: var(--space-6);
+    }
+    
+    .error-title {
+      font-size: var(--text-3xl);
+      font-family: var(--font-serif);
+      margin-bottom: var(--space-4);
+    }
+    
+    .error-desc {
+      color: var(--color-ink-secondary);
+      max-width: 400px;
+      margin: 0 auto var(--space-8);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav (Simplified for error page) -->
+<header class="site-header">
+<nav id="main-nav" class="nav">
+  <div class="container-wide nav-inner" style="justify-content: center;">
+    <a href="index.html" class="nav-logo">MAISON</a>
+  </div>
+</nav>
+</header>
+
+<main class="main-content">
+
+  <div class="container-wide" style="padding-top: var(--space-4); margin-bottom: calc(var(--space-4) * -1);">
+    <button class="global-back-btn" onclick="window.history.back()" aria-label="Go back">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
+        <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      <span>Back</span>
+    </button>
+  </div>
+
+  <section class="error-section fade-up">
+    <div class="error-content text-center">
+      <h1 class="error-code font-serif">500</h1>
+      <h2 class="text-2xl mt-4 mb-2">Internal Server Error</h2>
+      <p class="text-ink-secondary mb-8">Something went wrong on our end. Please try again later or contact support if the issue persists.</p>
+      
+      <div style="display: flex; gap: var(--space-4); justify-content: center; flex-wrap: wrap;">
+        <button onclick="window.location.reload()" class="btn btn-primary">Refresh Page</button>
+        <a href="index.html" class="btn btn-outline">Return Home</a>
+        <a href="contact.html" class="btn btn-outline">Contact Support</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>

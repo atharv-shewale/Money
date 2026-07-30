@@ -70,6 +70,7 @@
 <body>
 
 <!-- Nav -->
+<header class="site-header">
 <nav id="main-nav" class="nav">
   <div class="container-wide nav-inner">
     <button id="nav-mobile-btn" class="nav-mobile-btn nav-action-btn" aria-label="Menu">
@@ -91,8 +92,19 @@
     </div>
   </div>
 </nav>
+</header>
 
 <main class="main-content">
+
+  <div class="container-wide" style="padding-top: var(--space-4); margin-bottom: calc(var(--space-4) * -1);">
+    <button class="global-back-btn" onclick="window.history.back()" aria-label="Go back">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
+        <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      <span>Back</span>
+    </button>
+  </div>
+
   <div class="blog-header">
     <div class="container text-center">
       <h1 class="text-4xl font-serif">The Editorial</h1>
@@ -102,7 +114,7 @@
 
   <div class="container-wide">
     <div class="blog-grid">
-      <a href="#" class="blog-card fade-up">
+      <a href="brand-story.html" class="blog-card fade-up">
         <div class="blog-card-img-wrap">
           <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1000&q=80" alt="Autumn Tailoring" class="blog-card-img" loading="lazy">
         </div>
@@ -111,7 +123,7 @@
         <p class="blog-card-excerpt">Soft shoulders, relaxed fits, and the fabrics that bridge the gap between summer and winter.</p>
       </a>
       
-      <a href="#" class="blog-card fade-up" style="animation-delay: 0.1s">
+      <a href="brand-story.html" class="blog-card fade-up" style="animation-delay: 0.1s">
         <div class="blog-card-img-wrap">
           <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=1000&q=80" alt="Cashmere Sourcing" class="blog-card-img" loading="lazy">
         </div>
@@ -120,7 +132,7 @@
         <p class="blog-card-excerpt">A journey to Inner Mongolia to understand the origin of our most luxurious knitwear.</p>
       </a>
       
-      <a href="#" class="blog-card fade-up" style="animation-delay: 0.2s">
+      <a href="brand-story.html" class="blog-card fade-up" style="animation-delay: 0.2s">
         <div class="blog-card-img-wrap">
           <img src="https://images.unsplash.com/photo-1550639525-c97d455acf70?w=1000&q=80" alt="Minimalist Wardrobe" class="blog-card-img" loading="lazy">
         </div>
@@ -129,7 +141,7 @@
         <p class="blog-card-excerpt">The 10 essential pieces every modern woman needs to create endless combinations.</p>
       </a>
       
-      <a href="#" class="blog-card fade-up" style="animation-delay: 0.3s">
+      <a href="brand-story.html" class="blog-card fade-up" style="animation-delay: 0.3s">
         <div class="blog-card-img-wrap">
           <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=1000&q=80" alt="Interior Design" class="blog-card-img" loading="lazy">
         </div>

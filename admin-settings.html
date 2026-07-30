@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/admin-design-system.css">
+  <script src="js/admin-core.js" defer></script>
+</head>
+<body class="admin-body">
+
+<aside class="admin-sidebar">
+  <div class="admin-logo">
+    <span style="font-family: var(--font-serif); font-weight: 600;">MAISON</span>
+  </div>
+  <nav class="admin-nav">
+    <div class="admin-nav-group">
+      <div class="admin-nav-group-title">Overview</div>
+      <a href="admin-dashboard.html" class="admin-nav-item"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Dashboard</a>
+      <a href="admin-analytics.html" class="admin-nav-item"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>Analytics</a>
+    </div>
+    
+    <div class="admin-nav-group" style="margin-top: auto; padding-top: 50px;">
+      <a href="admin-settings.html" class="admin-nav-item active">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Settings
+      </a>
+    </div>
+  </nav>
+</aside>
+
+<main class="admin-main">
+  <header class="admin-header">
+    <div class="admin-header-title">
+      <button id="admin-sidebar-toggle" style="background:none;border:none;cursor:pointer;display:none;padding:0;margin-right:16px;">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      Settings
+    </div>
+    <div class="admin-header-actions">
+      <button class="btn btn-primary" style="padding: var(--space-2) var(--space-4); font-size: var(--text-sm);" onclick="window.showAdminToast('Settings saved successfully', 'success')">Save Changes</button>
+    </div>
+  </header>
+  
+  <div class="admin-content admin-tabs-container" style="display: flex; gap: var(--space-8); align-items: flex-start;">
+    
+    <!-- Settings Sidebar -->
+    <div style="width: 250px; flex-shrink: 0;">
+      <div class="admin-tabs" style="flex-direction: column; border-bottom: none; gap: var(--space-2);">
+        <div class="admin-tab active" data-target="#set-general" style="border-bottom: none; border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); text-align: left; width: 100%;">General</div>
+        <div class="admin-tab" data-target="#set-staff" style="border-bottom: none; border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); text-align: left; width: 100%;">Staff & Permissions</div>
+        <div class="admin-tab" data-target="#set-shipping" style="border-bottom: none; border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); text-align: left; width: 100%;">Shipping & Delivery</div>
+        <div class="admin-tab" data-target="#set-taxes" style="border-bottom: none; border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); text-align: left; width: 100%;">Taxes</div>
+        <div class="admin-tab" data-target="#set-payment" style="border-bottom: none; border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); text-align: left; width: 100%;">Payment Providers</div>
+        <div class="admin-tab" data-target="#set-notifications" style="border-bottom: none; border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); text-align: left; width: 100%;">Email & Notifications</div>
+        <div class="admin-tab" data-target="#set-maintenance" style="border-bottom: none; border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); text-align: left; width: 100%;">Maintenance Mode</div>
+      </div>
+    </div>
+    
+    <!-- Settings Content -->
+    <div style="flex: 1; max-width: 800px;">
+      
+      <!-- General Settings -->
+      <div id="set-general" class="admin-tab-content active">
+        <h2 style="margin-top: 0; margin-bottom: var(--space-6); font-size: var(--text-xl);">Store Details</h2>
+        
+        <div style="background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); margin-bottom: var(--space-6);">
+          <h3 style="margin-top: 0; margin-bottom: var(--space-4); font-size: var(--text-base);">Profile</h3>
+          <div class="admin-form-group">
+            <label class="admin-form-label">Store Name</label>
+            <input type="text" class="admin-form-input" value="Maison">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-form-label">Contact Email</label>
+            <input type="email" class="admin-form-input" value="contact@maison.com">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-form-label">Phone Number</label>
+            <input type="tel" class="admin-form-input" value="+91 98765 43210">
+          </div>
+        </div>
+
+        <div style="background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); margin-bottom: var(--space-6);">
+          <h3 style="margin-top: 0; margin-bottom: var(--space-4); font-size: var(--text-base);">Store Currency</h3>
+          <div class="admin-form-group">
+            <label class="admin-form-label">Currency</label>
+            <select class="admin-form-select">
+              <option value="INR">Indian Rupee (INR)</option>
+              <option value="USD">US Dollar (USD)</option>
+              <option value="EUR">Euro (EUR)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Staff Settings -->
+      <div id="set-staff" class="admin-tab-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6);">
+          <h2 style="margin: 0; font-size: var(--text-xl);">Staff & Permissions</h2>
+          <button class="btn btn-primary" style="padding: 4px 12px; font-size: var(--text-sm);">+ Add Staff</button>
+        </div>
+        
+        <div class="admin-table-container" style="background: var(--color-white);">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th style="text-align: right;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight: 500;">Jane Doe</td>
+                <td>jane@maison.com</td>
+                <td><span class="admin-badge admin-badge-success">Owner</span></td>
+                <td style="text-align: right;"><button class="btn btn-outline" style="padding: 2px 8px;">Edit</button></td>
+              </tr>
+              <tr>
+                <td style="font-weight: 500;">John Smith</td>
+                <td>john@maison.com</td>
+                <td><span class="admin-badge admin-badge-neutral">Manager</span></td>
+                <td style="text-align: right;"><button class="btn btn-outline" style="padding: 2px 8px;">Edit</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Shipping Settings -->
+      <div id="set-shipping" class="admin-tab-content">
+        <h2 style="margin-top: 0; margin-bottom: var(--space-6); font-size: var(--text-xl);">Shipping & Delivery</h2>
+        
+        <div style="background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); margin-bottom: var(--space-6);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
+            <h3 style="margin: 0; font-size: var(--text-base);">Domestic (India)</h3>
+            <button class="btn btn-outline" style="padding: 2px 8px; font-size: var(--text-xs);">Edit Rate</button>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-canvas-muted);">
+            <div>Standard Shipping (3-5 Business Days)</div>
+            <div style="font-weight: 500;">₹150 (Free over ₹5,000)</div>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: var(--space-3) 0;">
+            <div>Express Shipping (1-2 Business Days)</div>
+            <div style="font-weight: 500;">₹300</div>
+          </div>
+        </div>
+
+        <div style="background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
+            <h3 style="margin: 0; font-size: var(--text-base);">Rest of World</h3>
+            <button class="btn btn-outline" style="padding: 2px 8px; font-size: var(--text-xs);">Edit Rate</button>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: var(--space-3) 0;">
+            <div>International Standard (7-14 Business Days)</div>
+            <div style="font-weight: 500;">₹2,500</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Taxes Settings -->
+      <div id="set-taxes" class="admin-tab-content">
+        <h2 style="margin-top: 0; margin-bottom: var(--space-6); font-size: var(--text-xl);">Taxes</h2>
+        
+        <div style="background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); margin-bottom: var(--space-6);">
+          <div class="admin-form-group">
+            <label style="display:flex; align-items:center; gap: 8px;">
+              <input type="checkbox" checked> All prices include tax
+            </label>
+          </div>
+          <div class="admin-form-group">
+            <label style="display:flex; align-items:center; gap: 8px;">
+              <input type="checkbox" checked> Charge tax on shipping rates
+            </label>
+          </div>
+          
+          <hr style="border:0; border-top: 1px solid var(--color-border); margin: var(--space-6) 0;">
+          
+          <h3 style="margin-top: 0; margin-bottom: var(--space-4); font-size: var(--text-base);">Tax Regions</h3>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-3); background: var(--color-canvas-subtle); border-radius: var(--radius-sm);">
+            <div>
+              <div style="font-weight: 500;">India (GST)</div>
+              <div style="font-size: var(--text-xs); color: var(--color-ink-secondary);">12% standard apparel rate</div>
+            </div>
+            <button class="btn btn-outline" style="padding: 2px 8px; font-size: var(--text-xs);">Manage</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment Settings -->
+      <div id="set-payment" class="admin-tab-content">
+        <h2 style="margin-top: 0; margin-bottom: var(--space-6); font-size: var(--text-xl);">Payment Providers</h2>
+        
+        <div style="background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); margin-bottom: var(--space-6);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <h3 style="margin-top: 0; margin-bottom: var(--space-2); font-size: var(--text-base); display: flex; align-items: center; gap: 8px;">Razorpay <span class="admin-badge admin-badge-success">Active</span></h3>
+              <div style="font-size: var(--text-sm); color: var(--color-ink-secondary);">Accepts Credit Card, UPI, Netbanking, Wallets</div>
+            </div>
+            <button class="btn btn-outline" style="padding: 4px 12px; font-size: var(--text-xs);">Manage</button>
+          </div>
+        </div>
+        
+        <div style="background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <h3 style="margin-top: 0; margin-bottom: var(--space-2); font-size: var(--text-base); display: flex; align-items: center; gap: 8px;">Cash on Delivery (COD) <span class="admin-badge admin-badge-neutral">Inactive</span></h3>
+              <div style="font-size: var(--text-sm); color: var(--color-ink-secondary);">Allow customers to pay upon receiving the order.</div>
+            </div>
+            <button class="btn btn-outline" style="padding: 4px 12px; font-size: var(--text-xs);">Activate</button>
+          </div>
+        </div>
+      </div>
+      <div id="set-notifications" class="admin-tab-content">
+        <h2 style="margin-top: 0; margin-bottom: var(--space-6); font-size: var(--text-xl);">Email & Notification Templates</h2>
+        
+        <div style="background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); margin-bottom: var(--space-6);">
+          <h3 style="margin-top: 0; margin-bottom: var(--space-4); font-size: var(--text-base);">Customer Order Emails</h3>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-canvas-muted);">
+            <div>
+              <div style="font-weight: 500;">Order Confirmation</div>
+              <div style="font-size: var(--text-xs); color: var(--color-ink-secondary);">Sent automatically after payment.</div>
+            </div>
+            <button class="btn btn-outline" style="padding: 2px 8px; font-size: var(--text-xs);">Edit</button>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-canvas-muted);">
+            <div>
+              <div style="font-weight: 500;">Shipping Confirmation</div>
+              <div style="font-size: var(--text-xs); color: var(--color-ink-secondary);">Sent when order is marked fulfilled.</div>
+            </div>
+            <button class="btn btn-outline" style="padding: 2px 8px; font-size: var(--text-xs);">Edit</button>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-3) 0;">
+            <div>
+              <div style="font-weight: 500;">Abandoned Cart</div>
+              <div style="font-size: var(--text-xs); color: var(--color-ink-secondary);">Sent 24 hours after abandonment.</div>
+            </div>
+            <button class="btn btn-outline" style="padding: 2px 8px; font-size: var(--text-xs);">Edit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Maintenance Settings -->
+      <div id="set-maintenance" class="admin-tab-content">
+        <h2 style="margin-top: 0; margin-bottom: var(--space-6); font-size: var(--text-xl);">Maintenance Mode & Announcement Bar</h2>
+        
+        <div style="background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); margin-bottom: var(--space-6);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-4);">
+            <div>
+              <h3 style="margin-top: 0; margin-bottom: var(--space-2); font-size: var(--text-base);">Maintenance Mode / Password Protection</h3>
+              <div style="font-size: var(--text-sm); color: var(--color-ink-secondary);">Hide your store from the public while you make changes. Only visitors with the password can enter.</div>
+            </div>
+            <div style="display:flex; align-items:center; gap: 8px;">
+              <input type="checkbox" style="width: 20px; height: 20px;"> Enable
+            </div>
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-form-label">Message to Visitors</label>
+            <textarea class="admin-form-textarea" rows="2" placeholder="We are currently updating our store. Please check back later."></textarea>
+          </div>
+        </div>
+
+        <div style="background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-4);">
+            <div>
+              <h3 style="margin-top: 0; margin-bottom: var(--space-2); font-size: var(--text-base);">Global Announcement Bar</h3>
+              <div style="font-size: var(--text-sm); color: var(--color-ink-secondary);">Display a banner at the very top of your website.</div>
+            </div>
+            <div style="display:flex; align-items:center; gap: 8px;">
+              <input type="checkbox" checked style="width: 20px; height: 20px;"> Enable
+            </div>
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-form-label">Announcement Text</label>
+            <input type="text" class="admin-form-input" value="Free Shipping on all domestic orders over ₹5,000!">
+          </div>
+        </div>
+      </div>
+      
+      <!-- End Tabs -->
+    </div>
+
+  </div>
+</main>
+
+<style>
+  @media (max-width: 767px) {
+    #admin-sidebar-toggle { display: block !important; margin-right: var(--space-3); }
+    .admin-tabs-container { flex-direction: column; }
+    .admin-tabs-container > div:first-child { width: 100% !important; margin-bottom: var(--space-4); }
+    .admin-tabs { flex-direction: row !important; overflow-x: auto; white-space: nowrap; border-bottom: 1px solid var(--color-border); }
+    .admin-tab { width: auto !important; border-radius: 0 !important; }
+  }
+  
+  /* Overriding tabs style for vertical layout on desktop */
+  @media (min-width: 768px) {
+    .admin-tabs { background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-2); }
+    .admin-tab.active { background: var(--color-canvas-subtle); color: var(--color-ink); font-weight: 600; border-bottom: none; }
+  }
+</style>
+
+</body>
+</html>

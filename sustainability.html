@@ -98,6 +98,7 @@
 <body>
 
 <!-- Nav -->
+<header class="site-header">
 <nav id="main-nav" class="nav">
   <div class="container-wide nav-inner">
     <button id="nav-mobile-btn" class="nav-mobile-btn nav-action-btn" aria-label="Menu">
@@ -120,10 +121,21 @@
     </div>
   </div>
 </nav>
+</header>
 
 <main class="main-content">
+
+  <div class="container-wide" style="padding-top: var(--space-4); margin-bottom: calc(var(--space-4) * -1);">
+    <button class="global-back-btn" onclick="window.history.back()" aria-label="Go back">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
+        <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      <span>Back</span>
+    </button>
+  </div>
+
   <section class="sustainability-hero">
-    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=2000&q=80" alt="Nature" class="sustainability-hero-bg">
+    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=2000&q=80" alt="Nature" class="sustainability-hero-bg" loading="lazy" decoding="async">
     <div class="sustainability-hero-overlay"></div>
     <div class="sustainability-hero-content fade-up">
       <h1 class="sustainability-hero-title">Our Commitment to the Earth</h1>

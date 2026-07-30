@@ -602,12 +602,21 @@ a, button, input, select, textarea, [role="button"] {
   position: fixed;
   inset: 0;
   background: var(--color-canvas);
-  z-index: 999999;
+  z-index: 9999;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.5s var(--ease-out);
+  transition: opacity 350ms var(--ease-out);
 }
+
 .page-transition-overlay.is-active {
   opacity: 1;
-  pointer-events: auto;
+  pointer-events: all;
+}
+
+body {
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+}
+body.page-enter {
+  opacity: 1;
 }

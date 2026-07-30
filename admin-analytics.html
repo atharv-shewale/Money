@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics — Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/admin-design-system.css">
+  <script src="js/admin-core.js" defer></script>
+</head>
+<body class="admin-body">
+
+<aside class="admin-sidebar">
+  <div class="admin-logo">
+    <span style="font-family: var(--font-serif); font-weight: 600;">MAISON</span>
+  </div>
+  <nav class="admin-nav">
+    <div class="admin-nav-group">
+      <div class="admin-nav-group-title">Overview</div>
+      <a href="admin-dashboard.html" class="admin-nav-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Dashboard
+      </a>
+      <a href="admin-analytics.html" class="admin-nav-item active">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        Analytics
+      </a>
+    </div>
+    
+    <div class="admin-nav-group">
+      <div class="admin-nav-group-title">Catalog</div>
+      <a href="admin-products.html" class="admin-nav-item"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>Products</a>
+      <!-- ... -->
+    </div>
+    <div class="admin-nav-group" style="margin-top: 50px;">
+      <a href="admin-settings.html" class="admin-nav-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Settings
+      </a>
+    </div>
+  </nav>
+</aside>
+
+<main class="admin-main">
+  <header class="admin-header">
+    <div class="admin-header-title">
+      <button id="admin-sidebar-toggle" style="background:none;border:none;cursor:pointer;display:none;padding:0;margin-right:16px;">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      Analytics & Reports
+    </div>
+    <div class="admin-header-actions">
+      <select class="admin-form-select" style="width: auto;">
+        <option>Last 7 Days</option>
+        <option>Last 30 Days</option>
+        <option>Last 90 Days</option>
+        <option>Year to Date</option>
+        <option>All Time</option>
+      </select>
+      <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: var(--text-sm);">Export Report</button>
+    </div>
+  </header>
+  
+  <div class="admin-content">
+    
+    <!-- Top KPIs -->
+    <div class="admin-grid" style="margin-bottom: var(--space-6);">
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title">Total Sales</div>
+        </div>
+        <div class="admin-card-value">₹1,245,000</div>
+        <div class="admin-card-trend trend-up">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          +12.5% vs previous period
+        </div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title">Online Sessions</div>
+        </div>
+        <div class="admin-card-value">45,210</div>
+        <div class="admin-card-trend trend-up">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          +8.2% vs previous period
+        </div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title">Conversion Rate</div>
+        </div>
+        <div class="admin-card-value">2.4%</div>
+        <div class="admin-card-trend trend-down" style="color: var(--color-error);">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0v-8m0 8l-8-8-4 4-6-6"/></svg>
+          -0.5% vs previous period
+        </div>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <div class="admin-card-title">Average Order Value</div>
+        </div>
+        <div class="admin-card-value">₹12,400</div>
+        <div class="admin-card-trend trend-up">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          +4.1% vs previous period
+        </div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-6); margin-bottom: var(--space-6);">
+      
+      <!-- Main Chart Area -->
+      <div class="admin-card" style="padding: var(--space-6);">
+        <h3 style="margin-top: 0; margin-bottom: var(--space-6); font-size: var(--text-base);">Sales Over Time</h3>
+        <div style="height: 300px; display: flex; align-items: flex-end; justify-content: space-between; gap: 4px; padding-bottom: 24px; position: relative; border-bottom: 1px solid var(--color-border);">
+          <!-- Mock Chart Bars -->
+          <div style="width: 100%; height: 40%; background: var(--color-ink); border-radius: 4px 4px 0 0; opacity: 0.8;"></div>
+          <div style="width: 100%; height: 60%; background: var(--color-ink); border-radius: 4px 4px 0 0; opacity: 0.8;"></div>
+          <div style="width: 100%; height: 50%; background: var(--color-ink); border-radius: 4px 4px 0 0; opacity: 0.8;"></div>
+          <div style="width: 100%; height: 80%; background: var(--color-ink); border-radius: 4px 4px 0 0; opacity: 0.8;"></div>
+          <div style="width: 100%; height: 70%; background: var(--color-ink); border-radius: 4px 4px 0 0; opacity: 0.8;"></div>
+          <div style="width: 100%; height: 90%; background: var(--color-ink); border-radius: 4px 4px 0 0; opacity: 0.8;"></div>
+          <div style="width: 100%; height: 100%; background: var(--color-ink); border-radius: 4px 4px 0 0;"></div>
+          
+          <!-- X Axis Labels -->
+          <div style="position: absolute; bottom: 0; left: 0; width: 100%; display: flex; justify-content: space-between; font-size: 10px; color: var(--color-ink-tertiary);">
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+            <span>Sun</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Top Products -->
+      <div class="admin-card" style="padding: var(--space-6);">
+        <h3 style="margin-top: 0; margin-bottom: var(--space-6); font-size: var(--text-base);">Top Products by Units Sold</h3>
+        
+        <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center; gap: var(--space-3);">
+              <div style="width: 32px; height: 32px; background: #E5E5E5; border-radius: 4px;"></div>
+              <div style="font-size: var(--text-sm); font-weight: 500;">Oversized Linen Shirt</div>
+            </div>
+            <div style="font-size: var(--text-sm); font-weight: 600;">124</div>
+          </div>
+          
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center; gap: var(--space-3);">
+              <div style="width: 32px; height: 32px; background: #E5E5E5; border-radius: 4px;"></div>
+              <div style="font-size: var(--text-sm); font-weight: 500;">Pleated Trousers</div>
+            </div>
+            <div style="font-size: var(--text-sm); font-weight: 600;">98</div>
+          </div>
+          
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center; gap: var(--space-3);">
+              <div style="width: 32px; height: 32px; background: #E5E5E5; border-radius: 4px;"></div>
+              <div style="font-size: var(--text-sm); font-weight: 500;">Merino Wool Sweater</div>
+            </div>
+            <div style="font-size: var(--text-sm); font-weight: 600;">72</div>
+          </div>
+          
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: center; gap: var(--space-3);">
+              <div style="width: 32px; height: 32px; background: #E5E5E5; border-radius: 4px;"></div>
+              <div style="font-size: var(--text-sm); font-weight: 500;">Classic Cotton Tee</div>
+            </div>
+            <div style="font-size: var(--text-sm); font-weight: 600;">64</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Additional Data -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6);">
+      
+      <!-- Customer Cohorts -->
+      <div class="admin-card" style="padding: var(--space-6);">
+        <h3 style="margin-top: 0; margin-bottom: var(--space-6); font-size: var(--text-base);">Returning vs New Customers</h3>
+        <div style="display: flex; gap: var(--space-6); align-items: center;">
+          <!-- Pie Chart Placeholder -->
+          <div style="width: 120px; height: 120px; border-radius: 50%; background: conic-gradient(var(--color-ink) 0% 65%, var(--color-canvas-muted) 65% 100%);"></div>
+          <div>
+            <div style="margin-bottom: var(--space-3);">
+              <div style="display: flex; align-items: center; gap: 8px; font-size: var(--text-sm);">
+                <div style="width: 12px; height: 12px; border-radius: 2px; background: var(--color-ink);"></div>
+                <span>Returning Customers (65%)</span>
+              </div>
+              <div style="font-size: var(--text-lg); font-weight: 600; margin-left: 20px;">₹809,250</div>
+            </div>
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px; font-size: var(--text-sm);">
+                <div style="width: 12px; height: 12px; border-radius: 2px; background: var(--color-canvas-muted);"></div>
+                <span>New Customers (35%)</span>
+              </div>
+              <div style="font-size: var(--text-lg); font-weight: 600; margin-left: 20px;">₹435,750</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Traffic Sources -->
+      <div class="admin-card" style="padding: var(--space-6);">
+        <h3 style="margin-top: 0; margin-bottom: var(--space-6); font-size: var(--text-base);">Sessions by Source</h3>
+        <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: var(--text-sm); margin-bottom: 4px;">
+              <span>Direct</span>
+              <span style="font-weight: 600;">18,420</span>
+            </div>
+            <div style="height: 6px; background: var(--color-canvas-muted); border-radius: 3px; overflow: hidden;">
+              <div style="width: 45%; height: 100%; background: var(--color-ink);"></div>
+            </div>
+          </div>
+          
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: var(--text-sm); margin-bottom: 4px;">
+              <span>Organic Search (Google)</span>
+              <span style="font-weight: 600;">12,500</span>
+            </div>
+            <div style="height: 6px; background: var(--color-canvas-muted); border-radius: 3px; overflow: hidden;">
+              <div style="width: 30%; height: 100%; background: var(--color-ink);"></div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: var(--text-sm); margin-bottom: 4px;">
+              <span>Social (Instagram)</span>
+              <span style="font-weight: 600;">8,450</span>
+            </div>
+            <div style="height: 6px; background: var(--color-canvas-muted); border-radius: 3px; overflow: hidden;">
+              <div style="width: 15%; height: 100%; background: var(--color-ink);"></div>
+            </div>
+          </div>
+          
+          <div>
+            <div style="display: flex; justify-content: space-between; font-size: var(--text-sm); margin-bottom: 4px;">
+              <span>Email</span>
+              <span style="font-weight: 600;">5,840</span>
+            </div>
+            <div style="height: 6px; background: var(--color-canvas-muted); border-radius: 3px; overflow: hidden;">
+              <div style="width: 10%; height: 100%; background: var(--color-ink);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+  </div>
+</main>
+
+<style>
+  @media (max-width: 767px) {
+    #admin-sidebar-toggle { display: block !important; margin-right: var(--space-3); }
+    .admin-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .admin-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+</body>
+</html>

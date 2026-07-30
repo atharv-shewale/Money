@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMS & Pages — Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/admin-design-system.css">
+  <script src="js/admin-core.js" defer></script>
+</head>
+<body class="admin-body">
+
+<aside class="admin-sidebar">
+  <div class="admin-logo">
+    <span style="font-family: var(--font-serif); font-weight: 600;">MAISON</span>
+  </div>
+  <nav class="admin-nav">
+    <div class="admin-nav-group">
+      <div class="admin-nav-group-title">Content</div>
+      <a href="admin-cms.html" class="admin-nav-item active">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9.5a2.5 2.5 0 00-2.5-2.5H15M9 11l3 3L22 4"/></svg>
+        CMS & Pages
+      </a>
+      <a href="admin-media.html" class="admin-nav-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        Media Library
+      </a>
+    </div>
+    
+    <div class="admin-nav-group" style="margin-top: 100px;">
+      <a href="admin-dashboard.html" class="admin-nav-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Back to Dashboard
+      </a>
+    </div>
+  </nav>
+</aside>
+
+<main class="admin-main">
+  <header class="admin-header">
+    <div class="admin-header-title">
+      <button id="admin-sidebar-toggle" style="background:none;border:none;cursor:pointer;display:none;padding:0;margin-right:16px;">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      Content Management System
+    </div>
+  </header>
+  
+  <div class="admin-content admin-tabs-container">
+    
+    <div class="admin-tabs">
+      <div class="admin-tab active" data-target="#cms-pages">Pages</div>
+      <div class="admin-tab" data-target="#cms-blog">Blog Posts</div>
+      <div class="admin-tab" data-target="#cms-homepage">Homepage Sections</div>
+      <div class="admin-tab" data-target="#cms-navigation">Navigation</div>
+    </div>
+
+    <!-- Pages Tab -->
+    <div id="cms-pages" class="admin-tab-content active">
+      <div class="admin-table-container">
+        <div style="padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;">
+          <h3 style="margin: 0; font-size: var(--text-base);">Store Pages</h3>
+          <button class="btn btn-primary" style="padding: 4px 12px; font-size: var(--text-xs);">+ Add Page</button>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Template</th>
+              <th>Last Updated</th>
+              <th style="text-align: right;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight: 500;">About Us / Brand Story</td>
+              <td>brand-story.html</td>
+              <td>Today</td>
+              <td style="text-align: right;"><button class="btn btn-outline" style="padding: 2px 8px;">Edit</button></td>
+            </tr>
+            <tr>
+              <td style="font-weight: 500;">FAQ</td>
+              <td>faq.html</td>
+              <td>Oct 20, 2024</td>
+              <td style="text-align: right;"><button class="btn btn-outline" style="padding: 2px 8px;">Edit</button></td>
+            </tr>
+            <tr>
+              <td style="font-weight: 500;">Privacy Policy & Terms</td>
+              <td>policies.html</td>
+              <td>Sep 01, 2024</td>
+              <td style="text-align: right;"><button class="btn btn-outline" style="padding: 2px 8px;">Edit</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Blog Tab -->
+    <div id="cms-blog" class="admin-tab-content">
+      <div class="admin-table-container">
+        <div style="padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;">
+          <h3 style="margin: 0; font-size: var(--text-base);">Blog Posts</h3>
+          <button class="btn btn-primary" style="padding: 4px 12px; font-size: var(--text-xs);">+ Add Post</button>
+        </div>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Status</th>
+              <th>Published Date</th>
+              <th style="text-align: right;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight: 500;">Summer Styling Guide 2024</td>
+              <td>Jane Doe</td>
+              <td><span class="admin-badge admin-badge-success">Published</span></td>
+              <td>May 10, 2024</td>
+              <td style="text-align: right;"><button class="btn btn-outline" style="padding: 2px 8px;">Edit</button></td>
+            </tr>
+            <tr>
+              <td style="font-weight: 500;">The Making of Our Linen Collection</td>
+              <td>John Smith</td>
+              <td><span class="admin-badge admin-badge-neutral">Draft</span></td>
+              <td>-</td>
+              <td style="text-align: right;"><button class="btn btn-outline" style="padding: 2px 8px;">Edit</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Homepage Tab (Dynamic Block Builder) -->
+    <div id="cms-homepage" class="admin-tab-content">
+      <div style="background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6);">
+        <h3 style="margin-top: 0; margin-bottom: var(--space-4);">Homepage Builder</h3>
+        <p style="font-size: var(--text-sm); color: var(--color-ink-secondary); margin-bottom: var(--space-6);">Drag and drop sections to rearrange your homepage layout.</p>
+        
+        <div style="display: flex; flex-direction: column; gap: var(--space-4); margin-bottom: var(--space-6);">
+          
+          <!-- Section Block -->
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-canvas-subtle); cursor: grab;">
+            <div style="display: flex; align-items: center; gap: var(--space-4);">
+              <svg width="16" height="16" fill="none" stroke="var(--color-ink-tertiary)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+              <div>
+                <div style="font-weight: 500; font-size: var(--text-sm);">Hero Video Banner</div>
+                <div style="font-size: var(--text-xs); color: var(--color-ink-tertiary);">Visible on Desktop & Mobile</div>
+              </div>
+            </div>
+            <button class="btn btn-outline" style="padding: 4px 12px; font-size: var(--text-xs);">Edit</button>
+          </div>
+
+          <!-- Section Block -->
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-canvas-subtle); cursor: grab;">
+            <div style="display: flex; align-items: center; gap: var(--space-4);">
+              <svg width="16" height="16" fill="none" stroke="var(--color-ink-tertiary)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+              <div>
+                <div style="font-weight: 500; font-size: var(--text-sm);">Featured Collection (Summer 2024)</div>
+                <div style="font-size: var(--text-xs); color: var(--color-ink-tertiary);">Carousel, 4 items visible</div>
+              </div>
+            </div>
+            <button class="btn btn-outline" style="padding: 4px 12px; font-size: var(--text-xs);">Edit</button>
+          </div>
+
+          <!-- Section Block -->
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-canvas-subtle); cursor: grab;">
+            <div style="display: flex; align-items: center; gap: var(--space-4);">
+              <svg width="16" height="16" fill="none" stroke="var(--color-ink-tertiary)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+              <div>
+                <div style="font-weight: 500; font-size: var(--text-sm);">Brand Story Highlight</div>
+                <div style="font-size: var(--text-xs); color: var(--color-ink-tertiary);">Text + Image Split</div>
+              </div>
+            </div>
+            <button class="btn btn-outline" style="padding: 4px 12px; font-size: var(--text-xs);">Edit</button>
+          </div>
+
+          <!-- Section Block (Testimonials) -->
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-canvas-subtle); cursor: grab;">
+            <div style="display: flex; align-items: center; gap: var(--space-4);">
+              <svg width="16" height="16" fill="none" stroke="var(--color-ink-tertiary)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+              <div>
+                <div style="font-weight: 500; font-size: var(--text-sm);">Customer Testimonials</div>
+                <div style="font-size: var(--text-xs); color: var(--color-ink-tertiary);">Carousel, 3 reviews visible</div>
+              </div>
+            </div>
+            <button class="btn btn-outline" style="padding: 4px 12px; font-size: var(--text-xs);">Edit</button>
+          </div>
+
+          <!-- Section Block (Instagram Feed) -->
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-canvas-subtle); cursor: grab;">
+            <div style="display: flex; align-items: center; gap: var(--space-4);">
+              <svg width="16" height="16" fill="none" stroke="var(--color-ink-tertiary)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+              <div>
+                <div style="font-weight: 500; font-size: var(--text-sm);">Instagram Feed</div>
+                <div style="font-size: var(--text-xs); color: var(--color-ink-tertiary);">Grid of 6 latest posts</div>
+              </div>
+            </div>
+            <button class="btn btn-outline" style="padding: 4px 12px; font-size: var(--text-xs);">Edit</button>
+          </div>
+
+        </div>
+
+        <button class="btn btn-outline" style="width: 100%; border-style: dashed;">+ Add New Section</button>
+
+        <div style="display: flex; justify-content: flex-end; margin-top: var(--space-6);">
+          <button class="btn btn-primary" onclick="window.showAdminToast('Homepage layout saved!', 'success')">Save Layout</button>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</main>
+
+<style>
+  @media (max-width: 767px) {
+    #admin-sidebar-toggle { display: block !important; margin-right: var(--space-3); }
+  }
+</style>
+
+</body>
+</html>

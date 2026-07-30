@@ -221,6 +221,7 @@
 </div>
 
 <!-- Transparent nav on lookbook hero -->
+<header class="site-header">
 <nav id="main-nav" class="nav nav-transparent">
   <div class="container-wide nav-inner">
     <button id="nav-mobile-btn" class="nav-mobile-btn nav-action-btn" aria-label="Menu"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg></button>
@@ -234,11 +235,12 @@
     <div class="nav-actions">
       <button class="nav-action-btn" data-open-search aria-label="Search"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg></button>
       <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></a>
-      <a href="account/login.html" class="nav-action-btn" aria-label="Account"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></a>
+      <a href="customer-dashboard.html" class="nav-action-btn" aria-label="Account"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></a>
       <button class="nav-action-btn" data-open-cart aria-label="Cart"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg><span class="nav-badge" data-cart-count style="display:none">0</span></button>
     </div>
   </div>
 </nav>
+</header>
 
 <div id="mobile-nav-overlay" class="mobile-nav-overlay"></div>
 <div id="mobile-nav-drawer" class="mobile-nav-drawer">
@@ -292,8 +294,12 @@
 <!-- ============================================================
      LOOKBOOK TABS
      ============================================================ -->
-<div style="background:var(--color-canvas);border-bottom:1px solid var(--color-border)">
+<div style="background:var(--color-canvas);border-bottom:1px solid var(--color-border);padding-top:var(--space-4);">
   <div class="container-wide">
+    <button class="global-back-btn" onclick="history.back()">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back
+    </button>
     <div class="lookbook-tabs" role="tablist">
       <button class="lookbook-tab active" role="tab" aria-selected="true" data-vol="08">Vol. 08 — Summer '24</button>
       <button class="lookbook-tab" role="tab" data-vol="07">Vol. 07 — AW '23</button>
@@ -492,13 +498,13 @@
       <div>
         <div class="footer-logo">MAISON</div>
         <p class="footer-tagline">Premium clothing crafted with intention.</p>
-        <div class="footer-social"><a href="#" class="footer-social-link" aria-label="Instagram"><svg width="16" height="16" fill="none" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a></div>
+        <div class="footer-social"><a href="https://instagram.com/maison" class="footer-social-link" aria-label="Instagram"><svg width="16" height="16" fill="none" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a></div>
       </div>
       <div><h3 class="footer-col-title">Shop</h3><ul class="footer-links"><li><a href="shop.html" class="footer-link">New Arrivals</a></li><li><a href="shop.html?cat=women" class="footer-link">Women</a></li><li><a href="shop.html?cat=men" class="footer-link">Men</a></li><li><a href="collections.html" class="footer-link">Collections</a></li></ul></div>
       <div><h3 class="footer-col-title">Help</h3><ul class="footer-links"><li><a href="faq.html" class="footer-link">FAQ</a></li><li><a href="contact.html" class="footer-link">Contact Us</a></li><li><a href="faq.html#shipping" class="footer-link">Shipping</a></li></ul></div>
       <div><h3 class="footer-col-title">Brand</h3><ul class="footer-links"><li><a href="brand-story.html" class="footer-link">Our Story</a></li><li><a href="sustainability.html" class="footer-link">Sustainability</a></li><li><a href="lookbook.html" class="footer-link">Lookbook</a></li></ul></div>
     </div>
-    <div class="footer-bottom"><p class="footer-copyright">© 2024 MAISON. All rights reserved.</p><div class="footer-legal"><a href="#" class="footer-legal-link">Privacy Policy</a><a href="#" class="footer-legal-link">Terms</a></div></div>
+    <div class="footer-bottom"><p class="footer-copyright">© 2024 MAISON. All rights reserved.</p><div class="footer-legal"><a href="policies.html#privacy" class="footer-legal-link">Privacy Policy</a><a href="policies.html#terms" class="footer-legal-link">Terms</a></div></div>
   </div>
 </footer>
 

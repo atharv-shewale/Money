@@ -3,220 +3,143 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Reviews — MAISON</title>
+  <title>Reviews — Admin Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/design-system.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/admin.css">
-  <style>
-    body {
-      background: var(--color-canvas-subtle);
-      margin: 0;
-      padding: 0;
-      display: flex;
-      min-height: 100vh;
-    }
-    
-    .admin-sidebar {
-      width: 260px;
-      background: var(--color-white);
-      border-right: 1px solid var(--color-border);
-      display: flex;
-      flex-direction: column;
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      z-index: 10;
-    }
-    
-    .admin-logo {
-      padding: var(--space-6);
-      font-family: var(--font-serif);
-      font-size: var(--text-2xl);
-      border-bottom: 1px solid var(--color-border);
-      text-decoration: none;
-      color: var(--color-ink);
-    }
-    
-    .admin-nav {
-      flex: 1;
-      padding: var(--space-4) 0;
-      overflow-y: auto;
-    }
-    
-    .admin-nav-item {
-      display: block;
-      padding: var(--space-3) var(--space-6);
-      color: var(--color-ink-secondary);
-      text-decoration: none;
-      font-weight: 500;
-      transition: all var(--duration-fast);
-      border-left: 3px solid transparent;
-    }
-    
-    .admin-nav-item:hover {
-      background: var(--color-canvas-subtle);
-      color: var(--color-ink);
-    }
-    
-    .admin-nav-item.active {
-      background: var(--color-canvas-muted);
-      color: var(--color-ink);
-      border-left-color: var(--color-ink);
-    }
-    
-    .admin-main {
-      flex: 1;
-      margin-left: 260px;
-      display: flex;
-      flex-direction: column;
-    }
-    
-    .admin-header {
-      background: var(--color-white);
-      border-bottom: 1px solid var(--color-border);
-      padding: var(--space-4) var(--space-8);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 5;
-    }
-    
-    .admin-content {
-      padding: var(--space-8);
-      flex: 1;
-    }
-    
-    @media (max-width: 767px) {
-      .admin-sidebar { display: none; }
-      .admin-main { margin-left: 0; }
-    }
-    
-    .admin-table-wrapper {
-      background: var(--color-white);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
-    
-    .admin-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    
-    .admin-table th, .admin-table td {
-      padding: var(--space-4) var(--space-5);
-      text-align: left;
-      border-bottom: 1px solid var(--color-border);
-      font-size: var(--text-sm);
-    }
-    
-    .admin-table th {
-      color: var(--color-ink-secondary);
-      font-weight: 500;
-      background: var(--color-canvas-subtle);
-    }
-    
-    .admin-table tr:last-child td {
-      border-bottom: none;
-    }
-    
-    .admin-table tbody tr:hover {
-      background: var(--color-canvas-subtle);
-    }
-    
-    .review-stars {
-      color: #E2B254;
-      font-size: 14px;
-      letter-spacing: 2px;
-    }
-  </style>
+  <link rel="stylesheet" href="css/admin-design-system.css">
+  <script src="js/admin-core.js" defer></script>
 </head>
-<body>
+<body class="admin-body">
 
 <aside class="admin-sidebar">
-  <a href="index.html" class="admin-logo">MAISON<br><span style="font-size:12px;font-family:var(--font-sans);color:var(--color-ink-tertiary)">ADMIN PORTAL</span></a>
-  <nav class="admin-nav">
-    <a href="admin-dashboard.html" class="admin-nav-item">Dashboard</a>
-    <a href="admin-orders.html" class="admin-nav-item">Orders</a>
-    <a href="admin-products.html" class="admin-nav-item">Products</a>
-    <a href="admin-customers.html" class="admin-nav-item">Customers</a>
-    <a href="admin-returns.html" class="admin-nav-item">Returns</a>
-    <a href="admin-reviews.html" class="admin-nav-item active">Reviews</a>
-  </nav>
-  <div style="padding: var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--text-xs); color: var(--color-ink-tertiary);">
-    Logged in as Admin
+  <div class="admin-logo">
+    <span style="font-family: var(--font-serif); font-weight: 600;">MAISON</span>
   </div>
+  <nav class="admin-nav">
+    <div class="admin-nav-group">
+      <div class="admin-nav-group-title">Overview</div>
+      <a href="admin-dashboard.html" class="admin-nav-item"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Dashboard</a>
+    </div>
+    
+    <div class="admin-nav-group">
+      <div class="admin-nav-group-title">Catalog</div>
+      <a href="admin-products.html" class="admin-nav-item"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>Products</a>
+      <!-- other links omitted for brevity -->
+    </div>
+
+    <div class="admin-nav-group">
+      <div class="admin-nav-group-title">Marketing</div>
+      <a href="admin-coupons.html" class="admin-nav-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+        Coupons
+      </a>
+      <a href="admin-reviews.html" class="admin-nav-item active">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+        Reviews
+      </a>
+    </div>
+  </nav>
 </aside>
 
 <main class="admin-main">
   <header class="admin-header">
-    <div style="font-size: var(--text-lg); font-weight: 600;">Reviews</div>
-    <div style="display: flex; align-items: center; gap: var(--space-4);">
-      <a href="index.html" class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: var(--text-xs);">View Store</a>
-      <div style="width: 32px; height: 32px; background: var(--color-ink); border-radius: 50%; color: var(--color-white); display: flex; align-items: center; justify-content: center; font-size: 12px;">A</div>
+    <div class="admin-header-title">
+      <button id="admin-sidebar-toggle" style="background:none;border:none;cursor:pointer;display:none;padding:0;margin-right:16px;">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      Reviews
+    </div>
+    <div class="admin-header-actions">
+      <div class="admin-search-bar">
+        <svg width="16" height="16" fill="none" stroke="var(--color-ink-tertiary)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input type="text" placeholder="Search reviews...">
+      </div>
     </div>
   </header>
   
-  <div class="admin-content fade-up">
-    <div class="admin-table-wrapper">
-      <div class="table-toolbar">
-        <div class="table-toolbar-left">
-          <input type="text" class="table-search-input" placeholder="Search reviews...">
-          <select class="input" style="padding: var(--space-2); width: auto;">
-            <option>All Ratings</option>
-            <option>5 Stars</option>
-            <option>4 Stars</option>
-            <option>3 Stars & Below</option>
-          </select>
-        </div>
-      </div>
+  <div class="admin-content">
+    
+    <div style="display: flex; gap: var(--space-4); margin-bottom: var(--space-6);">
+      <div class="admin-tab active">Pending Approval (3)</div>
+      <div class="admin-tab">Published (145)</div>
+      <div class="admin-tab">Rejected (12)</div>
+    </div>
+
+    <div class="admin-table-container">
       <table class="admin-table">
         <thead>
           <tr>
-            <th style="width: 40px;"><input type="checkbox"></th>
             <th>Product</th>
-            <th>Customer</th>
-            <th>Rating</th>
             <th>Review</th>
-            <th>Status</th>
+            <th>Rating</th>
+            <th>Images</th>
+            <th style="text-align: right;">Action</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><input type="checkbox"></td>
-            <td style="font-weight: 500;">The Tailored Wool Coat</td>
-            <td>Amanda R.</td>
-            <td><div class="review-stars">★★★★★</div></td>
-            <td><div style="max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Absolutely stunning coat. The quality is unmatched and it fits perfectly.</div></td>
-            <td><span class="badge" style="background:var(--color-success);color:white">Published</span></td>
+            <td style="display: flex; align-items: center; gap: var(--space-3);">
+              <div style="width: 40px; height: 40px; background: #E5E5E5; border-radius: var(--radius-sm);"></div>
+              <div>
+                <div style="font-weight: 500;">Oversized Linen Shirt</div>
+              </div>
+            </td>
+            <td>
+              <div style="font-weight: 500; font-size: var(--text-sm);">Great fit!</div>
+              <div style="font-size: var(--text-xs); color: var(--color-ink-secondary); max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">The quality is amazing, highly recommend this to anyone.</div>
+              <div style="font-size: var(--text-xs); color: var(--color-ink-tertiary); margin-top: 2px;">By Sarah J. • Today</div>
+            </td>
+            <td>
+              <div style="color: #F59E0B; font-size: 14px;">★★★★★</div>
+            </td>
+            <td>
+              <div style="display: flex; gap: 4px;">
+                <div style="width: 32px; height: 32px; background: #E5E5E5; border-radius: 4px; border: 1px solid var(--color-border);"></div>
+              </div>
+            </td>
+            <td style="text-align: right;">
+              <button class="btn btn-outline" style="padding: 4px 12px; font-size: var(--text-xs); border-color: var(--color-success); color: var(--color-success);" onclick="this.closest('tr').remove(); window.showAdminToast('Review approved!', 'success')">Approve</button>
+              <button class="btn btn-outline" style="padding: 4px 12px; font-size: var(--text-xs); border-color: var(--color-error); color: var(--color-error); margin-left: 4px;" onclick="this.closest('tr').remove(); window.showAdminToast('Review rejected', 'info')">Reject</button>
+            </td>
           </tr>
+          
           <tr>
-            <td><input type="checkbox"></td>
-            <td style="font-weight: 500;">Silk Blend Camisole</td>
-            <td>Jessica T.</td>
-            <td><div class="review-stars">★★★★☆</div></td>
-            <td><div style="max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Beautiful material, but runs slightly small. I recommend sizing up.</div></td>
-            <td><span class="badge" style="background:var(--color-success);color:white">Published</span></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox"></td>
-            <td style="font-weight: 500;">Cashmere Turtleneck</td>
-            <td>Anonymous</td>
-            <td><div class="review-stars" style="color:var(--color-ink-tertiary)">★★★☆☆</div></td>
-            <td><div style="max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">The color is a bit different from the picture. Otherwise very soft.</div></td>
-            <td><span class="badge" style="background:var(--color-warning)">Pending</span></td>
+            <td style="display: flex; align-items: center; gap: var(--space-3);">
+              <div style="width: 40px; height: 40px; background: #E5E5E5; border-radius: var(--radius-sm);"></div>
+              <div>
+                <div style="font-weight: 500;">Pleated Trousers</div>
+              </div>
+            </td>
+            <td>
+              <div style="font-weight: 500; font-size: var(--text-sm);">A bit long</div>
+              <div style="font-size: var(--text-xs); color: var(--color-ink-secondary); max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Had to get them hemmed, but otherwise good material.</div>
+              <div style="font-size: var(--text-xs); color: var(--color-ink-tertiary); margin-top: 2px;">By Michael T. • Yesterday</div>
+            </td>
+            <td>
+              <div style="color: #F59E0B; font-size: 14px;">★★★★<span style="color: #E5E5E5;">★</span></div>
+            </td>
+            <td>
+              <span style="font-size: var(--text-xs); color: var(--color-ink-tertiary);">None</span>
+            </td>
+            <td style="text-align: right;">
+              <button class="btn btn-outline" style="padding: 4px 12px; font-size: var(--text-xs); border-color: var(--color-success); color: var(--color-success);" onclick="this.closest('tr').remove(); window.showAdminToast('Review approved!', 'success')">Approve</button>
+              <button class="btn btn-outline" style="padding: 4px 12px; font-size: var(--text-xs); border-color: var(--color-error); color: var(--color-error); margin-left: 4px;" onclick="this.closest('tr').remove(); window.showAdminToast('Review rejected', 'info')">Reject</button>
+            </td>
           </tr>
         </tbody>
       </table>
     </div>
   </div>
 </main>
+
+<style>
+  @media (max-width: 767px) {
+    #admin-sidebar-toggle { display: block !important; margin-right: var(--space-3); }
+    .admin-table-container { overflow-x: auto; }
+  }
+</style>
 
 </body>
 </html>

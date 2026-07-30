@@ -3,252 +3,324 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Orders — MAISON</title>
+  <title>Orders — Admin Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/design-system.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/admin.css">
-  <style>
-    body {
-      background: var(--color-canvas-subtle);
-      margin: 0;
-      padding: 0;
-      display: flex;
-      min-height: 100vh;
-    }
-    
-    .admin-sidebar {
-      width: 260px;
-      background: var(--color-white);
-      border-right: 1px solid var(--color-border);
-      display: flex;
-      flex-direction: column;
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      z-index: 10;
-    }
-    
-    .admin-logo {
-      padding: var(--space-6);
-      font-family: var(--font-serif);
-      font-size: var(--text-2xl);
-      border-bottom: 1px solid var(--color-border);
-      text-decoration: none;
-      color: var(--color-ink);
-    }
-    
-    .admin-nav {
-      flex: 1;
-      padding: var(--space-4) 0;
-      overflow-y: auto;
-    }
-    
-    .admin-nav-item {
-      display: block;
-      padding: var(--space-3) var(--space-6);
-      color: var(--color-ink-secondary);
-      text-decoration: none;
-      font-weight: 500;
-      transition: all var(--duration-fast);
-      border-left: 3px solid transparent;
-    }
-    
-    .admin-nav-item:hover {
-      background: var(--color-canvas-subtle);
-      color: var(--color-ink);
-    }
-    
-    .admin-nav-item.active {
-      background: var(--color-canvas-muted);
-      color: var(--color-ink);
-      border-left-color: var(--color-ink);
-    }
-    
-    .admin-main {
-      flex: 1;
-      margin-left: 260px;
-      display: flex;
-      flex-direction: column;
-    }
-    
-    .admin-header {
-      background: var(--color-white);
-      border-bottom: 1px solid var(--color-border);
-      padding: var(--space-4) var(--space-8);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 5;
-    }
-    
-    .admin-content {
-      padding: var(--space-8);
-      flex: 1;
-    }
-    
-    @media (max-width: 767px) {
-      .admin-sidebar { display: none; }
-      .admin-main { margin-left: 0; }
-    }
-    
-    .admin-table-wrapper {
-      background: var(--color-white);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
-    
-    .admin-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    
-    .admin-table th, .admin-table td {
-      padding: var(--space-4) var(--space-5);
-      text-align: left;
-      border-bottom: 1px solid var(--color-border);
-      font-size: var(--text-sm);
-    }
-    
-    .admin-table th {
-      color: var(--color-ink-secondary);
-      font-weight: 500;
-      background: var(--color-canvas-subtle);
-    }
-    
-    .admin-table tr:last-child td {
-      border-bottom: none;
-    }
-    
-    .admin-table tbody tr:hover {
-      background: var(--color-canvas-subtle);
-    }
-    
-    .order-id {
-      font-family: var(--font-mono);
-      font-weight: 500;
-      color: var(--color-ink);
-    }
-  </style>
+  <link rel="stylesheet" href="css/admin-design-system.css">
+  <script src="js/admin-core.js" defer></script>
 </head>
-<body>
+<body class="admin-body">
 
 <aside class="admin-sidebar">
-  <a href="index.html" class="admin-logo">MAISON<br><span style="font-size:12px;font-family:var(--font-sans);color:var(--color-ink-tertiary)">ADMIN PORTAL</span></a>
-  <nav class="admin-nav">
-    <a href="admin-dashboard.html" class="admin-nav-item">Dashboard</a>
-    <a href="admin-orders.html" class="admin-nav-item active">Orders</a>
-    <a href="admin-products.html" class="admin-nav-item">Products</a>
-    <a href="admin-customers.html" class="admin-nav-item">Customers</a>
-    <a href="admin-returns.html" class="admin-nav-item">Returns</a>
-  </nav>
-  <div style="padding: var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--text-xs); color: var(--color-ink-tertiary);">
-    Logged in as Admin
+  <div class="admin-logo">
+    <span style="font-family: var(--font-serif); font-weight: 600;">MAISON</span>
   </div>
+  <nav class="admin-nav">
+    <div class="admin-nav-group">
+      <div class="admin-nav-group-title">Overview</div>
+      <a href="admin-dashboard.html" class="admin-nav-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Dashboard
+      </a>
+    </div>
+    
+    <div class="admin-nav-group">
+      <div class="admin-nav-group-title">Catalog</div>
+      <a href="admin-products.html" class="admin-nav-item"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>Products</a>
+      <a href="admin-categories.html" class="admin-nav-item"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>Categories</a>
+      <a href="admin-collections.html" class="admin-nav-item"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>Collections</a>
+      <a href="admin-inventory.html" class="admin-nav-item"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>Inventory</a>
+    </div>
+
+    <div class="admin-nav-group">
+      <div class="admin-nav-group-title">Sales</div>
+      <a href="admin-orders.html" class="admin-nav-item active">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        Orders
+      </a>
+      <a href="admin-customers.html" class="admin-nav-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        Customers
+      </a>
+    </div>
+  </nav>
 </aside>
 
 <main class="admin-main">
   <header class="admin-header">
-    <div style="font-size: var(--text-lg); font-weight: 600;">Orders</div>
-    <div style="display: flex; align-items: center; gap: var(--space-4);">
-      <a href="index.html" class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: var(--text-xs);">View Store</a>
-      <div style="width: 32px; height: 32px; background: var(--color-ink); border-radius: 50%; color: var(--color-white); display: flex; align-items: center; justify-content: center; font-size: 12px;">A</div>
+    <div class="admin-header-title">
+      <button id="admin-sidebar-toggle" style="background:none;border:none;cursor:pointer;display:none;padding:0;margin-right:16px;">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      Orders
+    </div>
+    <div class="admin-header-actions">
+      <div class="admin-search-bar">
+        <svg width="16" height="16" fill="none" stroke="var(--color-ink-tertiary)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input type="text" placeholder="Search order ID, email, name">
+      </div>
+      <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: var(--text-sm);">Export CSV</button>
     </div>
   </header>
   
-  <div class="admin-content fade-up">
-    <div class="admin-table-wrapper">
-      <div class="table-toolbar">
-        <div class="table-toolbar-left">
-          <input type="text" class="table-search-input" placeholder="Search orders (e.g. #10492)...">
-          <select class="input" style="padding: var(--space-2); width: auto;">
-            <option>All Statuses</option>
-            <option>Unfulfilled</option>
-            <option>Processing</option>
-            <option>Shipped</option>
-          </select>
-        </div>
-        <div class="table-toolbar-right">
-          <button class="btn btn-outline">Export Orders</button>
-          <button class="btn btn-primary">Create Order</button>
-        </div>
+  <div class="admin-content">
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6);">
+      <div class="admin-tabs" style="margin-bottom: 0; border-bottom: none;">
+        <div class="admin-tab active">All Orders</div>
+        <div class="admin-tab">Unfulfilled (24)</div>
+        <div class="admin-tab">Pending Payment (3)</div>
+        <div class="admin-tab">Shipped</div>
+        <div class="admin-tab" style="color:var(--color-error);">Returns/Refunds (2)</div>
       </div>
+      
+      <div style="display: flex; gap: var(--space-3);">
+        <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: var(--text-sm);">Filter</button>
+      </div>
+    </div>
+    
+    <div class="admin-table-container">
       <table class="admin-table">
         <thead>
           <tr>
-            <th style="width: 40px;"><input type="checkbox"></th>
+            <th style="width: 40px;"><input type="checkbox" id="selectAll"></th>
             <th>Order ID</th>
             <th>Date</th>
             <th>Customer</th>
             <th>Total</th>
-            <th>Payment Status</th>
+            <th>Payment</th>
             <th>Fulfillment</th>
+            <th style="text-align: right;">Action</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><input type="checkbox"></td>
-            <td class="order-id">#10492</td>
-            <td>Oct 24, 2:45 PM</td>
-            <td>Sarah Jenkins</td>
-            <td style="font-weight: 500;">₹45,900</td>
-            <td><span class="badge" style="background:var(--color-success);color:white">Paid</span></td>
-            <td><span class="badge">Unfulfilled</span></td>
+            <td><input type="checkbox" class="row-checkbox"></td>
+            <td style="font-weight: 500;">#10492</td>
+            <td style="color:var(--color-ink-secondary);">Today, 14:30</td>
+            <td>Sarah Jenkins<br><span style="font-size:var(--text-xs);color:var(--color-ink-tertiary);">sarah.j@example.com</span></td>
+            <td>₹45,900</td>
+            <td><span class="admin-badge admin-badge-success">Paid</span></td>
+            <td><span class="admin-badge admin-badge-warning">Unfulfilled</span></td>
+            <td style="text-align: right;">
+              <button class="btn btn-outline" style="padding: 4px 12px; font-size: var(--text-xs);" data-slide-over="view-order">View</button>
+            </td>
           </tr>
           <tr>
-            <td><input type="checkbox"></td>
-            <td class="order-id">#10491</td>
-            <td>Oct 24, 11:30 AM</td>
-            <td>Michael Thomson</td>
-            <td style="font-weight: 500;">₹12,400</td>
-            <td><span class="badge" style="background:var(--color-success);color:white">Paid</span></td>
-            <td><span class="badge" style="background:var(--color-canvas-muted);">Processing</span></td>
+            <td><input type="checkbox" class="row-checkbox"></td>
+            <td style="font-weight: 500;">#10491</td>
+            <td style="color:var(--color-ink-secondary);">Yesterday, 09:15</td>
+            <td>Michael T.<br><span style="font-size:var(--text-xs);color:var(--color-ink-tertiary);">michael@example.com</span></td>
+            <td>₹12,400</td>
+            <td><span class="admin-badge admin-badge-success">Paid</span></td>
+            <td><span class="admin-badge admin-badge-success">Shipped</span></td>
+            <td style="text-align: right;">
+              <button class="btn btn-outline" style="padding: 4px 12px; font-size: var(--text-xs);" data-slide-over="view-order">View</button>
+            </td>
           </tr>
           <tr>
-            <td><input type="checkbox"></td>
-            <td class="order-id">#10490</td>
-            <td>Oct 23, 6:15 PM</td>
-            <td>Priya Reddy</td>
-            <td style="font-weight: 500;">₹8,900</td>
-            <td><span class="badge" style="background:var(--color-success);color:white">Paid</span></td>
-            <td><span class="badge" style="background:var(--color-ink);color:white">Shipped</span></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox"></td>
-            <td class="order-id">#10489</td>
-            <td>Oct 23, 4:00 PM</td>
-            <td>Emma Watson</td>
-            <td style="font-weight: 500;">₹124,500</td>
-            <td><span class="badge" style="background:var(--color-success);color:white">Paid</span></td>
-            <td><span class="badge" style="background:var(--color-ink);color:white">Shipped</span></td>
-          </tr>
-          <tr>
-            <td><input type="checkbox"></td>
-            <td class="order-id">#10488</td>
-            <td>Oct 23, 10:20 AM</td>
-            <td>James Chen</td>
-            <td style="font-weight: 500;">₹32,100</td>
-            <td><span class="badge" style="background:var(--color-warning);">Pending</span></td>
-            <td><span class="badge">Unfulfilled</span></td>
+            <td><input type="checkbox" class="row-checkbox"></td>
+            <td style="font-weight: 500;">#10490</td>
+            <td style="color:var(--color-ink-secondary);">Oct 24, 11:20</td>
+            <td>Priya R.<br><span style="font-size:var(--text-xs);color:var(--color-ink-tertiary);">priya.r@example.com</span></td>
+            <td>₹8,900</td>
+            <td><span class="admin-badge admin-badge-neutral">Pending</span></td>
+            <td><span class="admin-badge admin-badge-warning">Unfulfilled</span></td>
+            <td style="text-align: right;">
+              <button class="btn btn-outline" style="padding: 4px 12px; font-size: var(--text-xs);" data-slide-over="view-order">View</button>
+            </td>
           </tr>
         </tbody>
       </table>
-      <div style="padding: var(--space-4) var(--space-5); border-top: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; font-size: var(--text-sm); color: var(--color-ink-secondary);">
-        <span>Showing 1 to 5 of 1,245 orders</span>
-        <div style="display: flex; gap: var(--space-2);">
-          <button class="btn btn-outline" disabled style="padding: var(--space-2) var(--space-3)">Previous</button>
-          <button class="btn btn-outline" style="padding: var(--space-2) var(--space-3)">Next</button>
-        </div>
-      </div>
     </div>
+    
   </div>
 </main>
+
+<!-- Floating Bulk Actions Bar -->
+<div id="admin-bulk-actions" class="admin-bulk-actions">
+  <span id="bulk-selected-count" style="font-weight: 500;">0 selected</span>
+  <div style="width: 1px; height: 24px; background: rgba(255,255,255,0.2);"></div>
+  <button class="btn btn-outline" style="padding: var(--space-1) var(--space-3); font-size: var(--text-xs);">Mark as Paid</button>
+  <button class="btn btn-outline" style="padding: var(--space-1) var(--space-3); font-size: var(--text-xs);">Print Slips</button>
+  <button class="btn btn-outline" style="padding: var(--space-1) var(--space-3); font-size: var(--text-xs);">Export</button>
+  <button class="btn btn-outline" style="padding: var(--space-1) var(--space-3); font-size: var(--text-xs); color: #ff8a80; border-color: #ff8a80;">Archive</button>
+</div>
+
+<!-- Slide-Over Backdrop -->
+<div id="admin-slide-over-backdrop" class="admin-slide-over-backdrop"></div>
+
+<!-- Order Detail Slide-Over -->
+<!-- The order slide over is special as it needs to be very wide. We will use inline width on the admin-slide-over itself -->
+<div id="admin-slide-over" class="admin-slide-over" style="width: 800px; max-width: 100vw;">
+  <div class="admin-slide-over-header">
+    <div>
+      <div class="admin-slide-over-title" style="display: flex; align-items: center; gap: var(--space-3);">
+        Order #10492 
+        <span class="admin-badge admin-badge-success" style="font-size: var(--text-xs);">Paid</span>
+        <span class="admin-badge admin-badge-warning" style="font-size: var(--text-xs);">Unfulfilled</span>
+      </div>
+      <div style="font-size: var(--text-xs); color: var(--color-ink-secondary); margin-top: 4px;">Placed on October 25, 2024 at 14:30</div>
+    </div>
+    <div style="display: flex; align-items: center; gap: var(--space-2);">
+      <button class="btn btn-outline" style="padding: var(--space-2) var(--space-3); font-size: var(--text-sm);">Print Invoice</button>
+      <button class="admin-slide-over-close btn btn-outline" style="padding: var(--space-2); border: none;">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+  
+  <div class="admin-slide-over-content" style="background: var(--color-canvas-subtle);">
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--space-6);">
+      
+      <!-- Left Column: Items & Timeline -->
+      <div style="display: flex; flex-direction: column; gap: var(--space-6);">
+        <!-- Items -->
+        <div class="admin-card">
+          <div class="admin-card-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
+            <h4 class="admin-card-title">Unfulfilled (2 items)</h4>
+            <button class="btn btn-primary" style="padding: 4px 12px; font-size: var(--text-xs);">Fulfill Items</button>
+          </div>
+          
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-canvas-muted);">
+            <div style="display: flex; align-items: center; gap: var(--space-3);">
+              <div style="width: 48px; height: 48px; background: #E5E5E5; border-radius: var(--radius-sm);"></div>
+              <div>
+                <div style="font-weight: 500; font-size: var(--text-sm);">Oversized Linen Shirt</div>
+                <div style="font-size: var(--text-xs); color: var(--color-ink-secondary);">Black / Small</div>
+                <div style="font-size: var(--text-xs); color: var(--color-ink-tertiary);">SKU: MSN-LIN-BLK-S</div>
+              </div>
+            </div>
+            <div style="text-align: right; font-size: var(--text-sm);">
+              <div>₹12,500 x 1</div>
+              <div style="font-weight: 600;">₹12,500</div>
+            </div>
+          </div>
+          
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-top: var(--space-3);">
+            <div style="display: flex; align-items: center; gap: var(--space-3);">
+              <div style="width: 48px; height: 48px; background: #E5E5E5; border-radius: var(--radius-sm);"></div>
+              <div>
+                <div style="font-weight: 500; font-size: var(--text-sm);">Pleated Wide Leg Trousers</div>
+                <div style="font-size: var(--text-xs); color: var(--color-ink-secondary);">Navy / 32</div>
+                <div style="font-size: var(--text-xs); color: var(--color-ink-tertiary);">SKU: MSN-TR-NVY-32</div>
+              </div>
+            </div>
+            <div style="text-align: right; font-size: var(--text-sm);">
+              <div>₹16,700 x 2</div>
+              <div style="font-weight: 600;">₹33,400</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Payment Details -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h4 class="admin-card-title">Payment</h4>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-2); font-size: var(--text-sm);">
+            <span style="color: var(--color-ink-secondary);">Subtotal</span>
+            <span>₹45,900</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-2); font-size: var(--text-sm);">
+            <span style="color: var(--color-ink-secondary);">Shipping</span>
+            <span>Free</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: var(--space-2); font-size: var(--text-sm);">
+            <span style="color: var(--color-ink-secondary);">Tax</span>
+            <span>₹5,508</span>
+          </div>
+          <hr style="border:0; border-top: 1px solid var(--color-border); margin: var(--space-3) 0;">
+          <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: var(--text-base);">
+            <span>Total</span>
+            <span>₹51,408</span>
+          </div>
+          <div style="font-size: var(--text-xs); color: var(--color-ink-tertiary); text-align: right; margin-top: 4px;">Paid via Credit Card ending in 4242</div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h4 class="admin-card-title">Timeline</h4>
+          </div>
+          <div style="position: relative; padding-left: 20px; border-left: 2px solid var(--color-canvas-muted);">
+            
+            <!-- Comment Input -->
+            <div style="margin-bottom: var(--space-6); position: relative;">
+              <div style="position: absolute; left: -26px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--color-canvas-muted); border: 2px solid var(--color-white);"></div>
+              <div style="background: var(--color-canvas-subtle); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-3);">
+                <textarea class="admin-form-textarea" rows="2" placeholder="Leave a note or internal comment... Only visible to staff." style="border:none; background:transparent; box-shadow:none; padding:0; font-size:var(--text-sm); resize: none;"></textarea>
+                <div style="display: flex; justify-content: flex-end; margin-top: var(--space-2);">
+                  <button class="btn btn-outline" style="padding: 4px 12px; font-size: var(--text-xs);">Post</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Timeline Event -->
+            <div style="position: relative; margin-bottom: var(--space-4);">
+              <div style="position: absolute; left: -26px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--color-ink); border: 2px solid var(--color-white);"></div>
+              <div style="font-size: var(--text-sm); font-weight: 500;">Payment of ₹51,408 was processed on Razorpay.</div>
+              <div style="font-size: var(--text-xs); color: var(--color-ink-tertiary); margin-top: 2px;">Today, 14:31 PM</div>
+            </div>
+            
+            <!-- Timeline Event -->
+            <div style="position: relative;">
+              <div style="position: absolute; left: -26px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--color-ink); border: 2px solid var(--color-white);"></div>
+              <div style="font-size: var(--text-sm); font-weight: 500;">Order was placed by Sarah Jenkins.</div>
+              <div style="font-size: var(--text-xs); color: var(--color-ink-tertiary); margin-top: 2px;">Today, 14:30 PM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Column: Customer Info -->
+      <div style="display: flex; flex-direction: column; gap: var(--space-6);">
+        <!-- Customer Details -->
+        <div class="admin-card">
+          <div class="admin-card-header" style="display: flex; justify-content: space-between;">
+            <h4 class="admin-card-title">Customer</h4>
+            <a href="admin-customers.html" style="font-size: var(--text-xs); color: var(--color-ink); font-weight: 400;">View Profile</a>
+          </div>
+          <div style="font-size: var(--text-sm); font-weight: 500;">Sarah Jenkins</div>
+          <div style="font-size: var(--text-sm); color: var(--color-ink-secondary); margin-bottom: var(--space-3);">12 orders</div>
+          
+          <h5 style="margin: 0; margin-bottom: var(--space-2); font-size: var(--text-xs); color: var(--color-ink-secondary); text-transform: uppercase;">Contact Information</h5>
+          <div style="font-size: var(--text-sm); margin-bottom: 2px;">sarah.j@example.com</div>
+          <div style="font-size: var(--text-sm); margin-bottom: var(--space-4);">+91 98765 43210</div>
+
+          <h5 style="margin: 0; margin-bottom: var(--space-2); font-size: var(--text-xs); color: var(--color-ink-secondary); text-transform: uppercase;">Shipping Address</h5>
+          <div style="font-size: var(--text-sm); color: var(--color-ink); line-height: 1.5;">
+            Sarah Jenkins<br>
+            Flat 402, Sea View Apartments<br>
+            Carter Road, Bandra West<br>
+            Mumbai, Maharashtra 400050<br>
+            India
+          </div>
+        </div>
+        
+        <!-- Risk Analysis Placeholder -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h4 class="admin-card-title">Fraud Analysis</h4>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-success);">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            Low Risk
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+<style>
+  @media (max-width: 767px) {
+    #admin-sidebar-toggle { display: block !important; margin-right: var(--space-3); }
+  }
+</style>
 
 </body>
 </html>

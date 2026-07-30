@@ -84,6 +84,7 @@
   <button id="announcement-close" class="announcement-close" aria-label="Close"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button>
 </div>
 
+<header class="site-header">
 <nav id="main-nav" class="nav">
   <div class="container-wide nav-inner">
     <button id="nav-mobile-btn" class="nav-mobile-btn nav-action-btn" aria-label="Menu"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg></button>
@@ -97,11 +98,12 @@
     <div class="nav-actions">
       <button class="nav-action-btn" data-open-search aria-label="Search"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg></button>
       <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></a>
-      <a href="account/login.html" class="nav-action-btn" aria-label="Account"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></a>
+      <a href="customer-dashboard.html" class="nav-action-btn" aria-label="Account"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></a>
       <button class="nav-action-btn" data-open-cart aria-label="Cart"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg><span class="nav-badge" data-cart-count style="display:none">0</span></button>
     </div>
   </div>
 </nav>
+</header>
 
 <div id="mobile-nav-overlay" class="mobile-nav-overlay"></div>
 <div id="mobile-nav-drawer" class="mobile-nav-drawer"><div class="mobile-nav-header"><span class="nav-logo" style="font-size:1.4rem">MAISON</span><button id="mobile-nav-close" class="nav-action-btn" aria-label="Close"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button></div><nav class="mobile-nav-links"><a href="shop.html" class="mobile-nav-link">Shop <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a></nav></div>
@@ -118,6 +120,16 @@
 </div>
 
 <main>
+
+  <div class="container-wide" style="padding-top: var(--space-4); margin-bottom: calc(var(--space-4) * -1);">
+    <button class="global-back-btn" onclick="window.history.back()" aria-label="Go back">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
+        <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      <span>Back</span>
+    </button>
+  </div>
+
   <div class="container-wide">
     <div class="faq-layout">
 
@@ -173,7 +185,7 @@
             <div class="accordion-item"><button class="accordion-trigger">How long does standard delivery take? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary" style="line-height:var(--leading-relaxed)">Standard delivery takes 4–6 business days across most major Indian cities. Orders placed before 2pm IST on weekdays are dispatched the same day. During sale periods or peak seasons, delivery may take an additional 1–2 days.</div></div></div>
             <div class="accordion-item"><button class="accordion-trigger">Is shipping free? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Yes — standard shipping is free on all orders above ₹2,999. For orders below ₹2,999, a flat shipping fee of ₹99 applies. Express shipping (1–2 days) is available for ₹299 regardless of order value.</div></div></div>
             <div class="accordion-item"><button class="accordion-trigger">Do you ship internationally? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Currently, we ship to India only. We are working on international shipping options — sign up for our newsletter to be notified when this launches.</div></div></div>
-            <div class="accordion-item"><button class="accordion-trigger">How do I track my order? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Once your order ships, you'll receive an email with your tracking number and a link to the courier's tracking page. You can also track your order from your <a href="account/orders.html" style="text-decoration:underline">account orders page</a>.</div></div></div>
+            <div class="accordion-item"><button class="accordion-trigger">How do I track my order? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Once your order ships, you'll receive an email with your tracking number and a link to the courier's tracking page. You can also track your order from your <a href="customer-dashboard.html" style="text-decoration:underline">account orders page</a>.</div></div></div>
           </div>
         </section>
 
@@ -185,7 +197,7 @@
           </h2>
           <div class="accordion-list">
             <div class="accordion-item"><button class="accordion-trigger">What is your returns policy? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">We offer free returns within 30 days of delivery. Items must be unworn, unwashed, and returned with all original tags attached. Items marked as "Final Sale" cannot be returned.</div></div></div>
-            <div class="accordion-item"><button class="accordion-trigger">How do I start a return? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Go to your <a href="account/orders.html" style="text-decoration:underline">Orders page</a>, select the item you'd like to return, and click "Initiate Return". We'll send a courier to collect the item free of charge within 2–3 days.</div></div></div>
+            <div class="accordion-item"><button class="accordion-trigger">How do I start a return? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Go to your <a href="customer-dashboard.html" style="text-decoration:underline">Orders page</a>, select the item you'd like to return, and click "Initiate Return". We'll send a courier to collect the item free of charge within 2–3 days.</div></div></div>
             <div class="accordion-item"><button class="accordion-trigger">How long does a refund take? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Refunds are processed within 3–5 business days of us receiving your return. The amount will be credited to your original payment method. For UPI and bank transfers, it may take an additional 2–3 business days to appear in your account.</div></div></div>
             <div class="accordion-item"><button class="accordion-trigger">Can I exchange for a different size or colour? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Yes! Select "Exchange" instead of "Return" when initiating your request. We'll dispatch the replacement as soon as we receive your original item. If the replacement is a different price, we'll adjust accordingly.</div></div></div>
           </div>
@@ -238,7 +250,7 @@
           </h2>
           <div class="accordion-list">
             <div class="accordion-item"><button class="accordion-trigger">Do I need an account to order? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">No — you can check out as a guest. However, creating an account lets you track orders, save wishlists, manage returns, and receive personalised recommendations.</div></div></div>
-            <div class="accordion-item"><button class="accordion-trigger">How do I reset my password? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Go to the <a href="account/login.html" style="text-decoration:underline">Sign In page</a> and click "Forgot Password". We'll send a reset link to your registered email address within 2 minutes.</div></div></div>
+            <div class="accordion-item"><button class="accordion-trigger">How do I reset my password? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Go to the <a href="customer-dashboard.html" style="text-decoration:underline">Sign In page</a> and click "Forgot Password". We'll send a reset link to your registered email address within 2 minutes.</div></div></div>
           </div>
         </section>
 

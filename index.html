@@ -232,43 +232,95 @@
 <body>
 
 <!-- ============================================================
-     ANNOUNCEMENT BAR
+     OFFER TICKER BAR — Black, full-width
      ============================================================ -->
-<div id="announcement-bar" class="announcement-bar">
-  <span>✦ Free shipping on orders above ₹2,999 &nbsp;·&nbsp; Use code <strong>MAISON10</strong> for 10% off your first order ✦</span>
-  <button id="announcement-close" class="announcement-close" aria-label="Close announcement">
-    <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg>
+<div id="offer-ticker" class="offer-ticker">
+  <div class="offer-ticker-track" id="offer-ticker-track">
+    <span class="offer-ticker-item">✦ Free shipping on orders above ₹2,999</span>
+    <span class="offer-ticker-sep">·</span>
+    <span class="offer-ticker-item">Use code <strong>MAISON10</strong> for 10% off your first order</span>
+    <span class="offer-ticker-sep">·</span>
+    <span class="offer-ticker-item">New Season Arrivals — Shop the Edit</span>
+    <span class="offer-ticker-sep">·</span>
+    <span class="offer-ticker-item">Free Returns within 30 days</span>
+    <span class="offer-ticker-sep">·</span>
+    <span class="offer-ticker-item">✦ Free shipping on orders above ₹2,999</span>
+    <span class="offer-ticker-sep">·</span>
+    <span class="offer-ticker-item">Use code <strong>MAISON10</strong> for 10% off your first order</span>
+    <span class="offer-ticker-sep">·</span>
+    <span class="offer-ticker-item">New Season Arrivals — Shop the Edit</span>
+    <span class="offer-ticker-sep">·</span>
+    <span class="offer-ticker-item">Free Returns within 30 days</span>
+  </div>
+  <button id="offer-ticker-close" class="offer-ticker-close" aria-label="Close">
+    <svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg>
   </button>
 </div>
 
 <!-- ============================================================
-     NAVIGATION
+     EDITORIAL HEADER — Swarovski-style 3-tier
      ============================================================ -->
-<nav id="main-nav" class="nav nav-light-theme" role="navigation" aria-label="Main navigation">
-  <div class="container-wide nav-inner" style="justify-content: space-between; position: relative;">
-
-    <div style="display: flex; align-items: center; gap: var(--space-4);">
-      <!-- Mobile Menu Button -->
-      <button id="nav-mobile-btn" class="nav-mobile-btn nav-action-btn" aria-label="Open menu" aria-expanded="false">
-        <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>
-      </button>
-
-      <!-- Expanding Search -->
-      <div class="expanding-search hide-mobile">
-        <svg class="expanding-search-icon" width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
-        <input class="expanding-search-input" type="search" placeholder="Search..." autocomplete="off">
+<header id="site-header-editorial" class="editorial-header">
+  
+  <!-- Tier 1: Utility Bar -->
+  <div class="editorial-utility-bar hide-mobile">
+    <div class="container-wide" style="display:flex;align-items:center;justify-content:space-between;height:100%">
+      <!-- Left utility -->
+      <div style="display:flex;align-items:center;gap:var(--space-6)">
+        <a href="brand-story.html" class="editorial-utility-link">
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="1.8"/></svg>
+          Our Story
+        </a>
+        <a href="sustainability.html" class="editorial-utility-link">
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M2 12h20"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+          Sustainability
+        </a>
+      </div>
+      <!-- Center info -->
+      <div class="editorial-utility-center">Free Shipping over ₹2,999 · Easy 30-Day Returns</div>
+      <!-- Right utility -->
+      <div style="display:flex;align-items:center;gap:var(--space-6)">
+        <a href="contact.html" class="editorial-utility-link">Help</a>
+        <a href="customer-dashboard.html" class="editorial-utility-link">
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+          Sign In
+        </a>
+        <a href="wishlist.html" class="editorial-utility-link">
+          <svg width="13" height="13" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          Wishlist
+        </a>
       </div>
     </div>
+  </div>
 
-    <!-- Center Logo -->
-    <a href="index.html" class="nav-logo" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);" aria-label="MAISON Home">MAISON</a>
+  <!-- Tier 2: Giant Centered Logo -->
+  <div class="editorial-logo-row">
+    <a href="index.html" class="editorial-main-logo" aria-label="MAISON Home">MAISON</a>
+    <!-- Mobile actions shown here only -->
+    <div class="editorial-mobile-actions">
+      <button id="nav-mobile-btn" class="nav-action-btn show-mobile" aria-label="Open menu" aria-expanded="false">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <button class="nav-action-btn show-mobile" data-open-search aria-label="Search">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+      </button>
+      <button class="nav-action-btn show-mobile" data-open-cart aria-label="Cart">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+        <span class="nav-badge" data-cart-count style="display:none">0</span>
+      </button>
+    </div>
+  </div>
 
-    <!-- Right Actions -->
-    <div class="nav-actions">
-      <!-- Desktop Links (Simplified) -->
-      <div class="nav-links hide-mobile" role="list" style="margin-right: var(--space-4);">
+  <!-- Tier 3: Nav Links Row -->
+  <nav id="main-nav" class="editorial-nav-row hide-mobile" role="navigation" aria-label="Main navigation">
+    <div class="container-wide" style="display:flex;align-items:center;justify-content:space-between;height:100%">
+      <!-- Left nav links -->
+      <div style="display:flex;align-items:center;gap:var(--space-8)">
         <div class="mega-menu-wrapper">
-          <a href="shop.html" class="nav-link underline-grow">Shop</a>
+          <a href="shop.html" class="editorial-nav-link">New In</a>
+        </div>
+        <div class="mega-menu-wrapper">
+          <a href="shop.html" class="editorial-nav-link">Shop All</a>
           <div class="mega-menu">
             <div>
               <div class="mega-menu-col-title">Categories</div>
@@ -283,36 +335,71 @@
               <div class="mega-menu-col-title">Featured</div>
               <div class="mega-menu-featured">
                 <a href="shop.html" class="mega-menu-feature-card">
-                  <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Summer Collection" class="mega-menu-feature-img">
+                  <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Summer Collection" class="mega-menu-feature-img" loading="lazy" decoding="async">
                   <div class="mega-menu-feature-title">Summer Collection</div>
                 </a>
                 <a href="shop.html" class="mega-menu-feature-card">
-                  <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=80" alt="Essentials" class="mega-menu-feature-img">
+                  <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=80" alt="Essentials" class="mega-menu-feature-img" loading="lazy" decoding="async">
                   <div class="mega-menu-feature-title">Everyday Essentials</div>
                 </a>
               </div>
             </div>
           </div>
         </div>
-        <a href="collections.html" class="nav-link underline-grow">Collections</a>
+        <a href="collections.html" class="editorial-nav-link">Collections</a>
+        <a href="lookbook.html" class="editorial-nav-link">Lookbook</a>
+        <a href="brand-story.html" class="editorial-nav-link">Our Story</a>
       </div>
+      <!-- Right: Search + Cart -->
+      <div style="display:flex;align-items:center;gap:var(--space-4)">
+        <button class="editorial-nav-icon" data-open-search aria-label="Search">
+          <svg width="19" height="19" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+        </button>
+        <button class="editorial-nav-icon" data-open-cart aria-label="Cart" style="position:relative">
+          <svg width="19" height="19" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+          <span class="nav-badge" data-cart-count style="display:none">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
 
-      <!-- Wishlist -->
-      <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist">
-        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+</header>
+
+<!-- Compact Sticky Nav (appears on scroll) -->
+<div id="sticky-nav-compact" class="sticky-nav-compact">
+  <div class="container-wide" style="display:flex;align-items:center;justify-content:space-between;height:100%">
+    <!-- Left: Mobile hamburger + nav links -->
+    <div style="display:flex;align-items:center;gap:var(--space-6)">
+      <button id="nav-mobile-btn-sticky" class="nav-action-btn show-mobile" aria-label="Open menu">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div class="hide-mobile" style="display:flex;align-items:center;gap:var(--space-6)">
+        <a href="shop.html" class="sticky-nav-link">Shop</a>
+        <a href="collections.html" class="sticky-nav-link">Collections</a>
+        <a href="lookbook.html" class="sticky-nav-link">Lookbook</a>
+      </div>
+    </div>
+    <!-- Center: Logo -->
+    <a href="index.html" class="sticky-nav-logo">MAISON</a>
+    <!-- Right: Icons -->
+    <div style="display:flex;align-items:center;gap:var(--space-3)">
+      <button class="nav-action-btn" data-open-search aria-label="Search">
+        <svg width="19" height="19" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+      </button>
+      <a href="wishlist.html" class="nav-action-btn hide-mobile" aria-label="Wishlist">
+        <svg width="19" height="19" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
       </a>
-      <!-- Account -->
-      <a href="account/login.html" class="nav-action-btn" aria-label="Account">
-        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+      <a href="customer-dashboard.html" class="nav-action-btn hide-mobile" aria-label="Account">
+        <svg width="19" height="19" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
       </a>
-      <!-- Cart -->
-      <button class="nav-action-btn" data-open-cart aria-label="Cart">
-        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+      <button class="nav-action-btn" data-open-cart aria-label="Cart" style="position:relative">
+        <svg width="19" height="19" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
         <span class="nav-badge" data-cart-count style="display:none">0</span>
       </button>
     </div>
   </div>
-</nav>
+</div>
+
 
 <!-- Mobile Nav Overlay -->
 <div id="mobile-nav-overlay" class="mobile-nav-overlay" aria-hidden="true"></div>
@@ -333,7 +420,7 @@
     <a href="contact.html" class="mobile-nav-link">Contact <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
   </nav>
   <div style="padding: var(--space-6); border-top: 1px solid var(--color-border);">
-    <a href="account/login.html" class="btn btn-primary btn-full">Sign In / Register</a>
+    <a href="customer-dashboard.html" class="btn btn-primary btn-full">Sign In / Register</a>
   </div>
 </div>
 
@@ -421,8 +508,8 @@
 <section class="hero" aria-label="Hero">
   <img
     class="hero-media anim-geom-reveal continuous-zoom parallax-bg"
-    src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&q=85"
-    alt="MAISON Summer Collection — a woman in elegant linen clothing"
+    src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1920&q=85"
+    alt="MAISON Premium Fashion Collection"
     loading="eager"
     fetchpriority="high"
     data-speed="0.2"
@@ -878,13 +965,13 @@
         <div class="footer-logo">MAISON</div>
         <p class="footer-tagline">Premium clothing crafted with intention. Timeless silhouettes. Thoughtful materials.</p>
         <div class="footer-social" aria-label="Social media links">
-          <a href="#" class="footer-social-link" aria-label="Instagram">
+          <a href="https://instagram.com/maison" class="footer-social-link" aria-label="Instagram">
             <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
           </a>
-          <a href="#" class="footer-social-link" aria-label="Facebook">
+          <a href="https://facebook.com/maison" class="footer-social-link" aria-label="Facebook">
             <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
           </a>
-          <a href="#" class="footer-social-link" aria-label="Pinterest">
+          <a href="https://pinterest.com/maison" class="footer-social-link" aria-label="Pinterest">
             <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" d="M12 2C6.477 2 2 6.477 2 12c0 4.236 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.598-.299-1.482c0-1.388.806-2.428 1.808-2.428.854 0 1.267.64 1.267 1.408 0 .858-.546 2.14-.828 3.33-.236.995.499 1.806 1.476 1.806 1.772 0 3.137-1.867 3.137-4.562 0-2.387-1.715-4.055-4.163-4.055-2.836 0-4.498 2.127-4.498 4.325 0 .856.329 1.773.74 2.274a.3.3 0 01.069.286l-.275 1.124c-.044.18-.146.218-.336.131-1.249-.582-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
           </a>
         </div>
@@ -920,9 +1007,9 @@
         </ul>
         <h3 class="footer-col-title" style="margin-top:var(--space-6)">Account</h3>
         <ul class="footer-links">
-          <li><a href="account/login.html" class="footer-link">Sign In</a></li>
-          <li><a href="account/register.html" class="footer-link">Register</a></li>
-          <li><a href="account/orders.html" class="footer-link">My Orders</a></li>
+          <li><a href="customer-dashboard.html" class="footer-link">Sign In</a></li>
+          <li><a href="customer-dashboard.html" class="footer-link">Register</a></li>
+          <li><a href="customer-dashboard.html" class="footer-link">My Orders</a></li>
           <li><a href="wishlist.html" class="footer-link">Wishlist</a></li>
         </ul>
       </div>
@@ -930,9 +1017,9 @@
     <div class="footer-bottom">
       <p class="footer-copyright">© 2024 MAISON. All rights reserved.</p>
       <div class="footer-legal">
-        <a href="#" class="footer-legal-link">Privacy Policy</a>
-        <a href="#" class="footer-legal-link">Terms of Service</a>
-        <a href="#" class="footer-legal-link">Cookie Policy</a>
+        <a href="policies.html#privacy" class="footer-legal-link">Privacy Policy</a>
+        <a href="policies.html#terms" class="footer-legal-link">Terms of Service</a>
+        <a href="policies.html#privacy" class="footer-legal-link">Cookie Policy</a>
       </div>
     </div>
   </div>
@@ -947,5 +1034,66 @@
 <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
 <script src="js/main.js"></script>
+<script>
+/* ---- Offer Ticker Close ---- */
+document.getElementById('offer-ticker-close')?.addEventListener('click', () => {
+  const ticker = document.getElementById('offer-ticker');
+  if (ticker) {
+    ticker.style.transition = 'height 0.3s ease, opacity 0.3s ease';
+    ticker.style.height = '0';
+    ticker.style.opacity = '0';
+    ticker.style.overflow = 'hidden';
+    // Shift editorial header up
+    const header = document.getElementById('site-header-editorial');
+    if (header) header.style.top = '0';
+    setTimeout(() => ticker.remove(), 350);
+  }
+});
+
+/* ---- Sticky Compact Nav on Scroll ---- */
+(function() {
+  const stickyNav = document.getElementById('sticky-nav-compact');
+  const editorialHeader = document.getElementById('site-header-editorial');
+  if (!stickyNav) return;
+
+  // Use absolute positioning driven by JS (workaround for body transform breaking fixed)
+  stickyNav.style.position = 'absolute';
+  stickyNav.style.top = '-80px';
+
+  let isVisible = false;
+
+  function onScroll() {
+    const scrollY = window.scrollY || window.pageYOffset;
+    const headerHeight = editorialHeader ? editorialHeader.offsetHeight : 180;
+    const shouldShow = scrollY > headerHeight - 20;
+
+    if (shouldShow !== isVisible) {
+      isVisible = shouldShow;
+      stickyNav.style.transition = 'top 0.4s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.4s ease';
+    }
+
+    if (shouldShow) {
+      // Position at top of current scroll + offset
+      stickyNav.style.top = (scrollY + 12) + 'px';
+      stickyNav.classList.add('is-visible');
+    } else {
+      stickyNav.style.top = (scrollY - 80) + 'px';
+      stickyNav.classList.remove('is-visible');
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll(); // run once on load
+
+  /* Connect sticky mobile hamburger to the same drawer */
+  document.getElementById('nav-mobile-btn-sticky')?.addEventListener('click', () => {
+    const overlay = document.getElementById('mobile-nav-overlay');
+    const drawer  = document.getElementById('mobile-nav-drawer');
+    if (overlay) overlay.classList.add('active');
+    if (drawer)  drawer.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  });
+})();
+</script>
 </body>
 </html>

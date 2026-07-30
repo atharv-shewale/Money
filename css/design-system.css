@@ -40,10 +40,12 @@
   --color-info:          #2563EB;
   --color-info-bg:       #EFF6FF;
 
-  /* --- Overlays --- */
+  /* --- Overlays & Glass --- */
   --color-overlay-sm:    rgba(15, 14, 12, 0.3);
   --color-overlay-md:    rgba(15, 14, 12, 0.55);
   --color-overlay-lg:    rgba(15, 14, 12, 0.80);
+  --glass-bg:            rgba(250, 249, 246, 0.85); /* Canvas with opacity for blur */
+  --glass-blur:          blur(12px);
 
   /* --- White / Pure --- */
   --color-white:         #FFFFFF;
@@ -154,16 +156,16 @@
    ============================================================ */
 :root {
   --duration-instant: 50ms;
-  --duration-fast:    150ms;
-  --duration-base:    220ms;
-  --duration-slow:    350ms;
-  --duration-slower:  500ms;
+  --duration-fast:    180ms; /* Minimum target for UI */
+  --duration-base:    220ms; /* Target: 180-250ms */
+  --duration-slow:    280ms;
+  --duration-slower:  350ms; /* Layout transition upper bound */
   --duration-slowest: 700ms;
 
-  --ease-out:     cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in:      cubic-bezier(0.64, 0, 0.78, 0);
-  --ease-in-out:  cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out:     cubic-bezier(0, 0, 0.2, 1);
+  --ease-in:      cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out:  cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring:  cubic-bezier(0.175, 0.885, 0.32, 1.275);
   --ease-linear:  linear;
 }
 

@@ -64,6 +64,7 @@
 <body>
 
 <!-- Nav -->
+<header class="site-header">
 <nav id="main-nav" class="nav">
   <div class="container-wide nav-inner">
     <button id="nav-mobile-btn" class="nav-mobile-btn nav-action-btn" aria-label="Menu">
@@ -86,6 +87,7 @@
     </div>
   </div>
 </nav>
+</header>
 
 <!-- Mobile nav -->
 <div id="mobile-nav-overlay" class="mobile-nav-overlay"></div>
@@ -104,7 +106,11 @@
 
 <main class="main-content">
   <div class="categories-header">
-    <div class="container">
+    <div class="container" style="position:relative">
+      <button class="global-back-btn" onclick="history.back()" style="position:absolute; left:var(--space-6); top:var(--space-4);">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back
+      </button>
       <h1 class="text-4xl font-serif">Categories</h1>
       <p class="text-ink-secondary mt-2">Explore the wardrobe essentials</p>
     </div>

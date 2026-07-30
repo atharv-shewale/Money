@@ -202,7 +202,17 @@ const Nav = {
   onScroll() {
     const y = window.scrollY;
     if (!this.nav) return;
+    
+    // Original is-scrolled logic
     this.nav.classList.toggle('is-scrolled', y > 20);
+    
+    // Sticky/Floating header logic
+    const header = this.nav.closest('header') || this.nav;
+    if (y > 100) {
+      header.classList.add('is-sticky');
+    } else {
+      header.classList.remove('is-sticky');
+    }
     
     // Toggle light theme back to dark on scroll if it started light
     if (this.isLightNav) {
@@ -310,53 +320,73 @@ const Search = {
     const resultsEl = $('#search-results');
     if (!resultsEl) return;
 
-    const q = query.toLowerCase();
-    const matches = this.products.filter(p =>
-      p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)
-    );
-
-    if (matches.length === 0) {
-      resultsEl.innerHTML = `
-        <div style="padding:var(--space-5) 0;text-align:center;color:var(--color-ink-tertiary);font-size:var(--text-sm);">
-          No results for <strong style="color:var(--color-ink)">"${query}"</strong>
-        </div>`;
-      return;
-    }
-
+    // Show skeletons first
     resultsEl.innerHTML = `
       <div style="display:flex;flex-direction:column;gap:2px;">
-        ${matches.map((p, i) => `
-          <a href="${p.href}" class="search-result-item" style="
-            display:flex;align-items:center;justify-content:space-between;
-            padding:var(--space-3) var(--space-2);border-radius:var(--radius-md);
-            text-decoration:none;color:var(--color-ink);
-            transition:background 0.15s;
-            animation:fadeUp 0.2s both;
-            animation-delay:${i * 30}ms;
-          "
-          onmouseenter="this.style.background='var(--color-canvas-subtle)'"
-          onmouseleave="this.style.background=''"
-          >
-            <div style="display:flex;align-items:center;gap:var(--space-3);">
-              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" style="color:var(--color-ink-tertiary);flex-shrink:0">
-                <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
-              </svg>
-              <div>
-                <div style="font-size:var(--text-sm);font-weight:var(--weight-medium)">${p.name}</div>
-                <div style="font-size:var(--text-xs);color:var(--color-ink-tertiary)">${p.brand}</div>
+        ${Array.from({length: 3}).map(() => `
+          <div class="search-result-item" style="display:flex;align-items:center;justify-content:space-between;padding:var(--space-3) var(--space-2);border-radius:var(--radius-md);">
+            <div style="display:flex;align-items:center;gap:var(--space-3);width:100%">
+              <div class="skeleton" style="width:14px;height:14px;border-radius:50%;flex-shrink:0"></div>
+              <div style="flex:1">
+                <div class="skeleton skeleton-text short" style="margin-bottom:4px"></div>
+                <div class="skeleton skeleton-text" style="width:30%;height:10px"></div>
               </div>
-              ${p.tag ? `<span style="font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--color-accent-subtle);color:var(--color-accent-dark)">${p.tag}</span>` : ''}
             </div>
-            <span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-ink-secondary)">${p.price}</span>
-          </a>
+          </div>
         `).join('')}
       </div>
-      <div style="padding-top:var(--space-3);text-align:center;">
-        <a href="shop.html?q=${encodeURIComponent(query)}" style="
-          font-size:var(--text-xs);color:var(--color-accent-dark);
-          font-weight:var(--weight-medium);text-decoration:underline;text-underline-offset:3px;
-        ">View all results for "${query}"</a>
-      </div>`;
+    `;
+
+    setTimeout(() => {
+      const q = query.toLowerCase();
+      const matches = this.products.filter(p =>
+        p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)
+      );
+
+      if (matches.length === 0) {
+        resultsEl.innerHTML = `
+          <div style="padding:var(--space-5) 0;text-align:center;color:var(--color-ink-tertiary);font-size:var(--text-sm);">
+            No results for <strong style="color:var(--color-ink)">"${query}"</strong>
+          </div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:2px;">
+          ${matches.map((p, i) => `
+            <a href="${p.href}" class="search-result-item" style="
+              display:flex;align-items:center;justify-content:space-between;
+              padding:var(--space-3) var(--space-2);border-radius:var(--radius-md);
+              text-decoration:none;color:var(--color-ink);
+              transition:background 0.15s;
+              animation:fadeUp 0.2s both;
+              animation-delay:${i * 30}ms;
+            "
+            onmouseenter="this.style.background='var(--color-canvas-subtle)'"
+            onmouseleave="this.style.background=''"
+            >
+              <div style="display:flex;align-items:center;gap:var(--space-3);">
+                <svg width="14" height="14" fill="none" viewBox="0 0 24 24" style="color:var(--color-ink-tertiary);flex-shrink:0">
+                  <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+                </svg>
+                <div>
+                  <div style="font-size:var(--text-sm);font-weight:var(--weight-medium)">${p.name}</div>
+                  <div style="font-size:var(--text-xs);color:var(--color-ink-tertiary)">${p.brand}</div>
+                </div>
+                ${p.tag ? `<span style="font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--color-accent-subtle);color:var(--color-accent-dark)">${p.tag}</span>` : ''}
+              </div>
+              <span style="font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-ink-secondary)">${p.price}</span>
+            </a>
+          `).join('')}
+        </div>
+        <div style="padding-top:var(--space-3);text-align:center;">
+          <a href="shop.html?q=${encodeURIComponent(query)}" style="
+            font-size:var(--text-xs);color:var(--color-accent-dark);
+            font-weight:var(--weight-medium);text-decoration:underline;text-underline-offset:3px;
+          ">View all results for "${query}"</a>
+        </div>
+      `;
+    }, 400); // skeleton display time
   }
 };
 
@@ -1039,6 +1069,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Premium UI Enhancements
   UIEnhancements.init();
+  
+  // PDP Sticky Bar
+  PDPStickyBar.init();
 
   // Sync state
   State.syncCart();
@@ -1050,3 +1083,31 @@ document.addEventListener('DOMContentLoaded', () => {
   console.log('%cMAISON', 'font-family:Georgia,serif;font-size:32px;font-weight:300;color:#C4A882;letter-spacing:0.3em');
   console.log('%cPremium Fashion Platform v1.0', 'font-size:11px;color:#7a7669;letter-spacing:0.1em');
 });
+
+/* ============================================================
+   PDP STICKY BAR
+   ============================================================ */
+const PDPStickyBar = {
+  init() {
+    this.bar = document.getElementById('pdp-sticky-bar');
+    this.mainAddBtn = document.getElementById('pdp-add-to-cart');
+    if (!this.bar) return;
+
+    // We can observe the pdp-info or main actions.
+    const sentinel = document.getElementById('pdp-add-to-cart');
+    if (!sentinel) return;
+
+    this.observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        // If main button is out of view (above the viewport), show sticky bar
+        if (entry.boundingClientRect.y < 0 && !entry.isIntersecting) {
+          this.bar.classList.add('is-visible');
+        } else {
+          this.bar.classList.remove('is-visible');
+        }
+      });
+    }, { threshold: 0 });
+
+    this.observer.observe(sentinel);
+  }
+};

@@ -3,296 +3,146 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Inventory — MAISON</title>
+  <title>Inventory — Admin Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/design-system.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/admin.css">
-  <style>
-    body {
-      background: var(--color-canvas-subtle);
-      margin: 0;
-      padding: 0;
-      display: flex;
-      min-height: 100vh;
-    }
-    
-    .admin-sidebar {
-      width: 260px;
-      background: var(--color-white);
-      border-right: 1px solid var(--color-border);
-      display: flex;
-      flex-direction: column;
-      position: fixed;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      z-index: 10;
-    }
-    
-    .admin-logo {
-      padding: var(--space-6);
-      font-family: var(--font-serif);
-      font-size: var(--text-2xl);
-      border-bottom: 1px solid var(--color-border);
-      text-decoration: none;
-      color: var(--color-ink);
-    }
-    
-    .admin-nav {
-      flex: 1;
-      padding: var(--space-4) 0;
-      overflow-y: auto;
-    }
-    
-    .admin-nav-item {
-      display: block;
-      padding: var(--space-3) var(--space-6);
-      color: var(--color-ink-secondary);
-      text-decoration: none;
-      font-weight: 500;
-      transition: all var(--duration-fast);
-      border-left: 3px solid transparent;
-    }
-    
-    .admin-nav-item:hover {
-      background: var(--color-canvas-subtle);
-      color: var(--color-ink);
-    }
-    
-    .admin-nav-item.active {
-      background: var(--color-canvas-muted);
-      color: var(--color-ink);
-      border-left-color: var(--color-ink);
-    }
-    
-    .admin-main {
-      flex: 1;
-      margin-left: 260px;
-      display: flex;
-      flex-direction: column;
-    }
-    
-    .admin-header {
-      background: var(--color-white);
-      border-bottom: 1px solid var(--color-border);
-      padding: var(--space-4) var(--space-8);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 5;
-    }
-    
-    .admin-content {
-      padding: var(--space-8);
-      flex: 1;
-    }
-    
-    @media (max-width: 767px) {
-      .admin-sidebar { display: none; }
-      .admin-main { margin-left: 0; }
-    }
-    
-    .admin-table-wrapper {
-      background: var(--color-white);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-    }
-    
-    .admin-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-    
-    .admin-table th, .admin-table td {
-      padding: var(--space-4) var(--space-5);
-      text-align: left;
-      border-bottom: 1px solid var(--color-border);
-      font-size: var(--text-sm);
-    }
-    
-    .admin-table th {
-      color: var(--color-ink-secondary);
-      font-weight: 500;
-      background: var(--color-canvas-subtle);
-    }
-    
-    .admin-table tr:last-child td {
-      border-bottom: none;
-    }
-    
-    .admin-table tbody tr:hover {
-      background: var(--color-canvas-subtle);
-    }
-    
-    .product-cell {
-      display: flex;
-      align-items: center;
-      gap: var(--space-3);
-    }
-    
-    .product-cell-img {
-      width: 32px;
-      height: 32px;
-      border-radius: var(--radius-sm);
-      object-fit: cover;
-      background: var(--color-canvas-muted);
-    }
-    
-    .product-cell-name {
-      font-weight: 500;
-      color: var(--color-ink);
-    }
-    
-    .product-cell-sku {
-      font-size: var(--text-xs);
-      color: var(--color-ink-tertiary);
-    }
-    
-    .inventory-input {
-      width: 80px;
-      padding: var(--space-2);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      font-family: var(--font-mono);
-      text-align: right;
-    }
-  </style>
+  <link rel="stylesheet" href="css/admin-design-system.css">
+  <script src="js/admin-core.js" defer></script>
 </head>
-<body>
+<body class="admin-body">
 
 <aside class="admin-sidebar">
-  <a href="index.html" class="admin-logo">MAISON<br><span style="font-size:12px;font-family:var(--font-sans);color:var(--color-ink-tertiary)">ADMIN PORTAL</span></a>
-  <nav class="admin-nav">
-    <a href="admin-dashboard.html" class="admin-nav-item">Dashboard</a>
-    <a href="admin-products.html" class="admin-nav-item">Products</a>
-    <a href="admin-categories.html" class="admin-nav-item">Categories</a>
-    <a href="admin-collections.html" class="admin-nav-item">Collections</a>
-    <a href="admin-inventory.html" class="admin-nav-item active">Inventory</a>
-  </nav>
-  <div style="padding: var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--text-xs); color: var(--color-ink-tertiary);">
-    Logged in as Admin
+  <div class="admin-logo">
+    <span style="font-family: var(--font-serif); font-weight: 600;">MAISON</span>
   </div>
+  <nav class="admin-nav">
+    <div class="admin-nav-group">
+      <div class="admin-nav-group-title">Overview</div>
+      <a href="admin-dashboard.html" class="admin-nav-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Dashboard
+      </a>
+    </div>
+    
+    <div class="admin-nav-group">
+      <div class="admin-nav-group-title">Catalog</div>
+      <a href="admin-products.html" class="admin-nav-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        Products
+      </a>
+      <a href="admin-categories.html" class="admin-nav-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        Categories
+      </a>
+      <a href="admin-collections.html" class="admin-nav-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        Collections
+      </a>
+      <a href="admin-inventory.html" class="admin-nav-item active">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+        Inventory
+      </a>
+    </div>
+
+    <!-- Other sidebar links abbreviated -->
+  </nav>
 </aside>
 
 <main class="admin-main">
   <header class="admin-header">
-    <div style="font-size: var(--text-lg); font-weight: 600;">Inventory Management</div>
-    <div style="display: flex; align-items: center; gap: var(--space-4);">
-      <a href="index.html" class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: var(--text-xs);">View Store</a>
-      <div style="width: 32px; height: 32px; background: var(--color-ink); border-radius: 50%; color: var(--color-white); display: flex; align-items: center; justify-content: center; font-size: 12px;">A</div>
+    <div class="admin-header-title">
+      <button id="admin-sidebar-toggle" style="background:none;border:none;cursor:pointer;display:none;padding:0;margin-right:16px;">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      Inventory
+    </div>
+    <div class="admin-header-actions">
+      <div class="admin-search-bar">
+        <svg width="16" height="16" fill="none" stroke="var(--color-ink-tertiary)" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input type="text" placeholder="Search by SKU or name">
+      </div>
+      <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: var(--text-sm);">Export</button>
     </div>
   </header>
   
-  <div class="admin-content fade-up">
-    <div class="admin-table-wrapper">
-      <div class="table-toolbar">
-        <div class="table-toolbar-left">
-          <input type="text" class="table-search-input" placeholder="Search by SKU or Name...">
-          <select class="input" style="padding: var(--space-2); width: auto;">
-            <option>All Locations</option>
-            <option>Main Warehouse</option>
-            <option>Retail Store</option>
-          </select>
-        </div>
-        <div class="table-toolbar-right">
-          <button class="btn btn-primary">Save Changes</button>
-        </div>
+  <div class="admin-content">
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6);">
+      <div class="admin-tabs" style="margin-bottom: 0; border-bottom: none;">
+        <div class="admin-tab active">All (342)</div>
+        <div class="admin-tab" style="color:var(--color-error);">Out of Stock (12)</div>
+        <div class="admin-tab" style="color:var(--color-warning);">Low Stock (45)</div>
       </div>
+      <div style="display: flex; gap: var(--space-3);">
+        <button class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: var(--text-sm);">Filter</button>
+      </div>
+    </div>
+
+    <div class="admin-table-container">
       <table class="admin-table">
         <thead>
           <tr>
-            <th>Product Variant</th>
-            <th>Location</th>
+            <th style="width: 40px;"><input type="checkbox" id="selectAll"></th>
+            <th>Product / Variant</th>
+            <th>SKU</th>
+            <th>Status</th>
+            <th>Reserved</th>
             <th>Available</th>
-            <th>Update Quantity</th>
-            <th>Status Indicator</th>
+            <th style="text-align: right;">Update</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>
-              <div class="product-cell">
-                <img src="https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=100&q=80" alt="Tailored Wool Coat" class="product-cell-img">
-                <div>
-                  <div class="product-cell-name">The Tailored Wool Coat (Size: M, Color: Camel)</div>
-                  <div class="product-cell-sku">SKU: W-COAT-01-M-CML</div>
-                </div>
+            <td><input type="checkbox" class="row-checkbox"></td>
+            <td style="display: flex; align-items: center; gap: var(--space-3);">
+              <div style="width: 40px; height: 40px; background: #E5E5E5; border-radius: var(--radius-sm);"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=100&q=80" style="width:100%; height:100%; object-fit:cover; border-radius: var(--radius-sm);" loading="lazy" decoding="async"></div>
+              <div>
+                <div style="font-weight: 500; color: var(--color-ink);">Oversized Linen Shirt</div>
+                <div style="font-size: var(--text-xs); color: var(--color-ink-secondary);">Black / Small</div>
               </div>
             </td>
-            <td>Main Warehouse</td>
-            <td style="font-weight: 500;">34</td>
-            <td><input type="number" class="inventory-input" value="34"></td>
-            <td>
-              <div class="inventory-bar">
-                <div class="inventory-fill full" style="width: 80%"></div>
-              </div>
-              <span class="inventory-badge in-stock" style="margin-top: 4px;">In Stock</span>
+            <td>MSN-LIN-BLK-S</td>
+            <td><span class="admin-badge admin-badge-success">In Stock</span></td>
+            <td>12</td>
+            <td><span style="font-weight: 600;">133</span></td>
+            <td style="text-align: right;">
+              <button class="btn btn-outline" data-slide-over="adjust-inventory" style="padding: 4px 12px; font-size: var(--text-xs);">Adjust</button>
             </td>
           </tr>
           <tr>
-            <td>
-              <div class="product-cell">
-                <img src="https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=100&q=80" alt="Tailored Wool Coat" class="product-cell-img">
-                <div>
-                  <div class="product-cell-name">The Tailored Wool Coat (Size: S, Color: Camel)</div>
-                  <div class="product-cell-sku">SKU: W-COAT-01-S-CML</div>
-                </div>
+            <td><input type="checkbox" class="row-checkbox"></td>
+            <td style="display: flex; align-items: center; gap: var(--space-3);">
+              <div style="width: 40px; height: 40px; background: #E5E5E5; border-radius: var(--radius-sm);"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=100&q=80" style="width:100%; height:100%; object-fit:cover; border-radius: var(--radius-sm);" loading="lazy" decoding="async"></div>
+              <div>
+                <div style="font-weight: 500; color: var(--color-ink);">Oversized Linen Shirt</div>
+                <div style="font-size: var(--text-xs); color: var(--color-ink-secondary);">Black / Medium</div>
               </div>
             </td>
-            <td>Main Warehouse</td>
-            <td style="font-weight: 500; color: var(--color-warning);">5</td>
-            <td><input type="number" class="inventory-input" value="5"></td>
-            <td>
-              <div class="inventory-bar">
-                <div class="inventory-fill medium" style="width: 15%"></div>
-              </div>
-              <span class="inventory-badge low-stock" style="margin-top: 4px;">Low Stock</span>
+            <td>MSN-LIN-BLK-M</td>
+            <td><span class="admin-badge admin-badge-warning">Low Stock</span></td>
+            <td>2</td>
+            <td><span style="font-weight: 600; color: #F59E0B;">6</span></td>
+            <td style="text-align: right;">
+              <button class="btn btn-outline" data-slide-over="adjust-inventory" style="padding: 4px 12px; font-size: var(--text-xs);">Adjust</button>
             </td>
           </tr>
           <tr>
-            <td>
-              <div class="product-cell">
-                <div class="product-cell-img" style="background:var(--color-canvas-muted)"></div>
-                <div>
-                  <div class="product-cell-name">Cashmere Turtleneck (Size: L, Color: Navy)</div>
-                  <div class="product-cell-sku">SKU: M-KNT-05-L-NVY</div>
-                </div>
+            <td><input type="checkbox" class="row-checkbox"></td>
+            <td style="display: flex; align-items: center; gap: var(--space-3);">
+              <div style="width: 40px; height: 40px; background: #E5E5E5; border-radius: var(--radius-sm);"><img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=100&q=80" style="width:100%; height:100%; object-fit:cover; border-radius: var(--radius-sm);" loading="lazy" decoding="async"></div>
+              <div>
+                <div style="font-weight: 500; color: var(--color-ink);">Pleated Trousers</div>
+                <div style="font-size: var(--text-xs); color: var(--color-ink-secondary);">Navy / 32</div>
               </div>
             </td>
-            <td>Retail Store</td>
-            <td style="font-weight: 500; color: var(--color-error);">0</td>
-            <td><input type="number" class="inventory-input" value="0"></td>
-            <td>
-              <div class="inventory-bar">
-                <div class="inventory-fill low" style="width: 0%"></div>
-              </div>
-              <span class="inventory-badge out-stock" style="margin-top: 4px;">Out of Stock</span>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              <div class="product-cell">
-                <img src="https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=100&q=80" alt="Silk Camisole" class="product-cell-img">
-                <div>
-                  <div class="product-cell-name">Silk Blend Camisole (Size: XS, Color: Ivory)</div>
-                  <div class="product-cell-sku">SKU: W-TOP-14-XS-IVY</div>
-                </div>
-              </div>
-            </td>
-            <td>Main Warehouse</td>
-            <td style="font-weight: 500;">112</td>
-            <td><input type="number" class="inventory-input" value="112"></td>
-            <td>
-              <div class="inventory-bar">
-                <div class="inventory-fill full" style="width: 100%"></div>
-              </div>
-              <span class="inventory-badge in-stock" style="margin-top: 4px;">In Stock</span>
+            <td>MSN-TR-NVY-32</td>
+            <td><span class="admin-badge admin-badge-error">Out of Stock</span></td>
+            <td>0</td>
+            <td><span style="font-weight: 600; color: var(--color-error);">0</span></td>
+            <td style="text-align: right;">
+              <button class="btn btn-outline" data-slide-over="adjust-inventory" style="padding: 4px 12px; font-size: var(--text-xs);">Adjust</button>
             </td>
           </tr>
         </tbody>
@@ -300,6 +150,95 @@
     </div>
   </div>
 </main>
+
+<!-- Floating Bulk Actions Bar -->
+<div id="admin-bulk-actions" class="admin-bulk-actions">
+  <span id="bulk-selected-count" style="font-weight: 500;">0 selected</span>
+  <div style="width: 1px; height: 24px; background: rgba(255,255,255,0.2);"></div>
+  <button class="btn btn-outline" style="padding: var(--space-1) var(--space-3); font-size: var(--text-xs);">Export</button>
+</div>
+
+<!-- Slide-Over Backdrop -->
+<div id="admin-slide-over-backdrop" class="admin-slide-over-backdrop"></div>
+
+<!-- Adjust Inventory Slide-Over -->
+<div id="admin-slide-over" class="admin-slide-over">
+  <div class="admin-slide-over-header">
+    <div class="admin-slide-over-title">Adjust Inventory</div>
+    <button class="admin-slide-over-close btn btn-outline" style="padding: var(--space-1); border: none;">
+      <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  
+  <div class="admin-slide-over-content">
+    <div style="display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-6); padding: var(--space-4); background: var(--color-canvas-subtle); border-radius: var(--radius-md);">
+      <div style="width: 48px; height: 48px; background: #E5E5E5; border-radius: var(--radius-sm);"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=100&q=80" style="width:100%; height:100%; object-fit:cover; border-radius: var(--radius-sm);" loading="lazy" decoding="async"></div>
+      <div>
+        <div style="font-weight: 600;">Oversized Linen Shirt</div>
+        <div style="font-size: var(--text-xs); color: var(--color-ink-secondary);">Black / Small | SKU: MSN-LIN-BLK-S</div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-6);">
+      <div class="admin-form-group">
+        <label class="admin-form-label">Available</label>
+        <input type="number" class="admin-form-input" value="133" disabled style="background: var(--color-canvas-muted);">
+      </div>
+      <div class="admin-form-group">
+        <label class="admin-form-label">New Available</label>
+        <input type="number" class="admin-form-input" placeholder="Enter new value">
+      </div>
+    </div>
+
+    <div class="admin-form-group">
+      <label class="admin-form-label">Reason for adjustment</label>
+      <select class="admin-form-select">
+        <option>Received (New Stock)</option>
+        <option>Manual Count (Correction)</option>
+        <option>Returned (Restock)</option>
+        <option>Damage / Defect</option>
+        <option>Theft / Loss</option>
+      </select>
+    </div>
+    
+    <hr style="border: 0; border-top: 1px solid var(--color-border); margin: var(--space-6) 0;">
+
+    <!-- Inventory Timeline -->
+    <h4 style="margin-top: 0; margin-bottom: var(--space-4); font-size: var(--text-sm);">Recent History</h4>
+    
+    <div style="position: relative; padding-left: 16px; border-left: 2px solid var(--color-canvas-muted);">
+      <!-- History Item -->
+      <div style="position: relative; margin-bottom: var(--space-4);">
+        <div style="position: absolute; left: -21px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--color-ink); border: 2px solid var(--color-white);"></div>
+        <div style="display: flex; justify-content: space-between;">
+          <div style="font-size: var(--text-sm); font-weight: 500;">Order #10492 placed</div>
+          <div style="font-size: var(--text-sm); font-weight: 600; color: var(--color-error);">-1</div>
+        </div>
+        <div style="font-size: var(--text-xs); color: var(--color-ink-tertiary); margin-top: 2px;">Today, 10:42 AM • System</div>
+      </div>
+      <!-- History Item -->
+      <div style="position: relative; margin-bottom: var(--space-4);">
+        <div style="position: absolute; left: -21px; top: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--color-canvas-muted); border: 2px solid var(--color-white);"></div>
+        <div style="display: flex; justify-content: space-between;">
+          <div style="font-size: var(--text-sm); font-weight: 500;">Manual Count Correction</div>
+          <div style="font-size: var(--text-sm); font-weight: 600; color: var(--color-success);">+14</div>
+        </div>
+        <div style="font-size: var(--text-xs); color: var(--color-ink-tertiary); margin-top: 2px;">Oct 12, 2023 • Admin User</div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="admin-slide-over-footer">
+    <button class="btn btn-outline admin-slide-over-close">Cancel</button>
+    <button class="btn btn-primary" onclick="window.showAdminToast('Inventory adjusted!', 'success'); document.getElementById('admin-slide-over').classList.remove('is-open'); document.getElementById('admin-slide-over-backdrop').classList.remove('is-open'); document.body.style.overflow=''">Save</button>
+  </div>
+</div>
+
+<style>
+  @media (max-width: 767px) {
+    #admin-sidebar-toggle { display: block !important; margin-right: var(--space-3); }
+  }
+</style>
 
 </body>
 </html>

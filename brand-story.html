@@ -113,6 +113,7 @@
   <button id="announcement-close" class="announcement-close" aria-label="Close"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button>
 </div>
 
+<header class="site-header">
 <nav id="main-nav" class="nav nav-transparent">
   <div class="container-wide nav-inner">
     <button id="nav-mobile-btn" class="nav-mobile-btn nav-action-btn" aria-label="Menu"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg></button>
@@ -126,11 +127,12 @@
     <div class="nav-actions">
       <button class="nav-action-btn" data-open-search aria-label="Search"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg></button>
       <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></a>
-      <a href="account/login.html" class="nav-action-btn" aria-label="Account"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></a>
+      <a href="customer-dashboard.html" class="nav-action-btn" aria-label="Account"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></a>
       <button class="nav-action-btn" data-open-cart aria-label="Cart"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg><span class="nav-badge" data-cart-count style="display:none">0</span></button>
     </div>
   </div>
 </nav>
+</header>
 
 <div id="mobile-nav-overlay" class="mobile-nav-overlay"></div>
 <div id="mobile-nav-drawer" class="mobile-nav-drawer"><div class="mobile-nav-header"><span class="nav-logo" style="font-size:1.4rem">MAISON</span><button id="mobile-nav-close" class="nav-action-btn" aria-label="Close"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button></div><nav class="mobile-nav-links"><a href="shop.html" class="mobile-nav-link">Shop <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a><a href="collections.html" class="mobile-nav-link">Collections <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a></nav></div>
@@ -157,6 +159,16 @@
 
 <!-- CONTENT -->
 <main>
+
+  <div class="container-wide" style="padding-top: var(--space-4); margin-bottom: calc(var(--space-4) * -1);">
+    <button class="global-back-btn" onclick="window.history.back()" aria-label="Go back">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
+        <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      <span>Back</span>
+    </button>
+  </div>
+
   <!-- Origin Story -->
   <section class="section">
     <div class="container" style="display:grid;grid-template-columns:1fr 2fr;gap:var(--space-16);align-items:start">
@@ -255,17 +267,17 @@
       </header>
       <div class="team-grid stagger-children">
         <div class="team-card reveal">
-          <div class="team-photo"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&q=75" alt="Riya Mehta, Founder"></div>
+          <div class="team-photo"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&q=75" alt="Riya Mehta, Founder" loading="lazy" decoding="async"></div>
           <div class="team-name">Riya Mehta</div>
           <div class="team-role">Founder & Creative Director</div>
         </div>
         <div class="team-card reveal delay-100">
-          <div class="team-photo"><img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=200&q=75" alt="Priya Nair, Design Lead"></div>
+          <div class="team-photo"><img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=200&q=75" alt="Priya Nair, Design Lead" loading="lazy" decoding="async"></div>
           <div class="team-name">Priya Nair</div>
           <div class="team-role">Head of Design</div>
         </div>
         <div class="team-card reveal delay-200">
-          <div class="team-photo"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=75" alt="Aisha Kapoor, Sustainability"></div>
+          <div class="team-photo"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=75" alt="Aisha Kapoor, Sustainability" loading="lazy" decoding="async"></div>
           <div class="team-name">Aisha Kapoor</div>
           <div class="team-role">Sustainability & Ethics</div>
         </div>

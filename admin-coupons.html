@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coupons — Admin Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/admin-design-system.css">
+  <script src="js/admin-core.js" defer></script>
+</head>
+<body class="admin-body">
+
+<aside class="admin-sidebar">
+  <div class="admin-logo">
+    <span style="font-family: var(--font-serif); font-weight: 600;">MAISON</span>
+  </div>
+  <nav class="admin-nav">
+    <!-- Abbreviated for space -->
+    <div class="admin-nav-group">
+      <div class="admin-nav-group-title">Overview</div>
+      <a href="admin-dashboard.html" class="admin-nav-item"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>Dashboard</a>
+    </div>
+    
+    <div class="admin-nav-group">
+      <div class="admin-nav-group-title">Marketing</div>
+      <a href="admin-coupons.html" class="admin-nav-item active">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+        Coupons
+      </a>
+      <a href="admin-reviews.html" class="admin-nav-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+        Reviews
+      </a>
+    </div>
+  </nav>
+</aside>
+
+<main class="admin-main">
+  <header class="admin-header">
+    <div class="admin-header-title">
+      <button id="admin-sidebar-toggle" style="background:none;border:none;cursor:pointer;display:none;padding:0;margin-right:16px;">
+        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      Coupons & Discounts
+    </div>
+    <div class="admin-header-actions">
+      <button class="btn btn-primary" style="padding: var(--space-2) var(--space-4); font-size: var(--text-sm);" data-slide-over="add-coupon">+ Create Coupon</button>
+    </div>
+  </header>
+  
+  <div class="admin-content">
+    <div class="admin-table-container">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Usage</th>
+            <th style="text-align: right;">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div style="font-family: monospace; font-weight: 600; font-size: var(--text-base);">WELCOME10</div>
+              <div style="font-size: var(--text-xs); color: var(--color-ink-tertiary);">No expiry</div>
+            </td>
+            <td>10% off entire order</td>
+            <td><span class="admin-badge admin-badge-success">Active</span></td>
+            <td>1,245 times</td>
+            <td style="text-align: right;"><button class="btn btn-outline" style="padding: 2px 8px;">Edit</button></td>
+          </tr>
+          <tr>
+            <td>
+              <div style="font-family: monospace; font-weight: 600; font-size: var(--text-base);">FREESHIP</div>
+              <div style="font-size: var(--text-xs); color: var(--color-ink-tertiary);">Expires Oct 31, 2024</div>
+            </td>
+            <td>Free Shipping (Min ₹5000)</td>
+            <td><span class="admin-badge admin-badge-success">Active</span></td>
+            <td>342 times</td>
+            <td style="text-align: right;"><button class="btn btn-outline" style="padding: 2px 8px;">Edit</button></td>
+          </tr>
+          <tr>
+            <td>
+              <div style="font-family: monospace; font-weight: 600; font-size: var(--text-base);">VIPFLAT500</div>
+              <div style="font-size: var(--text-xs); color: var(--color-ink-tertiary);">Expired Jan 01, 2024</div>
+            </td>
+            <td>₹500 flat off (Specific Customers)</td>
+            <td><span class="admin-badge admin-badge-neutral">Expired</span></td>
+            <td>89 times</td>
+            <td style="text-align: right;"><button class="btn btn-outline" style="padding: 2px 8px;">View</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<!-- Slide-Over Backdrop -->
+<div id="admin-slide-over-backdrop" class="admin-slide-over-backdrop"></div>
+
+<!-- Add Coupon Slide-Over -->
+<div id="admin-slide-over" class="admin-slide-over">
+  <div class="admin-slide-over-header">
+    <div class="admin-slide-over-title">Create Coupon</div>
+    <button class="admin-slide-over-close btn btn-outline" style="padding: var(--space-1); border: none;">
+      <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  
+  <div class="admin-slide-over-content">
+    <!-- General -->
+    <div class="admin-form-group">
+      <label class="admin-form-label">Discount Code</label>
+      <div style="display: flex; gap: var(--space-2);">
+        <input type="text" class="admin-form-input" placeholder="e.g. SUMMER20" style="text-transform: uppercase; font-family: monospace;">
+        <button class="btn btn-outline">Generate</button>
+      </div>
+    </div>
+
+    <!-- Type -->
+    <div style="margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border);">
+      <h4 style="margin-top: 0; margin-bottom: var(--space-4);">Discount Type</h4>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-4);">
+        <div class="admin-form-group">
+          <label class="admin-form-label">Type</label>
+          <select class="admin-form-select">
+            <option value="percentage">Percentage (%)</option>
+            <option value="fixed">Fixed Amount (₹)</option>
+            <option value="shipping">Free Shipping</option>
+          </select>
+        </div>
+        <div class="admin-form-group">
+          <label class="admin-form-label">Discount Value</label>
+          <input type="number" class="admin-form-input" placeholder="e.g. 20">
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimum Requirements -->
+    <div style="margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border);">
+      <h4 style="margin-top: 0; margin-bottom: var(--space-4);">Minimum Requirements</h4>
+      
+      <div class="admin-form-group">
+        <label style="display:flex; align-items:center; gap: 8px; margin-bottom: 8px;">
+          <input type="radio" name="min_req" checked> None
+        </label>
+        <label style="display:flex; align-items:center; gap: 8px; margin-bottom: 8px;">
+          <input type="radio" name="min_req"> Minimum purchase amount (₹)
+        </label>
+        <label style="display:flex; align-items:center; gap: 8px;">
+          <input type="radio" name="min_req"> Minimum quantity of items
+        </label>
+      </div>
+    </div>
+
+    <!-- Usage Limits -->
+    <div style="margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border);">
+      <h4 style="margin-top: 0; margin-bottom: var(--space-4);">Usage Limits</h4>
+      
+      <div class="admin-form-group">
+        <label style="display:flex; align-items:center; gap: 8px; margin-bottom: 8px;">
+          <input type="checkbox"> Limit number of times this discount can be used in total
+        </label>
+        <label style="display:flex; align-items:center; gap: 8px;">
+          <input type="checkbox"> Limit to one use per customer
+        </label>
+      </div>
+    </div>
+
+    <!-- Customer Eligibility -->
+    <div style="margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border);">
+      <h4 style="margin-top: 0; margin-bottom: var(--space-4);">Customer Eligibility</h4>
+      
+      <div class="admin-form-group">
+        <label style="display:flex; align-items:center; gap: 8px; margin-bottom: 8px;">
+          <input type="radio" name="cust_elig" checked> Everyone
+        </label>
+        <label style="display:flex; align-items:center; gap: 8px; margin-bottom: 8px;">
+          <input type="radio" name="cust_elig"> Specific customer segments
+        </label>
+        <label style="display:flex; align-items:center; gap: 8px;">
+          <input type="radio" name="cust_elig"> Specific customers
+        </label>
+      </div>
+    </div>
+
+    <!-- Active Dates -->
+    <div style="margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border);">
+      <h4 style="margin-top: 0; margin-bottom: var(--space-4);">Active Dates</h4>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-bottom: var(--space-4);">
+        <div class="admin-form-group" style="margin-bottom:0;">
+          <label class="admin-form-label">Start Date</label>
+          <input type="date" class="admin-form-input">
+        </div>
+        <div class="admin-form-group" style="margin-bottom:0;">
+          <label class="admin-form-label">End Date</label>
+          <input type="date" class="admin-form-input">
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="admin-slide-over-footer">
+    <button class="btn btn-outline admin-slide-over-close">Cancel</button>
+    <button class="btn btn-primary" onclick="window.showAdminToast('Coupon saved!', 'success'); document.getElementById('admin-slide-over').classList.remove('is-open'); document.getElementById('admin-slide-over-backdrop').classList.remove('is-open'); document.body.style.overflow=''">Save Coupon</button>
+  </div>
+</div>
+
+<style>
+  @media (max-width: 767px) {
+    #admin-sidebar-toggle { display: block !important; margin-right: var(--space-3); }
+    .admin-table-container { overflow-x: auto; }
+  }
+  .admin-modal.active { display: flex !important; }
+</style>
+
+</body>
+</html>

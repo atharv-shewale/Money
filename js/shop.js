@@ -146,22 +146,37 @@ function renderGrid() {
 
   if (count) count.textContent = `${total} ${total === 1 ? 'product' : 'products'}`;
 
-  if (items.length === 0) {
-    grid.innerHTML = '';
-    if (empty) empty.style.display = 'flex';
-    return;
-  }
+  // Fake delay for skeleton loader to give an enterprise feel
+  grid.innerHTML = Array.from({length: Math.min(items.length || 4, ShopState.perPage)}).map(() => `
+    <article class="product-card">
+      <div class="product-card-image-wrap skeleton skeleton-img"></div>
+      <div class="product-card-info" style="padding-top:var(--space-3)">
+        <div class="skeleton skeleton-text short"></div>
+        <div class="skeleton skeleton-text" style="width:40%"></div>
+      </div>
+    </article>
+  `).join('');
 
   if (empty) empty.style.display = 'none';
-  grid.innerHTML = items.map(renderProductCard).join('');
 
-  // Re-initialize scroll reveal for new items
-  if (typeof ScrollReveal !== 'undefined') ScrollReveal.init();
+  setTimeout(() => {
+    if (items.length === 0) {
+      grid.innerHTML = '';
+      if (empty) empty.style.display = 'flex';
+      return;
+    }
 
-  // Re-run wishlist sync
-  if (typeof State !== 'undefined') State.syncWishlist();
+    if (empty) empty.style.display = 'none';
+    grid.innerHTML = items.map(renderProductCard).join('');
 
-  renderPagination(total);
+    // Re-initialize scroll reveal for new items
+    if (typeof ScrollReveal !== 'undefined') ScrollReveal.init();
+
+    // Re-run wishlist sync
+    if (typeof State !== 'undefined') State.syncWishlist();
+
+    renderPagination(total);
+  }, 400); // 400ms skeleton display
 }
 
 function renderPagination(total) {

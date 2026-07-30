@@ -104,6 +104,7 @@
 <body>
 
 <!-- Nav -->
+<header class="site-header">
 <nav id="main-nav" class="nav">
   <div class="container-wide nav-inner">
     <button id="nav-mobile-btn" class="nav-mobile-btn nav-action-btn" aria-label="Menu"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg></button>
@@ -117,7 +118,7 @@
     <div class="nav-actions">
       <button class="nav-action-btn" data-open-search aria-label="Search"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg></button>
       <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></a>
-      <a href="account/login.html" class="nav-action-btn" aria-label="Account"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></a>
+      <a href="customer-dashboard.html" class="nav-action-btn" aria-label="Account"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></a>
       <button class="nav-action-btn" data-open-cart aria-label="Cart">
         <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
         <span class="nav-badge" data-cart-count style="display:none">0</span>
@@ -125,6 +126,7 @@
     </div>
   </div>
 </nav>
+</header>
 
 <!-- Mobile nav -->
 <div id="mobile-nav-overlay" class="mobile-nav-overlay"></div>
@@ -151,6 +153,11 @@
      ============================================================ -->
 <main class="nav-offset">
   <div class="container-wide">
+
+    <button class="global-back-btn" onclick="history.back()" style="margin-top:var(--space-6)">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back
+    </button>
 
     <!-- Page Header -->
     <div style="padding:var(--space-8) 0 var(--space-2)">
@@ -327,7 +334,7 @@ function renderCartPage() {
   if (listEl) {
     listEl.innerHTML = items.map(item => `
       <div class="cart-item-full" data-id="${item.id}" data-size="${item.size}" data-color="${item.color}">
-        <img class="cart-item-img" src="${item.image || 'https://placehold.co/110x147/f3f1ec/7a7669?text=IMG'}" alt="${item.name}">
+        <img class="cart-item-img" src="${item.image || 'https://placehold.co/110x147/f3f1ec/7a7669?text=IMG'}" alt="${item.name}" loading="lazy" decoding="async">
         <div>
           <div class="text-2xs text-tertiary label" style="margin-bottom:var(--space-1)">${item.brand || 'MAISON'}</div>
           <div class="text-base font-medium" style="margin-bottom:var(--space-2)">${item.name}</div>

@@ -120,6 +120,7 @@
 </div>
 
 <!-- Nav -->
+<header class="site-header">
 <nav id="main-nav" class="nav">
   <div class="container-wide nav-inner">
     <button id="nav-mobile-btn" class="nav-mobile-btn nav-action-btn" aria-label="Menu">
@@ -143,6 +144,7 @@
     </div>
   </div>
 </nav>
+</header>
 
 <!-- Mobile nav -->
 <div id="mobile-nav-overlay" class="mobile-nav-overlay"></div>
@@ -175,6 +177,16 @@
 </div>
 
 <main class="main-content">
+
+  <div class="container-wide" style="padding-top: var(--space-4); margin-bottom: calc(var(--space-4) * -1);">
+    <button class="global-back-btn" onclick="window.history.back()" aria-label="Go back">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24">
+        <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      <span>Back</span>
+    </button>
+  </div>
+
   <header class="bg-canvas-subtle" style="padding: var(--space-12) 0;">
     <div class="container text-center">
       <h1 class="text-3xl font-serif">My Account</h1>
