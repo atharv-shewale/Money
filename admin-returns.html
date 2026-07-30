@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Returns — MAISON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <style>
+    body {
+      background: var(--color-canvas-subtle);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      min-height: 100vh;
+    }
+    
+    .admin-sidebar {
+      width: 260px;
+      background: var(--color-white);
+      border-right: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 10;
+    }
+    
+    .admin-logo {
+      padding: var(--space-6);
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      border-bottom: 1px solid var(--color-border);
+      text-decoration: none;
+      color: var(--color-ink);
+    }
+    
+    .admin-nav {
+      flex: 1;
+      padding: var(--space-4) 0;
+      overflow-y: auto;
+    }
+    
+    .admin-nav-item {
+      display: block;
+      padding: var(--space-3) var(--space-6);
+      color: var(--color-ink-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all var(--duration-fast);
+      border-left: 3px solid transparent;
+    }
+    
+    .admin-nav-item:hover {
+      background: var(--color-canvas-subtle);
+      color: var(--color-ink);
+    }
+    
+    .admin-nav-item.active {
+      background: var(--color-canvas-muted);
+      color: var(--color-ink);
+      border-left-color: var(--color-ink);
+    }
+    
+    .admin-main {
+      flex: 1;
+      margin-left: 260px;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .admin-header {
+      background: var(--color-white);
+      border-bottom: 1px solid var(--color-border);
+      padding: var(--space-4) var(--space-8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    
+    .admin-content {
+      padding: var(--space-8);
+      flex: 1;
+    }
+    
+    @media (max-width: 767px) {
+      .admin-sidebar { display: none; }
+      .admin-main { margin-left: 0; }
+    }
+    
+    .admin-table-wrapper {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .admin-table th, .admin-table td {
+      padding: var(--space-4) var(--space-5);
+      text-align: left;
+      border-bottom: 1px solid var(--color-border);
+      font-size: var(--text-sm);
+    }
+    
+    .admin-table th {
+      color: var(--color-ink-secondary);
+      font-weight: 500;
+      background: var(--color-canvas-subtle);
+    }
+    
+    .admin-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .admin-table tbody tr:hover {
+      background: var(--color-canvas-subtle);
+    }
+    
+    .return-id {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      color: var(--color-ink);
+    }
+  </style>
+</head>
+<body>
+
+<aside class="admin-sidebar">
+  <a href="index.html" class="admin-logo">MAISON<br><span style="font-size:12px;font-family:var(--font-sans);color:var(--color-ink-tertiary)">ADMIN PORTAL</span></a>
+  <nav class="admin-nav">
+    <a href="admin-dashboard.html" class="admin-nav-item">Dashboard</a>
+    <a href="admin-orders.html" class="admin-nav-item">Orders</a>
+    <a href="admin-products.html" class="admin-nav-item">Products</a>
+    <a href="admin-customers.html" class="admin-nav-item">Customers</a>
+    <a href="admin-returns.html" class="admin-nav-item active">Returns</a>
+    <a href="admin-reviews.html" class="admin-nav-item">Reviews</a>
+  </nav>
+  <div style="padding: var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--text-xs); color: var(--color-ink-tertiary);">
+    Logged in as Admin
+  </div>
+</aside>
+
+<main class="admin-main">
+  <header class="admin-header">
+    <div style="font-size: var(--text-lg); font-weight: 600;">Returns</div>
+    <div style="display: flex; align-items: center; gap: var(--space-4);">
+      <a href="index.html" class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: var(--text-xs);">View Store</a>
+      <div style="width: 32px; height: 32px; background: var(--color-ink); border-radius: 50%; color: var(--color-white); display: flex; align-items: center; justify-content: center; font-size: 12px;">A</div>
+    </div>
+  </header>
+  
+  <div class="admin-content fade-up">
+    <div class="admin-table-wrapper">
+      <div class="table-toolbar">
+        <div class="table-toolbar-left">
+          <input type="text" class="table-search-input" placeholder="Search returns...">
+          <select class="input" style="padding: var(--space-2); width: auto;">
+            <option>All Statuses</option>
+            <option>Requested</option>
+            <option>Approved</option>
+            <option>Refunded</option>
+          </select>
+        </div>
+        <div class="table-toolbar-right">
+          <button class="btn btn-outline">Export</button>
+        </div>
+      </div>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th style="width: 40px;"><input type="checkbox"></th>
+            <th>Return ID</th>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="checkbox"></td>
+            <td class="return-id">RET-9421</td>
+            <td class="return-id">#10405</td>
+            <td>Emily Blunt</td>
+            <td>Size too large</td>
+            <td><span class="badge" style="background:var(--color-warning);">Requested</span></td>
+            <td><button class="btn btn-outline" style="padding: var(--space-2) var(--space-3); font-size: var(--text-xs);">Review</button></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox"></td>
+            <td class="return-id">RET-9420</td>
+            <td class="return-id">#10398</td>
+            <td>John Doe</td>
+            <td>Changed mind</td>
+            <td><span class="badge" style="background:var(--color-ink);color:white">Approved</span></td>
+            <td><button class="btn btn-primary" style="padding: var(--space-2) var(--space-3); font-size: var(--text-xs);">Process Refund</button></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox"></td>
+            <td class="return-id">RET-9419</td>
+            <td class="return-id">#10350</td>
+            <td>Anna Smith</td>
+            <td>Defective item</td>
+            <td><span class="badge" style="background:var(--color-success);color:white">Refunded</span></td>
+            <td><button class="btn btn-outline" style="padding: var(--space-2) var(--space-3); font-size: var(--text-xs);">View Details</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

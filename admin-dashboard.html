@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — MAISON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <style>
+    body {
+      background: var(--color-canvas-subtle);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      min-height: 100vh;
+    }
+    
+    .admin-sidebar {
+      width: 260px;
+      background: var(--color-white);
+      border-right: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 10;
+    }
+    
+    .admin-logo {
+      padding: var(--space-6);
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      border-bottom: 1px solid var(--color-border);
+      text-decoration: none;
+      color: var(--color-ink);
+    }
+    
+    .admin-nav {
+      flex: 1;
+      padding: var(--space-4) 0;
+      overflow-y: auto;
+    }
+    
+    .admin-nav-item {
+      display: block;
+      padding: var(--space-3) var(--space-6);
+      color: var(--color-ink-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all var(--duration-fast);
+      border-left: 3px solid transparent;
+    }
+    
+    .admin-nav-item:hover {
+      background: var(--color-canvas-subtle);
+      color: var(--color-ink);
+    }
+    
+    .admin-nav-item.active {
+      background: var(--color-canvas-muted);
+      color: var(--color-ink);
+      border-left-color: var(--color-ink);
+    }
+    
+    .admin-main {
+      flex: 1;
+      margin-left: 260px;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .admin-header {
+      background: var(--color-white);
+      border-bottom: 1px solid var(--color-border);
+      padding: var(--space-4) var(--space-8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    
+    .admin-header-title {
+      font-size: var(--text-lg);
+      font-weight: 600;
+    }
+    
+    .admin-header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+    
+    .admin-content {
+      padding: var(--space-8);
+      flex: 1;
+    }
+    
+    /* Dashboard specific */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-6);
+      margin-bottom: var(--space-8);
+    }
+    
+    @media (max-width: 1200px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 767px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .admin-sidebar { display: none; }
+      .admin-main { margin-left: 0; }
+    }
+    
+    .kpi-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+    }
+    
+    .kpi-title {
+      font-size: var(--text-sm);
+      color: var(--color-ink-secondary);
+      margin-bottom: var(--space-2);
+    }
+    
+    .kpi-value {
+      font-size: var(--text-3xl);
+      font-family: var(--font-serif);
+      margin-bottom: var(--space-2);
+    }
+    
+    .kpi-trend {
+      font-size: var(--text-sm);
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+    
+    .kpi-trend.positive { color: var(--color-success); }
+    .kpi-trend.negative { color: var(--color-error); }
+    
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--space-6);
+    }
+    
+    @media (max-width: 992px) {
+      .dashboard-grid { grid-template-columns: 1fr; }
+    }
+    
+    .recent-orders-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .recent-orders-table th, .recent-orders-table td {
+      padding: var(--space-3);
+      text-align: left;
+      border-bottom: 1px solid var(--color-border);
+      font-size: var(--text-sm);
+    }
+    
+    .recent-orders-table th {
+      color: var(--color-ink-secondary);
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+<aside class="admin-sidebar">
+  <a href="index.html" class="admin-logo">MAISON<br><span style="font-size:12px;font-family:var(--font-sans);color:var(--color-ink-tertiary)">ADMIN PORTAL</span></a>
+  <nav class="admin-nav">
+    <a href="admin-dashboard.html" class="admin-nav-item active">Dashboard</a>
+    <a href="admin-products.html" class="admin-nav-item">Products</a>
+    <a href="admin-categories.html" class="admin-nav-item">Categories</a>
+    <a href="admin-collections.html" class="admin-nav-item">Collections</a>
+    <a href="admin-inventory.html" class="admin-nav-item">Inventory</a>
+  </nav>
+  <div style="padding: var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--text-xs); color: var(--color-ink-tertiary);">
+    Logged in as Admin
+  </div>
+</aside>
+
+<main class="admin-main">
+  <header class="admin-header">
+    <div class="admin-header-title">Overview</div>
+    <div class="admin-header-actions">
+      <a href="index.html" class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: var(--text-xs);">View Store</a>
+      <div style="width: 32px; height: 32px; background: var(--color-ink); border-radius: 50%; color: var(--color-white); display: flex; align-items: center; justify-content: center; font-size: 12px;">A</div>
+    </div>
+  </header>
+  
+  <div class="admin-content">
+    <div class="kpi-grid">
+      <div class="kpi-card fade-up">
+        <div class="kpi-title">Total Sales (30 Days)</div>
+        <div class="kpi-value">₹24,500,000</div>
+        <div class="kpi-trend positive">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/></svg>
+          12.5% vs last month
+        </div>
+      </div>
+      <div class="kpi-card fade-up" style="animation-delay: 0.1s">
+        <div class="kpi-title">Orders</div>
+        <div class="kpi-value">1,245</div>
+        <div class="kpi-trend positive">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/></svg>
+          8.2% vs last month
+        </div>
+      </div>
+      <div class="kpi-card fade-up" style="animation-delay: 0.2s">
+        <div class="kpi-title">Average Order Value</div>
+        <div class="kpi-value">₹19,678</div>
+        <div class="kpi-trend negative">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12l7 7 7-7"/></svg>
+          2.1% vs last month
+        </div>
+      </div>
+      <div class="kpi-card fade-up" style="animation-delay: 0.3s">
+        <div class="kpi-title">Active Customers</div>
+        <div class="kpi-value">45,892</div>
+        <div class="kpi-trend positive">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/></svg>
+          5.4% vs last month
+        </div>
+      </div>
+    </div>
+    
+    <div class="dashboard-grid fade-up" style="animation-delay: 0.4s">
+      <div class="chart-container">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Revenue Overview</div>
+            <div class="chart-subtitle">Daily revenue for the last 14 days</div>
+          </div>
+        </div>
+        <div class="chart-area">
+          <div class="bar-chart">
+            <div class="bar-chart-col"><div class="bar-chart-bar" style="height: 40%"></div><div class="bar-chart-label">1</div></div>
+            <div class="bar-chart-col"><div class="bar-chart-bar" style="height: 55%"></div><div class="bar-chart-label">2</div></div>
+            <div class="bar-chart-col"><div class="bar-chart-bar" style="height: 30%"></div><div class="bar-chart-label">3</div></div>
+            <div class="bar-chart-col"><div class="bar-chart-bar" style="height: 70%"></div><div class="bar-chart-label">4</div></div>
+            <div class="bar-chart-col"><div class="bar-chart-bar" style="height: 60%"></div><div class="bar-chart-label">5</div></div>
+            <div class="bar-chart-col"><div class="bar-chart-bar" style="height: 80%"></div><div class="bar-chart-label">6</div></div>
+            <div class="bar-chart-col"><div class="bar-chart-bar" style="height: 90%"></div><div class="bar-chart-label">7</div></div>
+            <div class="bar-chart-col"><div class="bar-chart-bar" style="height: 65%"></div><div class="bar-chart-label">8</div></div>
+            <div class="bar-chart-col"><div class="bar-chart-bar" style="height: 50%"></div><div class="bar-chart-label">9</div></div>
+            <div class="bar-chart-col"><div class="bar-chart-bar" style="height: 75%"></div><div class="bar-chart-label">10</div></div>
+            <div class="bar-chart-col"><div class="bar-chart-bar" style="height: 100%"></div><div class="bar-chart-label">11</div></div>
+            <div class="bar-chart-col"><div class="bar-chart-bar" style="height: 85%"></div><div class="bar-chart-label">12</div></div>
+            <div class="bar-chart-col"><div class="bar-chart-bar" style="height: 45%"></div><div class="bar-chart-label">13</div></div>
+            <div class="bar-chart-col"><div class="bar-chart-bar" style="height: 60%"></div><div class="bar-chart-label">14</div></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="chart-container">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Recent Orders</div>
+            <div class="chart-subtitle">Latest 5 transactions</div>
+          </div>
+        </div>
+        <table class="recent-orders-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#10492</td>
+              <td>Sarah J.</td>
+              <td>₹45,900</td>
+              <td><span class="badge">Processing</span></td>
+            </tr>
+            <tr>
+              <td>#10491</td>
+              <td>Michael T.</td>
+              <td>₹12,400</td>
+              <td><span class="badge" style="background:var(--color-success);color:white">Shipped</span></td>
+            </tr>
+            <tr>
+              <td>#10490</td>
+              <td>Priya R.</td>
+              <td>₹8,900</td>
+              <td><span class="badge" style="background:var(--color-success);color:white">Shipped</span></td>
+            </tr>
+            <tr>
+              <td>#10489</td>
+              <td>Emma W.</td>
+              <td>₹124,500</td>
+              <td><span class="badge">Processing</span></td>
+            </tr>
+            <tr>
+              <td>#10488</td>
+              <td>James C.</td>
+              <td>₹32,100</td>
+              <td><span class="badge" style="background:var(--color-success);color:white">Shipped</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

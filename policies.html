@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Policies — MAISON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .policies-layout {
+      display: flex;
+      gap: var(--space-16);
+      padding: var(--space-12) 0 var(--space-20);
+    }
+    
+    .policies-sidebar {
+      width: 240px;
+      flex-shrink: 0;
+    }
+    
+    .policies-nav {
+      position: sticky;
+      top: 100px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    
+    .policy-link {
+      padding: var(--space-2) 0;
+      color: var(--color-ink-secondary);
+      text-decoration: none;
+      transition: color var(--duration-fast);
+      font-weight: 500;
+    }
+    
+    .policy-link:hover, .policy-link.active {
+      color: var(--color-ink);
+    }
+    
+    .policies-content {
+      flex: 1;
+      max-width: 760px;
+    }
+    
+    .policy-section {
+      margin-bottom: var(--space-16);
+    }
+    
+    .policy-section h2 {
+      font-family: var(--font-serif);
+      font-size: var(--text-3xl);
+      margin-bottom: var(--space-6);
+    }
+    
+    .policy-section h3 {
+      font-size: var(--text-xl);
+      font-weight: 500;
+      margin-top: var(--space-8);
+      margin-bottom: var(--space-4);
+    }
+    
+    .policy-section p {
+      color: var(--color-ink-secondary);
+      line-height: 1.7;
+      margin-bottom: var(--space-4);
+    }
+    
+    .policy-section ul {
+      color: var(--color-ink-secondary);
+      line-height: 1.7;
+      margin-bottom: var(--space-4);
+      padding-left: var(--space-6);
+      list-style-type: disc;
+    }
+    
+    @media (max-width: 767px) {
+      .policies-layout {
+        flex-direction: column;
+        gap: var(--space-8);
+      }
+      .policies-sidebar {
+        width: 100%;
+      }
+      .policies-nav {
+        position: static;
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: var(--space-4);
+        border-bottom: 1px solid var(--color-border);
+        gap: var(--space-6);
+      }
+      .policy-link {
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav id="main-nav" class="nav">
+  <div class="container-wide nav-inner">
+    <a href="index.html" class="nav-logo">MAISON</a>
+    <div class="nav-links">
+      <a href="shop.html" class="nav-link underline-grow">Shop</a>
+      <a href="collections.html" class="nav-link underline-grow">Collections</a>
+      <a href="lookbook.html" class="nav-link underline-grow">Lookbook</a>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content container-wide">
+  <header style="padding: var(--space-16) 0 var(--space-8); border-bottom: 1px solid var(--color-border);">
+    <h1 class="text-4xl font-serif">Legal & Policies</h1>
+    <p class="text-ink-secondary mt-2">Everything you need to know about shopping with MAISON.</p>
+  </header>
+  
+  <div class="policies-layout">
+    <aside class="policies-sidebar">
+      <nav class="policies-nav">
+        <a href="#shipping" class="policy-link active">Shipping Policy</a>
+        <a href="#returns" class="policy-link">Returns & Refunds</a>
+        <a href="#privacy" class="policy-link">Privacy Policy</a>
+        <a href="#terms" class="policy-link">Terms of Service</a>
+      </nav>
+    </aside>
+    
+    <div class="policies-content">
+      <section id="shipping" class="policy-section fade-up">
+        <h2>Shipping Policy</h2>
+        <p>We strive to process and ship all orders within 1-2 business days. Delivery times vary depending on your location and the shipping method selected at checkout.</p>
+        
+        <h3>Domestic Shipping</h3>
+        <ul>
+          <li><strong>Standard Shipping:</strong> Free for orders over ₹2,999. Delivered in 3-5 business days.</li>
+          <li><strong>Express Shipping:</strong> ₹250. Delivered in 1-2 business days.</li>
+        </ul>
+        
+        <h3>International Shipping</h3>
+        <p>We currently ship to over 50 countries globally. International shipping rates are calculated at checkout based on destination and package weight. Customs duties and taxes are the responsibility of the customer.</p>
+      </section>
+      
+      <section id="returns" class="policy-section fade-up">
+        <h2>Returns & Refunds</h2>
+        <p>We want you to be completely satisfied with your purchase. If for any reason you are not, we gladly accept returns of unworn, unwashed, and undamaged merchandise with all original tags attached within 30 days of the delivery date.</p>
+        
+        <h3>How to Return</h3>
+        <p>To initiate a return, please visit your <a href="customer-dashboard.html" class="text-link">Account Dashboard</a> and select the order you wish to return. A pre-paid return shipping label will be generated for domestic orders.</p>
+        
+        <h3>Refunds</h3>
+        <p>Once your return is received and inspected, we will process your refund to the original method of payment. Please allow 5-7 business days for the credit to appear on your statement.</p>
+      </section>
+      
+      <section id="privacy" class="policy-section fade-up">
+        <h2>Privacy Policy</h2>
+        <p>At MAISON, we respect your privacy and are committed to protecting your personal data. This policy outlines how we collect, use, and safeguard your information when you visit our website or make a purchase.</p>
+        <p>We collect information you provide directly to us (such as name, email, shipping address, and payment details) to fulfill your orders and enhance your shopping experience. We will never sell your personal information to third parties.</p>
+      </section>
+      
+      <section id="terms" class="policy-section fade-up">
+        <h2>Terms of Service</h2>
+        <p>By accessing or using our website, you agree to be bound by these Terms of Service. All content on this site, including text, graphics, logos, and images, is the property of MAISON and protected by copyright laws.</p>
+        <p>We reserve the right to update or modify these terms at any time without prior notice. Your continued use of the website following any changes constitutes your agreement to follow and be bound by the updated terms.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container-wide">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-4);padding-bottom:var(--space-8);border-bottom:1px solid rgba(250,249,246,0.08)">
+      <div class="footer-logo">MAISON</div>
+      <div class="footer-legal">
+        <a href="index.html" class="footer-legal-link">Home</a>
+        <a href="faq.html" class="footer-legal-link">Help</a>
+        <a href="contact.html" class="footer-legal-link">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2024 MAISON. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Simple scroll spy for policies sidebar
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('.policy-section');
+    const links = document.querySelectorAll('.policy-link');
+    
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (pageYOffset >= sectionTop - 150) {
+          current = section.getAttribute('id');
+        }
+      });
+      
+      links.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

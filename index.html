@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MAISON — Premium fashion crafted for the modern individual. Discover curated collections of clothing that blend timeless elegance with contemporary design.">
+  <meta name="theme-color" content="#0F0E0C">
+  <meta property="og:title" content="MAISON — Premium Fashion">
+  <meta property="og:description" content="Discover curated collections of premium clothing.">
+  <meta property="og:type" content="website">
+  <title>MAISON — Premium Fashion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    /* ---- Page-specific overrides ---- */
+    body { background: var(--color-canvas); }
+
+    /* Cart item styles needed globally */
+    .cart-item {
+      display: flex;
+      gap: var(--space-4);
+      padding: var(--space-4) 0;
+      border-bottom: 1px solid var(--color-border);
+      position: relative;
+    }
+    .cart-item-image {
+      width: 72px;
+      height: 90px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--color-canvas-subtle);
+    }
+    .cart-item-image img { width: 100%; height: 100%; object-fit: cover; }
+    .cart-item-details { flex: 1; min-width: 0; }
+    .cart-item-brand { margin-bottom: 2px; }
+    .cart-item-name { font-size: var(--text-sm); font-weight: var(--weight-medium); margin-bottom: var(--space-1); }
+    .cart-item-meta { margin-bottom: var(--space-3); }
+    .cart-item-footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+    .cart-item-price { font-family: var(--font-mono); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+    .cart-item-remove {
+      position: absolute; top: var(--space-4); right: 0;
+      width: 24px; height: 24px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-ink-tertiary);
+      border-radius: var(--radius-sm);
+      transition: all var(--duration-fast);
+    }
+    .cart-item-remove:hover { color: var(--color-error); background: var(--color-error-bg); }
+
+    /* ---- Collections grid ---- */
+    .collections-editorial {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 560px 400px;
+      gap: var(--space-3);
+    }
+    .collections-editorial .col-main { grid-row: 1 / 3; }
+
+    @media (max-width: 767px) {
+      .collections-editorial {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+      .collections-editorial .col-main { grid-row: auto; height: 420px; }
+      .collections-editorial .col-sub { height: 280px; }
+    }
+
+    /* ---- UGC / Instagram Grid ---- */
+    .ugc-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: var(--space-2);
+    }
+    .ugc-item { aspect-ratio: 1; overflow: hidden; cursor: pointer; }
+    .ugc-item img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--duration-slow) var(--ease-out); }
+    .ugc-item:hover img { transform: scale(1.06); }
+
+    @media (max-width: 1023px) { .ugc-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 767px)  { .ugc-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    /* ---- Brand statement ---- */
+    .brand-statement {
+      position: relative;
+      height: 600px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    @media (max-width: 767px) { .brand-statement { height: 480px; } }
+
+    /* ---- Bestsellers ---- */
+    .bestsellers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-5);
+    }
+    @media (max-width: 1023px) { .bestsellers-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 767px)  { .bestsellers-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); } }
+
+    /* ---- New Arrivals carousel ---- */
+    .arrivals-card { width: 260px; }
+    @media (max-width: 767px) { .arrivals-card { width: 200px; } }
+
+    .newsletter-section {
+      background: var(--color-ink);
+      color: var(--color-canvas);
+      padding: var(--space-24) 0;
+      text-align: center;
+    }
+    @media (max-width: 767px) {
+      .newsletter-section { padding: var(--space-12) 0; }
+      .newsletter-form { flex-direction: column; }
+    }
+
+    /* ---- Feature strip ---- */
+    .features-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-6);
+      padding: var(--space-12) 0;
+    }
+    @media (max-width: 1023px) { .features-strip { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px)  { .features-strip { grid-template-columns: 1fr; } }
+
+    .feature-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-3);
+      padding: var(--space-6);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      transition: all var(--duration-base) var(--ease-out);
+    }
+    .feature-item:hover {
+      border-color: var(--color-accent);
+      background: var(--color-accent-subtle);
+      transform: translateY(-2px);
+    }
+    .feature-icon {
+      width: 48px; height: 48px;
+      background: var(--color-canvas-muted);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-ink-secondary);
+    }
+    .feature-title { font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+    .feature-desc  { font-size: var(--text-xs); color: var(--color-ink-tertiary); max-width: 20ch; }
+
+    /* ---- Lookbook teaser ---- */
+    .lookbook-teaser {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 560px;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+    }
+    .lookbook-teaser-image { overflow: hidden; }
+    .lookbook-teaser-image img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--duration-slower) var(--ease-out); }
+    .lookbook-teaser:hover .lookbook-teaser-image img { transform: scale(1.04); }
+    .lookbook-teaser-content {
+      background: var(--color-ink);
+      padding: var(--space-16) var(--space-12);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: var(--color-canvas);
+    }
+    @media (max-width: 767px) {
+      .lookbook-teaser { grid-template-columns: 1fr; }
+      .lookbook-teaser-image { height: 320px; }
+      .lookbook-teaser-content { padding: var(--space-10) var(--space-6); }
+    }
+
+    /* Back to top */
+    #back-to-top {
+      position: fixed; bottom: var(--space-6); right: var(--space-6);
+      width: 44px; height: 44px;
+      background: var(--color-ink); color: var(--color-canvas);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-lg);
+      opacity: 0; pointer-events: none;
+      transition: all var(--duration-base) var(--ease-out);
+      z-index: var(--z-raised);
+    }
+    #back-to-top:hover { background: var(--color-accent-dark); transform: translateY(-2px); }
+
+    /* ---- Expanding Search ---- */
+    .expanding-search {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 20px;
+      height: 20px;
+    }
+    .expanding-search-input {
+      width: 0;
+      opacity: 0;
+      padding: 0;
+      border: none;
+      background: transparent;
+      border-bottom: 1px solid var(--color-ink);
+      transition: width 0.4s var(--ease-spring), opacity 0.3s ease, padding 0.3s ease;
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      color: var(--color-ink);
+      outline: none;
+      pointer-events: none;
+    }
+    .expanding-search:focus-within .expanding-search-input,
+    .expanding-search:hover .expanding-search-input {
+      width: 180px;
+      opacity: 1;
+      pointer-events: auto;
+      padding: var(--space-2) var(--space-2) var(--space-2) 28px;
+    }
+    .expanding-search-icon {
+      position: absolute;
+      left: 0;
+      z-index: 2;
+      pointer-events: none;
+      color: var(--color-ink);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     ANNOUNCEMENT BAR
+     ============================================================ -->
+<div id="announcement-bar" class="announcement-bar">
+  <span>✦ Free shipping on orders above ₹2,999 &nbsp;·&nbsp; Use code <strong>MAISON10</strong> for 10% off your first order ✦</span>
+  <button id="announcement-close" class="announcement-close" aria-label="Close announcement">
+    <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+</div>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav id="main-nav" class="nav nav-light-theme" role="navigation" aria-label="Main navigation">
+  <div class="container-wide nav-inner" style="justify-content: space-between; position: relative;">
+
+    <div style="display: flex; align-items: center; gap: var(--space-4);">
+      <!-- Mobile Menu Button -->
+      <button id="nav-mobile-btn" class="nav-mobile-btn nav-action-btn" aria-label="Open menu" aria-expanded="false">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+
+      <!-- Expanding Search -->
+      <div class="expanding-search hide-mobile">
+        <svg class="expanding-search-icon" width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+        <input class="expanding-search-input" type="search" placeholder="Search..." autocomplete="off">
+      </div>
+    </div>
+
+    <!-- Center Logo -->
+    <a href="index.html" class="nav-logo" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);" aria-label="MAISON Home">MAISON</a>
+
+    <!-- Right Actions -->
+    <div class="nav-actions">
+      <!-- Desktop Links (Simplified) -->
+      <div class="nav-links hide-mobile" role="list" style="margin-right: var(--space-4);">
+        <div class="mega-menu-wrapper">
+          <a href="shop.html" class="nav-link underline-grow">Shop</a>
+          <div class="mega-menu">
+            <div>
+              <div class="mega-menu-col-title">Categories</div>
+              <div class="mega-menu-links">
+                <a href="shop.html" class="mega-menu-link">New Arrivals</a>
+                <a href="shop.html" class="mega-menu-link">Clothing</a>
+                <a href="shop.html" class="mega-menu-link">Accessories</a>
+                <a href="shop.html" class="mega-menu-link" style="color:var(--color-error)">Sale — Up to 40% Off</a>
+              </div>
+            </div>
+            <div>
+              <div class="mega-menu-col-title">Featured</div>
+              <div class="mega-menu-featured">
+                <a href="shop.html" class="mega-menu-feature-card">
+                  <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Summer Collection" class="mega-menu-feature-img">
+                  <div class="mega-menu-feature-title">Summer Collection</div>
+                </a>
+                <a href="shop.html" class="mega-menu-feature-card">
+                  <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=80" alt="Essentials" class="mega-menu-feature-img">
+                  <div class="mega-menu-feature-title">Everyday Essentials</div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a href="collections.html" class="nav-link underline-grow">Collections</a>
+      </div>
+
+      <!-- Wishlist -->
+      <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      </a>
+      <!-- Account -->
+      <a href="account/login.html" class="nav-action-btn" aria-label="Account">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+      </a>
+      <!-- Cart -->
+      <button class="nav-action-btn" data-open-cart aria-label="Cart">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+        <span class="nav-badge" data-cart-count style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav Overlay -->
+<div id="mobile-nav-overlay" class="mobile-nav-overlay" aria-hidden="true"></div>
+<div id="mobile-nav-drawer" class="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mobile-nav-header">
+    <span class="nav-logo" style="font-size:1.4rem">MAISON</span>
+    <button id="mobile-nav-close" class="nav-action-btn" aria-label="Close menu">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <nav class="mobile-nav-links">
+    <a href="shop.html" class="mobile-nav-link">New In <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+    <a href="shop.html" class="mobile-nav-link">Shop All <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+    <a href="collections.html" class="mobile-nav-link">Collections <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+    <a href="lookbook.html" class="mobile-nav-link">Lookbook <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+    <a href="brand-story.html" class="mobile-nav-link">Our Story <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+    <a href="blog.html" class="mobile-nav-link">Journal <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+    <a href="contact.html" class="mobile-nav-link">Contact <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+  </nav>
+  <div style="padding: var(--space-6); border-top: 1px solid var(--color-border);">
+    <a href="account/login.html" class="btn btn-primary btn-full">Sign In / Register</a>
+  </div>
+</div>
+
+<!-- ============================================================
+     SEARCH OVERLAY — Compact Floating
+     ============================================================ -->
+<div id="search-overlay" class="search-overlay" role="search" aria-label="Search">
+  <div class="search-panel">
+    <!-- Input row -->
+    <div class="search-input-wrap">
+      <svg class="search-icon-pulse" width="20" height="20" fill="none" viewBox="0 0 24 24">
+        <path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+      </svg>
+      <input id="search-input-main" class="search-input-main" type="search"
+        placeholder="Search pieces, collections…" autocomplete="off" aria-label="Search products">
+      <span class="search-kbd" aria-hidden="true">ESC</span>
+      <button id="search-overlay-close" class="search-close-btn" aria-label="Close search">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24">
+          <path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Popular searches -->
+    <div>
+      <div class="label-sm text-tertiary" style="margin-bottom:var(--space-2)">Trending</div>
+      <div class="search-chips">
+        <span class="search-chip" data-search-chip>
+          <svg width="10" height="10" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Linen Shirts
+        </span>
+        <span class="search-chip" data-search-chip>
+          <svg width="10" height="10" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Summer Dresses
+        </span>
+        <span class="search-chip" data-search-chip>
+          <svg width="10" height="10" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Tailored Trousers
+        </span>
+        <span class="search-chip" data-search-chip>
+          <svg width="10" height="10" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Oversized Tees
+        </span>
+        <span class="search-chip" data-search-chip>
+          <svg width="10" height="10" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Outerwear
+        </span>
+      </div>
+    </div>
+
+    <!-- Live results -->
+    <div id="search-results"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     CART DRAWER
+     ============================================================ -->
+<div id="cart-drawer-overlay" class="drawer-overlay" aria-hidden="true"></div>
+<div id="cart-drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+  <div class="drawer-header">
+    <div>
+      <h2 class="display-sm" style="font-size:var(--text-xl)">Your Cart</h2>
+      <span id="cart-item-count" class="text-xs text-tertiary" data-cart-count>0 items</span>
+    </div>
+    <button id="cart-drawer-close" class="modal-close" aria-label="Close cart">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div id="cart-drawer-body" class="drawer-body" style="padding-top:0"></div>
+  <div id="cart-drawer-footer" class="drawer-footer" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-4)">
+      <span class="text-sm font-medium">Subtotal</span>
+      <span id="cart-drawer-total" class="font-semibold" style="font-family:var(--font-mono)">₹0</span>
+    </div>
+    <div class="text-xs text-tertiary" style="margin-bottom:var(--space-4);text-align:center">Taxes and shipping calculated at checkout</div>
+    <a href="checkout.html" class="btn btn-primary btn-full btn-lg">Checkout</a>
+    <a href="cart.html" class="btn btn-secondary btn-full" style="margin-top:var(--space-2)">View Full Cart</a>
+  </div>
+</div>
+
+<!-- ============================================================
+     HERO SECTION
+     ============================================================ -->
+<section class="hero" aria-label="Hero">
+  <img
+    class="hero-media anim-geom-reveal continuous-zoom parallax-bg"
+    src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1920&q=85"
+    alt="MAISON Summer Collection — a woman in elegant linen clothing"
+    loading="eager"
+    fetchpriority="high"
+    data-speed="0.2"
+  >
+  <div class="hero-overlay"></div>
+  <div class="container-wide" style="position:relative;z-index:1;width:100%">
+    <div class="hero-content anim-fade-up">
+      <span class="hero-eyebrow">New Collection — Summer '24</span>
+      <h1 class="hero-title">Dressed<br><em>with intention.</em></h1>
+      <p class="hero-subtitle">Clothing crafted for those who find beauty in simplicity. Timeless silhouettes. Thoughtful materials.</p>
+      <div class="hero-ctas">
+        <a href="collections.html" class="btn btn-white btn-lg">Explore Collection</a>
+        <a href="shop.html" class="btn btn-white-outline btn-lg">Shop All</a>
+      </div>
+    </div>
+  </div>
+  <!-- Scroll indicator -->
+  <div style="position:absolute;bottom:var(--space-8);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:var(--space-2);color:rgba(250,249,246,0.5)">
+    <span style="font-size:var(--text-2xs);letter-spacing:var(--tracking-widest);text-transform:uppercase">Scroll</span>
+    <div style="width:1px;height:40px;background:linear-gradient(to bottom,rgba(250,249,246,0.5),transparent)"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     USP MARQUEE BAR
+     ============================================================ -->
+<div class="usp-bar" aria-label="Our commitments">
+  <div class="usp-bar-inner" aria-hidden="true">
+    <!-- Repeated for seamless loop -->
+    <div class="usp-item"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg> Free Shipping Above ₹2,999</div>
+    <div class="usp-dot"></div>
+    <div class="usp-item"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 6L9 17l-5-5"/></svg> 30-Day Easy Returns</div>
+    <div class="usp-dot"></div>
+    <div class="usp-item"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Sustainably Sourced</div>
+    <div class="usp-dot"></div>
+    <div class="usp-item"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l7.78-7.78a5.5 5.5 0 000-7.78z"/></svg> Thoughtfully Made</div>
+    <div class="usp-dot"></div>
+    <div class="usp-item"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg> Free Shipping Above ₹2,999</div>
+    <div class="usp-dot"></div>
+    <div class="usp-item"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 6L9 17l-5-5"/></svg> 30-Day Easy Returns</div>
+    <div class="usp-dot"></div>
+    <div class="usp-item"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Sustainably Sourced</div>
+    <div class="usp-dot"></div>
+    <div class="usp-item"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l7.78-7.78a5.5 5.5 0 000-7.78z"/></svg> Thoughtfully Made</div>
+    <div class="usp-dot"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     EDITORIAL COLLECTIONS GRID
+     ============================================================ -->
+<section class="section" aria-label="Collections">
+  <div class="container-wide">
+    <header class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Collections</div>
+        <h2 class="section-title">Curated for every occasion</h2>
+      </div>
+      <a href="collections.html" class="btn btn-secondary btn-sm hide-mobile">View All Collections</a>
+    </header>
+
+    <div class="collections-editorial">
+      <!-- Main large card -->
+      <div class="collection-card col-main reveal" style="height:100%;min-height:480px">
+        <img class="collection-card-image anim-geom-reveal-alt" src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&q=80" alt="Women's Summer Collection" loading="lazy">
+        <div class="collection-card-overlay">
+          <div class="collection-card-eyebrow">New Arrivals</div>
+          <h3 class="collection-card-title">Summer<br>Resort '24</h3>
+          <a href="collections.html?col=summer-24" class="collection-card-cta">
+            Explore
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+      <!-- Sub cards -->
+      <div class="collection-card col-sub reveal delay-100" style="height:100%;min-height:220px">
+        <img class="collection-card-image" src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=600&q=80" alt="Men's Essentials" loading="lazy">
+        <div class="collection-card-overlay">
+          <div class="collection-card-eyebrow">Men</div>
+          <h3 class="collection-card-title">Everyday Essentials</h3>
+          <a href="collections.html?col=essentials" class="collection-card-cta">Explore <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+      <div class="collection-card col-sub reveal delay-200" style="height:100%;min-height:220px">
+        <img class="collection-card-image" src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80" alt="Archive Collection" loading="lazy">
+        <div class="collection-card-overlay">
+          <div class="collection-card-eyebrow">Exclusive</div>
+          <h3 class="collection-card-title">The Archive</h3>
+          <a href="collections.html?col=archive" class="collection-card-cta">Explore <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <a href="collections.html" class="btn btn-secondary show-mobile" style="margin-top:var(--space-6);width:100%">View All Collections</a>
+  </div>
+</section>
+
+<!-- ============================================================
+     NEW ARRIVALS CAROUSEL
+     ============================================================ -->
+<section class="section-sm" aria-label="New Arrivals" style="overflow:hidden">
+  <div class="container-wide">
+    <header class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Just Landed</div>
+        <h2 class="section-title">New Arrivals</h2>
+      </div>
+      <a href="shop.html?sort=newest" class="btn btn-secondary btn-sm hide-mobile">View All New</a>
+    </header>
+  </div>
+  <div class="container-wide">
+    <div class="h-scroll stagger-children" style="padding-bottom:var(--space-4)">
+
+      <!-- Product Card 1 -->
+      <div class="product-card arrivals-card">
+        <div class="product-card-image-wrap">
+          <img class="product-card-image" src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&q=80" alt="Relaxed Linen Shirt" loading="lazy">
+          <img class="product-card-image-alt" src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=400&q=80" alt="Relaxed Linen Shirt alternate" loading="lazy">
+          <div class="product-card-badges"><span class="badge badge-new">New</span></div>
+          <div class="product-card-actions">
+            <button class="product-card-quick-add" data-add-to-cart="p1" data-product-name="Relaxed Linen Shirt" data-product-price="3499" data-product-brand="MAISON">Quick Add</button>
+            <button class="product-card-wishlist" data-wishlist-id="p1" data-wishlist-name="Relaxed Linen Shirt" aria-label="Add to wishlist">
+              <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+          </div>
+        </div>
+        <a href="product.html?id=p1" class="product-card-info">
+          <div class="product-card-name">Relaxed Linen Shirt</div>
+          <div class="product-card-price">
+            <span class="price-current">₹3,499</span>
+          </div>
+          <div class="product-card-colors">
+            <span class="color-swatch active" style="background:#E8E0D5" title="Sand"></span>
+            <span class="color-swatch" style="background:#B5BEC9" title="Sky"></span>
+            <span class="color-swatch" style="background:#2D2D2D" title="Charcoal"></span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Product Card 2 -->
+      <div class="product-card arrivals-card">
+        <div class="product-card-image-wrap">
+          <img class="product-card-image" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80" alt="Silk Midi Dress" loading="lazy">
+          <div class="product-card-badges"><span class="badge badge-bestseller">Bestseller</span></div>
+          <div class="product-card-actions">
+            <button class="product-card-quick-add" data-add-to-cart="p2" data-product-name="Silk Midi Dress" data-product-price="7999" data-product-brand="MAISON">Quick Add</button>
+            <button class="product-card-wishlist" data-wishlist-id="p2" data-wishlist-name="Silk Midi Dress" aria-label="Add to wishlist">
+              <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+          </div>
+        </div>
+        <a href="product.html?id=p2" class="product-card-info">
+          <div class="product-card-name">Silk Midi Dress</div>
+          <div class="product-card-price">
+            <span class="price-current">₹7,999</span>
+          </div>
+          <div class="star-rating"><div class="stars"><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><span class="star-count">(48)</span></div>
+        </a>
+      </div>
+
+      <!-- Product Card 3 -->
+      <div class="product-card arrivals-card">
+        <div class="product-card-image-wrap">
+          <img class="product-card-image" src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=80" alt="Tailored Wide-Leg Trouser" loading="lazy">
+          <div class="product-card-badges"><span class="badge badge-new">New</span></div>
+          <div class="product-card-actions">
+            <button class="product-card-quick-add" data-add-to-cart="p3" data-product-name="Wide-Leg Trouser" data-product-price="4999" data-product-brand="MAISON">Quick Add</button>
+            <button class="product-card-wishlist" data-wishlist-id="p3" data-wishlist-name="Wide-Leg Trouser" aria-label="Add to wishlist">
+              <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+          </div>
+        </div>
+        <a href="product.html?id=p3" class="product-card-info">
+          <div class="product-card-name">Tailored Wide-Leg Trouser</div>
+          <div class="product-card-price">
+            <span class="price-current">₹4,999</span>
+          </div>
+          <div class="product-card-colors">
+            <span class="color-swatch active" style="background:#2D2D2D" title="Charcoal"></span>
+            <span class="color-swatch" style="background:#C4A882" title="Camel"></span>
+            <span class="color-swatch" style="background:#F5F0E8" title="Ivory"></span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Product Card 4 -->
+      <div class="product-card arrivals-card">
+        <div class="product-card-image-wrap">
+          <img class="product-card-image" src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=400&q=80" alt="Structured Blazer" loading="lazy">
+          <div class="product-card-badges"><span class="badge badge-sale">−20%</span></div>
+          <div class="product-card-actions">
+            <button class="product-card-quick-add" data-add-to-cart="p4" data-product-name="Structured Blazer" data-product-price="8799" data-product-brand="MAISON">Quick Add</button>
+            <button class="product-card-wishlist" data-wishlist-id="p4" data-wishlist-name="Structured Blazer" aria-label="Add to wishlist">
+              <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+          </div>
+        </div>
+        <a href="product.html?id=p4" class="product-card-info">
+          <div class="product-card-name">Structured Blazer</div>
+          <div class="product-card-price">
+            <span class="price-current">₹8,799</span>
+            <span class="price-original">₹10,999</span>
+            <span class="price-discount">−20%</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Product Card 5 -->
+      <div class="product-card arrivals-card">
+        <div class="product-card-image-wrap">
+          <img class="product-card-image" src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400&q=80" alt="Merino Knit Pullover" loading="lazy">
+          <div class="product-card-actions">
+            <button class="product-card-quick-add" data-add-to-cart="p5" data-product-name="Merino Knit Pullover" data-product-price="5499" data-product-brand="MAISON">Quick Add</button>
+            <button class="product-card-wishlist" data-wishlist-id="p5" data-wishlist-name="Merino Knit Pullover" aria-label="Add to wishlist">
+              <svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </button>
+          </div>
+        </div>
+        <a href="product.html?id=p5" class="product-card-info">
+          <div class="product-card-name">Merino Knit Pullover</div>
+          <div class="product-card-price">
+            <span class="price-current">₹5,499</span>
+          </div>
+          <div class="product-card-colors">
+            <span class="color-swatch active" style="background:#C4A882" title="Camel"></span>
+            <span class="color-swatch" style="background:#7B8B6F" title="Sage"></span>
+            <span class="color-swatch" style="background:#2D2D2D" title="Black"></span>
+            <span class="color-swatch" style="background:#F5F0E8" title="Cream"></span>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BRAND STATEMENT — FULL BLEED
+     ============================================================ -->
+<section class="brand-statement" aria-label="Brand statement">
+  <img
+    style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"
+    src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1920&q=80"
+    alt="Editorial fashion photography"
+    loading="lazy"
+  >
+  <div style="position:absolute;inset:0;background:rgba(15,14,12,0.5)"></div>
+  <div class="container" style="position:relative;z-index:1">
+    <div class="reveal" style="max-width:600px;color:var(--color-white)">
+      <div style="width:48px;height:1px;background:var(--color-accent);margin-bottom:var(--space-6)"></div>
+      <blockquote style="font-family:var(--font-display);font-size:clamp(1.5rem,3.5vw,3rem);font-weight:var(--weight-light);line-height:1.2;letter-spacing:-0.01em;margin-bottom:var(--space-6)">
+        "We believe clothing should feel as good as it looks — honest materials, enduring silhouettes."
+      </blockquote>
+      <div style="font-size:var(--text-xs);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:rgba(250,249,246,0.55)">— The MAISON Philosophy</div>
+      <a href="brand-story.html" class="btn btn-white-outline btn-sm" style="margin-top:var(--space-8)">Our Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BESTSELLERS GRID
+     ============================================================ -->
+<section class="section" aria-label="Bestsellers">
+  <div class="container-wide">
+    <header class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Community Favourites</div>
+        <h2 class="section-title">The Bestsellers</h2>
+        <p class="section-subtitle">Pieces loved by thousands, worn every day.</p>
+      </div>
+      <a href="shop.html?sort=popular" class="btn btn-secondary btn-sm hide-mobile">Shop Bestsellers</a>
+    </header>
+    <div class="bestsellers-grid stagger-children">
+      <div class="product-card">
+        <div class="product-card-image-wrap">
+          <img class="product-card-image" src="https://images.unsplash.com/photo-1617952739569-8dfb5b240234?w=500&q=80" alt="Classic Linen Co-ord Set" loading="lazy">
+          <div class="product-card-badges"><span class="badge badge-bestseller">Bestseller</span></div>
+          <div class="product-card-actions">
+            <button class="product-card-quick-add" data-add-to-cart="b1" data-product-name="Linen Co-ord Set" data-product-price="6499">Quick Add</button>
+            <button class="product-card-wishlist" data-wishlist-id="b1" data-wishlist-name="Linen Co-ord Set" aria-label="Add to wishlist"><svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+          </div>
+        </div>
+        <a href="product.html?id=b1" class="product-card-info">
+          <div class="product-card-name">Classic Linen Co-ord Set</div>
+          <div class="product-card-price"><span class="price-current">₹6,499</span></div>
+          <div class="star-rating"><div class="stars"><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div><span class="star-count">(127)</span></div>
+        </a>
+      </div>
+      <div class="product-card">
+        <div class="product-card-image-wrap">
+          <img class="product-card-image" src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=500&q=80" alt="Slim Fit Chinos" loading="lazy">
+          <div class="product-card-actions">
+            <button class="product-card-quick-add" data-add-to-cart="b2" data-product-name="Slim Fit Chinos" data-product-price="3799">Quick Add</button>
+            <button class="product-card-wishlist" data-wishlist-id="b2" data-wishlist-name="Slim Fit Chinos" aria-label="Add to wishlist"><svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+          </div>
+        </div>
+        <a href="product.html?id=b2" class="product-card-info">
+          <div class="product-card-name">Slim Fit Chinos</div>
+          <div class="product-card-price"><span class="price-current">₹3,799</span></div>
+        </a>
+      </div>
+      <div class="product-card">
+        <div class="product-card-image-wrap">
+          <img class="product-card-image" src="https://images.unsplash.com/photo-1612336307429-8a898d10e223?w=500&q=80" alt="Cotton Oversized Tee" loading="lazy">
+          <div class="product-card-actions">
+            <button class="product-card-quick-add" data-add-to-cart="b3" data-product-name="Oversized Tee" data-product-price="1999">Quick Add</button>
+            <button class="product-card-wishlist" data-wishlist-id="b3" data-wishlist-name="Oversized Tee" aria-label="Add to wishlist"><svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+          </div>
+        </div>
+        <a href="product.html?id=b3" class="product-card-info">
+          <div class="product-card-name">Cotton Oversized Tee</div>
+          <div class="product-card-price"><span class="price-current">₹1,999</span></div>
+        </a>
+      </div>
+      <div class="product-card">
+        <div class="product-card-image-wrap">
+          <img class="product-card-image" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500&q=80" alt="Wrap Maxi Dress" loading="lazy">
+          <div class="product-card-badges"><span class="badge badge-limited">Limited</span></div>
+          <div class="product-card-actions">
+            <button class="product-card-quick-add" data-add-to-cart="b4" data-product-name="Wrap Maxi Dress" data-product-price="8499">Quick Add</button>
+            <button class="product-card-wishlist" data-wishlist-id="b4" data-wishlist-name="Wrap Maxi Dress" aria-label="Add to wishlist"><svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+          </div>
+        </div>
+        <a href="product.html?id=b4" class="product-card-info">
+          <div class="product-card-name">Wrap Maxi Dress</div>
+          <div class="product-card-price"><span class="price-current">₹8,499</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURES STRIP
+     ============================================================ -->
+<section class="section-sm" aria-label="Our commitments">
+  <div class="container-wide">
+    <div class="features-strip stagger-children">
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <div class="feature-title">Free Delivery</div>
+        <div class="feature-desc">On all orders above ₹2,999</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+        </div>
+        <div class="feature-title">Easy Returns</div>
+        <div class="feature-desc">30-day no-questions returns</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="feature-title">Sustainably Made</div>
+        <div class="feature-desc">Ethical production always</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.62A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <div class="feature-title">24/7 Support</div>
+        <div class="feature-desc">We're always here to help</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LOOKBOOK TEASER
+     ============================================================ -->
+<section class="section" aria-label="Lookbook">
+  <div class="container-wide">
+    <div class="lookbook-teaser reveal-scale">
+      <div class="lookbook-teaser-image">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=800&q=80" alt="MAISON Lookbook — Summer styling" loading="lazy">
+      </div>
+      <div class="lookbook-teaser-content">
+        <div style="width:36px;height:1px;background:var(--color-accent);margin-bottom:var(--space-6)"></div>
+        <div class="section-eyebrow" style="margin-bottom:var(--space-3)">Lookbook</div>
+        <h2 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3.5rem);font-weight:var(--weight-light);line-height:1.1;letter-spacing:-0.02em;color:var(--color-white);margin-bottom:var(--space-5)">
+          Style stories<br>worth telling.
+        </h2>
+        <p style="font-size:var(--text-sm);color:rgba(250,249,246,0.6);line-height:var(--leading-relaxed);margin-bottom:var(--space-8);max-width:36ch">
+          Explore our editorial shoots. Discover how to wear our pieces, season after season.
+        </p>
+        <a href="lookbook.html" class="btn btn-white btn-lg">View Lookbook</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     UGC / INSTAGRAM GRID
+     ============================================================ -->
+<section class="section-sm" aria-label="Community photos" style="background:var(--color-canvas-subtle)">
+  <div class="container-wide">
+    <header class="section-header reveal" style="text-align:center;justify-content:center;flex-direction:column;align-items:center;margin-bottom:var(--space-8)">
+      <div class="section-eyebrow">Community</div>
+      <h2 class="section-title">#WearMAISON</h2>
+      <p class="section-subtitle" style="text-align:center;margin:var(--space-2) auto 0">Tag us in your looks for a chance to be featured.</p>
+    </header>
+    <div class="ugc-grid stagger-children">
+      <div class="ugc-item reveal"><img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=300&q=70" alt="Community member wearing MAISON" loading="lazy"></div>
+      <div class="ugc-item reveal delay-100"><img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=300&q=70" alt="Community member wearing MAISON" loading="lazy"></div>
+      <div class="ugc-item reveal delay-200"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=300&q=70" alt="Community member wearing MAISON" loading="lazy"></div>
+      <div class="ugc-item reveal delay-300"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=300&q=70" alt="Community member wearing MAISON" loading="lazy"></div>
+      <div class="ugc-item reveal delay-400 hide-mobile"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&q=70" alt="Community member wearing MAISON" loading="lazy"></div>
+      <div class="ugc-item reveal delay-500 hide-mobile"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=300&q=70" alt="Community member wearing MAISON" loading="lazy"></div>
+    </div>
+    <div style="text-align:center;margin-top:var(--space-8)">
+      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Follow @maison_official</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     NEWSLETTER SECTION
+     ============================================================ -->
+<section class="newsletter-section" aria-label="Newsletter signup">
+  <div class="container-narrow">
+    <div class="reveal" style="text-align:center">
+      <div class="section-eyebrow" style="color:var(--color-accent);margin-bottom:var(--space-3)">Stay in the Know</div>
+      <h2 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:var(--weight-light);color:var(--color-canvas);line-height:1.1;margin-bottom:var(--space-4)">
+        Join the MAISON circle.
+      </h2>
+      <p style="font-size:var(--text-sm);color:rgba(250,249,246,0.55);margin-bottom:var(--space-8);max-width:44ch;margin-left:auto;margin-right:auto">
+        Early access to new arrivals, exclusive offers, and stories behind our collections.
+      </p>
+      <form class="newsletter-form" data-newsletter style="display:flex;gap:var(--space-2);max-width:440px;margin:0 auto" aria-label="Newsletter signup form">
+        <div style="flex:1;position:relative;width:100%">
+          <input type="email" class="newsletter-input" placeholder="Your email address" required aria-label="Email address" style="width:100%;padding-right:var(--space-4)">
+        </div>
+        <button type="submit" class="btn btn-accent btn-sm" style="flex-shrink:0;white-space:nowrap;width:100%;">Subscribe</button>
+      </form>
+      <p style="font-size:var(--text-2xs);color:rgba(250,249,246,0.3);margin-top:var(--space-3)">
+        No spam, ever. Unsubscribe anytime.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer" role="contentinfo">
+  <div class="container-wide">
+    <div class="footer-grid">
+      <!-- Brand column -->
+      <div>
+        <div class="footer-logo">MAISON</div>
+        <p class="footer-tagline">Premium clothing crafted with intention. Timeless silhouettes. Thoughtful materials.</p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="#" class="footer-social-link" aria-label="Instagram">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+          </a>
+          <a href="#" class="footer-social-link" aria-label="Facebook">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" class="footer-social-link" aria-label="Pinterest">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" d="M12 2C6.477 2 2 6.477 2 12c0 4.236 2.636 7.855 6.356 9.312-.088-.791-.167-2.005.035-2.868.181-.78 1.172-4.97 1.172-4.97s-.299-.598-.299-1.482c0-1.388.806-2.428 1.808-2.428.854 0 1.267.64 1.267 1.408 0 .858-.546 2.14-.828 3.33-.236.995.499 1.806 1.476 1.806 1.772 0 3.137-1.867 3.137-4.562 0-2.387-1.715-4.055-4.163-4.055-2.836 0-4.498 2.127-4.498 4.325 0 .856.329 1.773.74 2.274a.3.3 0 01.069.286l-.275 1.124c-.044.18-.146.218-.336.131-1.249-.582-2.03-2.407-2.03-3.874 0-3.154 2.292-6.052 6.608-6.052 3.469 0 6.165 2.473 6.165 5.776 0 3.447-2.173 6.22-5.19 6.22-1.013 0-1.966-.527-2.292-1.148l-.623 2.378c-.226.869-.835 1.958-1.244 2.621.937.29 1.931.446 2.962.446 5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <!-- Links -->
+      <div>
+        <h3 class="footer-col-title">Shop</h3>
+        <ul class="footer-links">
+          <li><a href="shop.html" class="footer-link">New Arrivals</a></li>
+          <li><a href="shop.html?cat=women" class="footer-link">Women</a></li>
+          <li><a href="shop.html?cat=men" class="footer-link">Men</a></li>
+          <li><a href="collections.html" class="footer-link">Collections</a></li>
+          <li><a href="shop.html?sort=sale" class="footer-link">Sale</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-col-title">Help</h3>
+        <ul class="footer-links">
+          <li><a href="faq.html" class="footer-link">FAQ</a></li>
+          <li><a href="contact.html" class="footer-link">Contact Us</a></li>
+          <li><a href="faq.html#shipping" class="footer-link">Shipping Info</a></li>
+          <li><a href="faq.html#returns" class="footer-link">Returns &amp; Exchanges</a></li>
+          <li><a href="faq.html#sizing" class="footer-link">Size Guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-col-title">Brand</h3>
+        <ul class="footer-links">
+          <li><a href="brand-story.html" class="footer-link">Our Story</a></li>
+          <li><a href="sustainability.html" class="footer-link">Sustainability</a></li>
+          <li><a href="lookbook.html" class="footer-link">Lookbook</a></li>
+          <li><a href="blog.html" class="footer-link">Journal</a></li>
+        </ul>
+        <h3 class="footer-col-title" style="margin-top:var(--space-6)">Account</h3>
+        <ul class="footer-links">
+          <li><a href="account/login.html" class="footer-link">Sign In</a></li>
+          <li><a href="account/register.html" class="footer-link">Register</a></li>
+          <li><a href="account/orders.html" class="footer-link">My Orders</a></li>
+          <li><a href="wishlist.html" class="footer-link">Wishlist</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2024 MAISON. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#" class="footer-legal-link">Privacy Policy</a>
+        <a href="#" class="footer-legal-link">Terms of Service</a>
+        <a href="#" class="footer-legal-link">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to Top -->
+<button id="back-to-top" aria-label="Back to top">
+  <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<!-- Toast Container -->
+<div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

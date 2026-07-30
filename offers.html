@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offers & Promotions — MAISON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .offers-header {
+      padding: var(--space-16) 0 var(--space-12);
+      text-align: center;
+      background: var(--color-canvas-subtle);
+      margin-bottom: var(--space-12);
+    }
+    
+    .offer-card {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      background: var(--color-canvas);
+      transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base);
+    }
+    .offer-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .offer-code {
+      display: inline-block;
+      padding: var(--space-2) var(--space-4);
+      background: var(--color-canvas-subtle);
+      border: 1px dashed var(--color-ink-tertiary);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-weight: 500;
+      letter-spacing: 1px;
+      margin: var(--space-4) 0;
+    }
+    
+    .offer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: var(--space-6);
+      margin-bottom: var(--space-20);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav id="main-nav" class="nav">
+  <div class="container-wide nav-inner">
+    <button id="nav-mobile-btn" class="nav-mobile-btn nav-action-btn" aria-label="Menu">
+      <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <a href="index.html" class="nav-logo">MAISON</a>
+    <div class="nav-links">
+      <a href="shop.html" class="nav-link underline-grow">Shop</a>
+      <a href="collections.html" class="nav-link underline-grow">Collections</a>
+      <a href="lookbook.html" class="nav-link underline-grow">Lookbook</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-action-btn" data-open-search aria-label="Search"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg></button>
+      <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></a>
+      <a href="customer-dashboard.html" class="nav-action-btn" aria-label="Account"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></a>
+      <button class="nav-action-btn" data-open-cart aria-label="Cart">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content">
+  <div class="offers-header">
+    <div class="container text-center">
+      <h1 class="text-4xl font-serif">Exclusive Offers</h1>
+      <p class="text-ink-secondary mt-4 max-w-[600px] mx-auto">Discover current promotions, seasonal sales, and special codes just for you.</p>
+    </div>
+  </div>
+
+  <div class="container-wide">
+    <div class="offer-grid">
+      <div class="offer-card fade-up">
+        <div>
+          <span class="badge mb-4">New Customers</span>
+          <h3 class="text-2xl font-serif">10% Off Your First Order</h3>
+          <p class="text-ink-secondary mt-2">Welcome to MAISON. Enjoy 10% off your entire first purchase.</p>
+          <div class="offer-code">MAISON10</div>
+        </div>
+        <div>
+          <p class="text-sm text-ink-tertiary mb-4">Valid on full-priced items only. Cannot be combined with other offers.</p>
+          <a href="shop.html" class="btn btn-secondary w-full text-center">Shop Now</a>
+        </div>
+      </div>
+      
+      <div class="offer-card fade-up" style="animation-delay:0.1s">
+        <div>
+          <span class="badge mb-4">Shipping</span>
+          <h3 class="text-2xl font-serif">Complimentary Delivery</h3>
+          <p class="text-ink-secondary mt-2">Enjoy free standard shipping on all orders above ₹2,999.</p>
+          <div class="offer-code" style="border:none;background:none;padding:0;font-family:var(--font-sans);font-weight:400;font-style:italic">Applied automatically at checkout</div>
+        </div>
+        <div>
+          <p class="text-sm text-ink-tertiary mb-4">Standard delivery within 3-5 business days.</p>
+          <a href="shop.html" class="btn btn-secondary w-full text-center">Shop Now</a>
+        </div>
+      </div>
+      
+      <div class="offer-card fade-up" style="animation-delay:0.2s">
+        <div>
+          <span class="badge mb-4">Clearance</span>
+          <h3 class="text-2xl font-serif">Up to 40% Off Archive</h3>
+          <p class="text-ink-secondary mt-2">Discover past season favorites at exceptional prices in our Archive collection.</p>
+        </div>
+        <div>
+          <p class="text-sm text-ink-tertiary mb-4">Prices as marked. All archive sales are final.</p>
+          <a href="collections.html" class="btn btn-secondary w-full text-center">Shop Archive</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container-wide">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-4);padding-bottom:var(--space-8);border-bottom:1px solid rgba(250,249,246,0.08)">
+      <div class="footer-logo">MAISON</div>
+      <div class="footer-legal">
+        <a href="index.html" class="footer-legal-link">Home</a>
+        <a href="faq.html" class="footer-legal-link">Help</a>
+        <a href="contact.html" class="footer-legal-link">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2024 MAISON. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

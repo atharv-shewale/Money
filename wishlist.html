@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your MAISON Wishlist — save pieces you love and share your favourites.">
+  <title>Wishlist — MAISON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .wishlist-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-5);
+    }
+    @media (max-width: 1023px) { .wishlist-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 767px)  { .wishlist-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); } }
+
+    /* Share bar */
+    .wishlist-share-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-4) var(--space-5);
+      background: var(--color-canvas-subtle);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      margin-bottom: var(--space-8);
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    /* Remove button overlay on card */
+    .product-card .wishlist-remove-btn {
+      position: absolute;
+      top: var(--space-3); right: var(--space-3);
+      width: 32px; height: 32px;
+      background: rgba(250,249,246,0.92);
+      backdrop-filter: blur(4px);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-error);
+      border: 1px solid transparent;
+      transition: all var(--duration-fast);
+      z-index: 2;
+      opacity: 0;
+    }
+    .product-card:hover .wishlist-remove-btn { opacity: 1; }
+    .wishlist-remove-btn:hover { background: var(--color-error); color: var(--color-white); }
+
+    /* Cart shared */
+    .cart-item { display:flex; gap:var(--space-4); padding:var(--space-4) 0; border-bottom:1px solid var(--color-border); position:relative; }
+    .cart-item-image { width:72px; height:90px; border-radius:var(--radius-sm); overflow:hidden; flex-shrink:0; background:var(--color-canvas-subtle); }
+    .cart-item-image img { width:100%; height:100%; object-fit:cover; }
+    .cart-item-details { flex:1; min-width:0; }
+    .cart-item-name { font-size:var(--text-sm); font-weight:var(--weight-medium); margin-bottom:var(--space-1); }
+    .cart-item-meta { margin-bottom:var(--space-3); }
+    .cart-item-footer { display:flex; align-items:center; justify-content:space-between; }
+    .cart-item-price { font-family:var(--font-mono); font-size:var(--text-sm); font-weight:var(--weight-semibold); }
+    .cart-item-remove { position:absolute; top:var(--space-4); right:0; width:24px; height:24px; display:flex; align-items:center; justify-content:center; color:var(--color-ink-tertiary); border-radius:var(--radius-sm); transition:all var(--duration-fast); }
+    .cart-item-remove:hover { color:var(--color-error); background:var(--color-error-bg); }
+  </style>
+</head>
+<body>
+
+<!-- Announcement bar -->
+<div id="announcement-bar" class="announcement-bar">
+  <span>✦ Free shipping on orders above ₹2,999 · Use <strong>MAISON10</strong> for 10% off</span>
+  <button id="announcement-close" class="announcement-close" aria-label="Close"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button>
+</div>
+
+<!-- Nav -->
+<nav id="main-nav" class="nav">
+  <div class="container-wide nav-inner">
+    <button id="nav-mobile-btn" class="nav-mobile-btn nav-action-btn" aria-label="Menu"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a href="index.html" class="nav-logo">MAISON</a>
+    <div class="nav-links">
+      <a href="shop.html" class="nav-link underline-grow">Shop</a>
+      <a href="collections.html" class="nav-link underline-grow">Collections</a>
+      <a href="lookbook.html" class="nav-link underline-grow">Lookbook</a>
+      <a href="brand-story.html" class="nav-link underline-grow">Our Story</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-action-btn" data-open-search aria-label="Search"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg></button>
+      <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist" style="color:var(--color-accent)"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="0" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></a>
+      <a href="account/login.html" class="nav-action-btn" aria-label="Account"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></a>
+      <button class="nav-action-btn" data-open-cart aria-label="Cart"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg><span class="nav-badge" data-cart-count style="display:none">0</span></button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-nav-overlay" class="mobile-nav-overlay"></div>
+<div id="mobile-nav-drawer" class="mobile-nav-drawer">
+  <div class="mobile-nav-header"><span class="nav-logo" style="font-size:1.4rem">MAISON</span><button id="mobile-nav-close" class="nav-action-btn" aria-label="Close"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <nav class="mobile-nav-links">
+    <a href="index.html" class="mobile-nav-link">Home <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+    <a href="shop.html" class="mobile-nav-link">Shop <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+    <a href="wishlist.html" class="mobile-nav-link">Wishlist <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+  </nav>
+</div>
+
+<div id="search-overlay" class="search-overlay">
+  <div class="search-panel"><div class="container"><div class="search-input-wrap"><svg width="24" height="24" fill="none" viewBox="0 0 24 24" style="color:var(--color-ink-tertiary);flex-shrink:0"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg><input id="search-input-main" class="search-input-main" type="search" placeholder="Search for pieces…" autocomplete="off"><button id="search-overlay-close" class="btn btn-ghost btn-sm">ESC</button></div><div id="search-results"></div></div></div>
+</div>
+
+<div id="cart-drawer-overlay" class="drawer-overlay"></div>
+<div id="cart-drawer" class="drawer">
+  <div class="drawer-header"><div><h2 style="font-family:var(--font-display);font-size:var(--text-xl)">Your Cart</h2></div><button id="cart-drawer-close" class="modal-close"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div id="cart-drawer-body" class="drawer-body" style="padding-top:0"></div>
+  <div id="cart-drawer-footer" class="drawer-footer" style="display:none"><div style="display:flex;justify-content:space-between;margin-bottom:var(--space-4)"><span class="text-sm font-medium">Subtotal</span><span id="cart-drawer-total" style="font-family:var(--font-mono);font-weight:600">₹0</span></div><a href="checkout.html" class="btn btn-primary btn-full btn-lg">Checkout</a><a href="cart.html" class="btn btn-secondary btn-full" style="margin-top:var(--space-2)">View Cart</a></div>
+</div>
+
+<!-- ============================================================
+     MAIN CONTENT
+     ============================================================ -->
+<main class="nav-offset" style="min-height:70vh">
+  <div class="container-wide">
+
+    <!-- Header -->
+    <div style="padding:var(--space-10) 0 var(--space-6);display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:var(--space-4)">
+      <div>
+        <nav class="breadcrumb" style="margin-bottom:var(--space-3)" aria-label="Breadcrumb">
+          <a href="index.html" class="breadcrumb-item">Home</a>
+          <span class="breadcrumb-sep">·</span>
+          <span class="breadcrumb-current">Wishlist</span>
+        </nav>
+        <h1 class="display-md" style="margin-bottom:var(--space-1)">Your Wishlist</h1>
+        <span id="wishlist-count" class="text-sm text-tertiary">0 pieces saved</span>
+      </div>
+      <div id="wishlist-actions" style="display:none;gap:var(--space-3);align-items:center">
+        <button id="add-all-to-cart" class="btn btn-primary btn-sm">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+          Add All to Cart
+        </button>
+        <button id="clear-wishlist" class="btn btn-ghost btn-sm" style="color:var(--color-error)">Clear All</button>
+      </div>
+    </div>
+
+    <!-- Share bar (only shown when items exist) -->
+    <div id="share-bar" class="wishlist-share-bar" style="display:none">
+      <div style="display:flex;align-items:center;gap:var(--space-3)">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+        <span class="text-sm font-medium">Share your wishlist</span>
+        <span class="text-xs text-tertiary">Let friends and family know what you'd love</span>
+      </div>
+      <div style="display:flex;gap:var(--space-2)">
+        <button class="btn btn-secondary btn-xs" onclick="navigator.clipboard.writeText(window.location.href).then(()=>window.Toast?.show('Link Copied!','Wishlist link copied to clipboard.','success'))">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          Copy Link
+        </button>
+        <a href="https://wa.me/?text=My%20MAISON%20wishlist" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-xs">
+          WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- Wishlist Grid -->
+    <div id="wishlist-grid" class="wishlist-grid" aria-live="polite" aria-label="Wishlist items">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Empty state -->
+    <div id="wishlist-empty" class="empty-state" style="min-height:400px;display:flex;padding:var(--space-20) 0">
+      <svg class="empty-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      <div class="empty-title">Your wishlist is empty</div>
+      <div class="empty-description">Browse our collections and save your favourite pieces here. Click the heart icon on any product to save it.</div>
+      <a href="shop.html" class="btn btn-primary">Discover Products</a>
+    </div>
+
+    <!-- You Might Also Like (shown when empty) -->
+    <section id="suggestions-section" style="padding-bottom:var(--space-20)">
+      <header style="padding:var(--space-8) 0 var(--space-6)">
+        <div class="section-eyebrow">Inspiration</div>
+        <h2 style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:var(--weight-light)">You might love these</h2>
+      </header>
+      <div class="wishlist-grid stagger-children">
+        <div class="product-card">
+          <div class="product-card-image-wrap">
+            <img class="product-card-image" src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&q=80" alt="Relaxed Linen Shirt" loading="lazy">
+            <div class="product-card-badges"><span class="badge badge-new">New</span></div>
+            <div class="product-card-actions">
+              <button class="product-card-quick-add" data-add-to-cart="p1" data-product-name="Relaxed Linen Shirt" data-product-price="3499">Quick Add</button>
+              <button class="product-card-wishlist" data-wishlist-id="p1" data-wishlist-name="Relaxed Linen Shirt" aria-label="Add to wishlist"><svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+            </div>
+          </div>
+          <a href="product.html?id=p1" class="product-card-info">
+            <div class="product-card-name">Relaxed Linen Shirt</div>
+            <div class="product-card-price"><span class="price-current">₹3,499</span></div>
+          </a>
+        </div>
+        <div class="product-card">
+          <div class="product-card-image-wrap">
+            <img class="product-card-image" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80" alt="Silk Midi Dress" loading="lazy">
+            <div class="product-card-badges"><span class="badge badge-bestseller">Bestseller</span></div>
+            <div class="product-card-actions">
+              <button class="product-card-quick-add" data-add-to-cart="p2" data-product-name="Silk Midi Dress" data-product-price="7999">Quick Add</button>
+              <button class="product-card-wishlist" data-wishlist-id="p2" data-wishlist-name="Silk Midi Dress" aria-label="Add to wishlist"><svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+            </div>
+          </div>
+          <a href="product.html?id=p2" class="product-card-info">
+            <div class="product-card-name">Silk Midi Dress</div>
+            <div class="product-card-price"><span class="price-current">₹7,999</span></div>
+          </a>
+        </div>
+        <div class="product-card">
+          <div class="product-card-image-wrap">
+            <img class="product-card-image" src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=80" alt="Wide-Leg Trouser" loading="lazy">
+            <div class="product-card-actions">
+              <button class="product-card-quick-add" data-add-to-cart="p3" data-product-name="Wide-Leg Trouser" data-product-price="4999">Quick Add</button>
+              <button class="product-card-wishlist" data-wishlist-id="p3" data-wishlist-name="Wide-Leg Trouser" aria-label="Add to wishlist"><svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+            </div>
+          </div>
+          <a href="product.html?id=p3" class="product-card-info">
+            <div class="product-card-name">Wide-Leg Trouser</div>
+            <div class="product-card-price"><span class="price-current">₹4,999</span></div>
+          </a>
+        </div>
+        <div class="product-card">
+          <div class="product-card-image-wrap">
+            <img class="product-card-image" src="https://images.unsplash.com/photo-1617952739569-8dfb5b240234?w=400&q=80" alt="Linen Co-ord Set" loading="lazy">
+            <div class="product-card-badges"><span class="badge badge-bestseller">Bestseller</span></div>
+            <div class="product-card-actions">
+              <button class="product-card-quick-add" data-add-to-cart="b1" data-product-name="Linen Co-ord Set" data-product-price="6499">Quick Add</button>
+              <button class="product-card-wishlist" data-wishlist-id="b1" data-wishlist-name="Linen Co-ord Set" aria-label="Add to wishlist"><svg width="15" height="15" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+            </div>
+          </div>
+          <a href="product.html?id=b1" class="product-card-info">
+            <div class="product-card-name">Classic Linen Co-ord Set</div>
+            <div class="product-card-price"><span class="price-current">₹6,499</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container-wide">
+    <div class="footer-grid">
+      <div><div class="footer-logo">MAISON</div><p class="footer-tagline">Premium clothing crafted with intention.</p></div>
+      <div><h3 class="footer-col-title">Shop</h3><ul class="footer-links"><li><a href="shop.html" class="footer-link">New Arrivals</a></li><li><a href="shop.html?cat=women" class="footer-link">Women</a></li><li><a href="shop.html?cat=men" class="footer-link">Men</a></li></ul></div>
+      <div><h3 class="footer-col-title">Help</h3><ul class="footer-links"><li><a href="faq.html" class="footer-link">FAQ</a></li><li><a href="contact.html" class="footer-link">Contact</a></li></ul></div>
+      <div><h3 class="footer-col-title">Account</h3><ul class="footer-links"><li><a href="account/login.html" class="footer-link">Sign In</a></li><li><a href="account/orders.html" class="footer-link">My Orders</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copyright">© 2024 MAISON. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<button id="back-to-top" style="position:fixed;bottom:var(--space-6);right:var(--space-6);width:44px;height:44px;background:var(--color-ink);color:var(--color-canvas);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:all var(--duration-base);z-index:var(--z-raised)" aria-label="Back to top">
+  <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+<script src="js/main.js"></script>
+<script>
+// DEMO wishlist product data (in production this would come from the product catalogue)
+const WISHLIST_PRODUCTS = {
+  p1:  { id:'p1',  name:'Relaxed Linen Shirt',      price:3499, image:'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400&q=80', badge:'new' },
+  p2:  { id:'p2',  name:'Silk Midi Dress',            price:7999, image:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=80', badge:'bestseller' },
+  p3:  { id:'p3',  name:'Tailored Wide-Leg Trouser',  price:4999, image:'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=400&q=80', badge:'new' },
+  p4:  { id:'p4',  name:'Structured Blazer',           price:8799, image:'https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=400&q=80', badge:'sale' },
+  p5:  { id:'p5',  name:'Merino Knit Pullover',        price:5499, image:'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400&q=80', badge:null },
+  b1:  { id:'b1',  name:'Classic Linen Co-ord Set',   price:6499, image:'https://images.unsplash.com/photo-1617952739569-8dfb5b240234?w=400&q=80', badge:'bestseller' },
+  b2:  { id:'b2',  name:'Slim Fit Chinos',             price:3799, image:'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=80', badge:null },
+  b3:  { id:'b3',  name:'Cotton Oversized Tee',       price:1999, image:'https://images.unsplash.com/photo-1612336307429-8a898d10e223?w=400&q=80', badge:null },
+  b4:  { id:'b4',  name:'Wrap Maxi Dress',            price:8499, image:'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=400&q=80', badge:'limited' },
+};
+
+function renderWishlistPage() {
+  const ids = window.State?.wishlist || [];
+  const grid = document.getElementById('wishlist-grid');
+  const emptyEl = document.getElementById('wishlist-empty');
+  const shareBar = document.getElementById('share-bar');
+  const actionsEl = document.getElementById('wishlist-actions');
+  const countEl = document.getElementById('wishlist-count');
+  const suggestionsEl = document.getElementById('suggestions-section');
+
+  const items = ids.map(id => WISHLIST_PRODUCTS[id]).filter(Boolean);
+
+  if (countEl) countEl.textContent = `${items.length} ${items.length === 1 ? 'piece' : 'pieces'} saved`;
+
+  if (items.length === 0) {
+    if (emptyEl) emptyEl.style.display = 'flex';
+    if (shareBar) shareBar.style.display = 'none';
+    if (actionsEl) actionsEl.style.display = 'none';
+    if (grid) grid.innerHTML = '';
+    if (suggestionsEl) suggestionsEl.style.display = 'block';
+    return;
+  }
+
+  if (emptyEl) emptyEl.style.display = 'none';
+  if (shareBar) shareBar.style.display = 'flex';
+  if (actionsEl) actionsEl.style.display = 'flex';
+  if (suggestionsEl) suggestionsEl.style.display = 'none';
+
+  const badgeMap = { new:'badge-new', bestseller:'badge-bestseller', sale:'badge-sale', limited:'badge-limited' };
+  const badgeLabel = { new:'New', bestseller:'Bestseller', sale:'Sale', limited:'Limited' };
+
+  grid.innerHTML = items.map(item => `
+    <article class="product-card reveal">
+      <div class="product-card-image-wrap" style="position:relative">
+        <img class="product-card-image" src="${item.image}" alt="${item.name}" loading="lazy">
+        ${item.badge ? `<div class="product-card-badges"><span class="badge ${badgeMap[item.badge] || ''}">${badgeLabel[item.badge]}</span></div>` : ''}
+        <button class="wishlist-remove-btn" data-remove-id="${item.id}" aria-label="Remove from wishlist">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+        <div class="product-card-actions">
+          <button class="product-card-quick-add" data-add-to-cart="${item.id}" data-product-name="${item.name}" data-product-price="${item.price}">Quick Add</button>
+        </div>
+      </div>
+      <a href="product.html?id=${item.id}" class="product-card-info">
+        <div class="product-card-name">${item.name}</div>
+        <div class="product-card-price"><span class="price-current">₹${item.price.toLocaleString('en-IN')}</span></div>
+      </a>
+    </article>
+  `).join('');
+
+  // Remove handlers
+  grid.querySelectorAll('[data-remove-id]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      window.Wishlist?.toggle(btn.dataset.removeId, '');
+      setTimeout(renderWishlistPage, 100);
+    });
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderWishlistPage();
+
+  document.getElementById('add-all-to-cart')?.addEventListener('click', () => {
+    const ids = window.State?.wishlist || [];
+    ids.forEach(id => {
+      const product = WISHLIST_PRODUCTS[id];
+      if (product) {
+        window.Cart?.add({ id: product.id, name: product.name, price: product.price, image: product.image, brand: 'MAISON' });
+      }
+    });
+    window.Toast?.show('Added to Cart', `${ids.length} items added to your cart.`, 'success');
+  });
+
+  document.getElementById('clear-wishlist')?.addEventListener('click', () => {
+    window.State?.setWishlist([]);
+    renderWishlistPage();
+    window.Toast?.show('Wishlist Cleared', 'All items removed from your wishlist.', 'info');
+  });
+});
+</script>
+</body>
+</html>

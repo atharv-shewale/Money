@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Dashboard — MAISON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .dashboard-layout {
+      display: flex;
+      gap: var(--space-12);
+      padding-top: var(--space-10);
+      padding-bottom: var(--space-20);
+    }
+    .dashboard-sidebar {
+      width: 240px;
+      flex-shrink: 0;
+    }
+    .dashboard-main {
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .dashboard-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .dashboard-nav-link {
+      padding: var(--space-3) var(--space-4);
+      color: var(--color-ink-secondary);
+      border-radius: var(--radius-base);
+      transition: all var(--duration-fast);
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    .dashboard-nav-link:hover, .dashboard-nav-link.active {
+      background: var(--color-canvas-subtle);
+      color: var(--color-ink);
+    }
+    .dashboard-nav-link.active {
+      font-weight: 500;
+    }
+    
+    .dashboard-panel {
+      display: none;
+      animation: fadeIn var(--duration-base) var(--ease-out);
+    }
+    .dashboard-panel.active {
+      display: block;
+    }
+    
+    /* Layout for tables in dashboard */
+    .dashboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-6);
+    }
+    .dashboard-table th {
+      text-align: left;
+      padding: var(--space-4);
+      border-bottom: 1px solid var(--color-border);
+      color: var(--color-ink-secondary);
+      font-weight: 500;
+    }
+    .dashboard-table td {
+      padding: var(--space-4);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .dashboard-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .address-card {
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-base);
+      padding: var(--space-6);
+      margin-bottom: var(--space-4);
+    }
+    .address-actions {
+      margin-top: var(--space-4);
+      display: flex;
+      gap: var(--space-4);
+    }
+    
+    @media (max-width: 767px) {
+      .dashboard-layout {
+        flex-direction: column;
+        gap: var(--space-8);
+      }
+      .dashboard-sidebar {
+        width: 100%;
+      }
+      .dashboard-nav {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: var(--space-4);
+      }
+      .dashboard-nav-link {
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Announcement bar -->
+<div id="announcement-bar" class="announcement-bar">
+  <span>✦ Free shipping on orders above ₹2,999 · Use <strong>MAISON10</strong> for 10% off</span>
+  <button id="announcement-close" class="announcement-close" aria-label="Close">
+    <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+</div>
+
+<!-- Nav -->
+<nav id="main-nav" class="nav">
+  <div class="container-wide nav-inner">
+    <button id="nav-mobile-btn" class="nav-mobile-btn nav-action-btn" aria-label="Menu">
+      <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <a href="index.html" class="nav-logo">MAISON</a>
+    <div class="nav-links">
+      <a href="shop.html" class="nav-link underline-grow">Shop</a>
+      <a href="collections.html" class="nav-link underline-grow">Collections</a>
+      <a href="lookbook.html" class="nav-link underline-grow">Lookbook</a>
+      <a href="brand-story.html" class="nav-link underline-grow">Our Story</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-action-btn" data-open-search aria-label="Search"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg></button>
+      <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></a>
+      <a href="customer-dashboard.html" class="nav-action-btn" aria-label="Account"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></a>
+      <button class="nav-action-btn" data-open-cart aria-label="Cart">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+        <span class="nav-badge" data-cart-count style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile nav -->
+<div id="mobile-nav-overlay" class="mobile-nav-overlay"></div>
+<div id="mobile-nav-drawer" class="mobile-nav-drawer">
+  <div class="mobile-nav-header">
+    <span class="nav-logo" style="font-size:1.4rem">MAISON</span>
+    <button id="mobile-nav-close" class="nav-action-btn" aria-label="Close"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <nav class="mobile-nav-links">
+    <a href="index.html" class="mobile-nav-link">Home</a>
+    <a href="shop.html" class="mobile-nav-link">Shop</a>
+    <a href="collections.html" class="mobile-nav-link">Collections</a>
+    <a href="lookbook.html" class="mobile-nav-link">Lookbook</a>
+    <a href="customer-dashboard.html" class="mobile-nav-link">My Account</a>
+  </nav>
+</div>
+
+<!-- Search overlay -->
+<div id="search-overlay" class="search-overlay">
+  <div class="search-panel">
+    <div class="container">
+      <div class="search-input-wrap">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" style="color:var(--color-ink-tertiary);flex-shrink:0"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+        <input id="search-input-main" class="search-input-main" type="search" placeholder="Search for pieces…" autocomplete="off">
+        <button id="search-overlay-close" class="btn btn-ghost btn-sm">ESC</button>
+      </div>
+      <div id="search-results"></div>
+    </div>
+  </div>
+</div>
+
+<main class="main-content">
+  <header class="bg-canvas-subtle" style="padding: var(--space-12) 0;">
+    <div class="container text-center">
+      <h1 class="text-3xl font-serif">My Account</h1>
+      <p class="text-ink-secondary mt-2">Welcome back, Jane Doe.</p>
+    </div>
+  </header>
+
+  <div class="container-wide">
+    <div class="dashboard-layout">
+      <!-- Sidebar -->
+      <aside class="dashboard-sidebar">
+        <nav class="dashboard-nav" id="dashboard-nav">
+          <a class="dashboard-nav-link active" data-target="panel-orders">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2M15 4V3a1 1 0 00-1-1H10a1 1 0 00-1 1v1m6 0H9m6 0v1a1 1 0 01-1 1H10a1 1 0 01-1-1V4"/></svg>
+            Orders
+          </a>
+          <a class="dashboard-nav-link" data-target="panel-profile">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+            Profile
+          </a>
+          <a class="dashboard-nav-link" data-target="panel-addresses">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Addresses
+          </a>
+          <a class="dashboard-nav-link" data-target="panel-notifications">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            Notifications
+          </a>
+          <a href="index.html" class="dashboard-nav-link" style="margin-top:var(--space-6);color:var(--color-danger)">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            Log Out
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Panels -->
+      <div class="dashboard-main">
+        
+        <!-- Orders Panel -->
+        <div class="dashboard-panel active" id="panel-orders">
+          <h2 class="text-2xl font-serif mb-6">Your Orders</h2>
+          
+          <div class="card" style="margin-bottom:var(--space-6);padding:var(--space-6)">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--color-border);padding-bottom:var(--space-4);margin-bottom:var(--space-4)">
+              <div>
+                <span class="text-sm text-ink-secondary">Order #ORD-89012</span>
+                <div class="text-base font-medium mt-1">Placed on Oct 24, 2024</div>
+              </div>
+              <div class="text-right">
+                <span class="badge badge-success">Delivered</span>
+                <div class="text-base font-medium mt-1">₹8,499</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:var(--space-4);align-items:center">
+              <div style="width:64px;height:80px;background:var(--color-canvas-subtle);border-radius:var(--radius-sm)">
+                <!-- placeholder img -->
+              </div>
+              <div>
+                <div class="font-medium">Silk Wrap Blouse</div>
+                <div class="text-sm text-ink-secondary">Size: S | Color: Midnight Blue</div>
+              </div>
+            </div>
+            <div style="margin-top:var(--space-6);display:flex;gap:var(--space-4)">
+              <a href="order-tracking.html" class="btn btn-secondary btn-sm">Track Order</a>
+              <button class="btn btn-ghost btn-sm">View Invoice</button>
+            </div>
+          </div>
+
+          <div class="card" style="padding:var(--space-6)">
+            <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--color-border);padding-bottom:var(--space-4);margin-bottom:var(--space-4)">
+              <div>
+                <span class="text-sm text-ink-secondary">Order #ORD-77341</span>
+                <div class="text-base font-medium mt-1">Placed on Sep 12, 2024</div>
+              </div>
+              <div class="text-right">
+                <span class="badge">Returned</span>
+                <div class="text-base font-medium mt-1">₹4,200</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:var(--space-4);align-items:center">
+              <div style="width:64px;height:80px;background:var(--color-canvas-subtle);border-radius:var(--radius-sm)">
+                <!-- placeholder img -->
+              </div>
+              <div>
+                <div class="font-medium">Pleated Midi Skirt</div>
+                <div class="text-sm text-ink-secondary">Size: M | Color: Olive</div>
+              </div>
+            </div>
+            <div style="margin-top:var(--space-6);display:flex;gap:var(--space-4)">
+              <button class="btn btn-secondary btn-sm">Buy Again</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Panel -->
+        <div class="dashboard-panel" id="panel-profile">
+          <h2 class="text-2xl font-serif mb-6">Profile Settings</h2>
+          <form style="max-width:480px">
+            <div class="form-group">
+              <label class="form-label" for="prof-fname">First Name</label>
+              <input type="text" id="prof-fname" class="input" value="Jane">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof-lname">Last Name</label>
+              <input type="text" id="prof-lname" class="input" value="Doe">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof-email">Email Address</label>
+              <input type="email" id="prof-email" class="input" value="jane.doe@example.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof-phone">Phone Number</label>
+              <input type="tel" id="prof-phone" class="input" value="+91 98765 43210">
+            </div>
+            <button type="button" class="btn btn-primary mt-4">Save Changes</button>
+          </form>
+          
+          <h3 class="text-xl font-serif mt-12 mb-4">Change Password</h3>
+          <form style="max-width:480px">
+            <div class="form-group">
+              <label class="form-label" for="prof-pass-curr">Current Password</label>
+              <input type="password" id="prof-pass-curr" class="input">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="prof-pass-new">New Password</label>
+              <input type="password" id="prof-pass-new" class="input">
+            </div>
+            <button type="button" class="btn btn-secondary mt-2">Update Password</button>
+          </form>
+        </div>
+
+        <!-- Addresses Panel -->
+        <div class="dashboard-panel" id="panel-addresses">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-6)">
+            <h2 class="text-2xl font-serif">Saved Addresses</h2>
+            <button class="btn btn-primary btn-sm">Add New Address</button>
+          </div>
+          
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:var(--space-6)">
+            <div class="address-card">
+              <div style="display:flex;justify-content:space-between">
+                <h4 class="font-medium">Home</h4>
+                <span class="badge">Default</span>
+              </div>
+              <p class="mt-4 text-ink-secondary" style="line-height:1.6">
+                Jane Doe<br>
+                Flat 402, Skyline Apartments<br>
+                Koramangala 4th Block<br>
+                Bengaluru, Karnataka 560034<br>
+                India<br>
+                Ph: +91 98765 43210
+              </p>
+              <div class="address-actions">
+                <button class="btn btn-ghost btn-sm" style="padding-left:0">Edit</button>
+                <button class="btn btn-ghost btn-sm text-danger">Remove</button>
+              </div>
+            </div>
+            
+            <div class="address-card">
+              <h4 class="font-medium">Office</h4>
+              <p class="mt-4 text-ink-secondary" style="line-height:1.6">
+                Jane Doe<br>
+                TechPark Towers, Floor 9<br>
+                Whitefield<br>
+                Bengaluru, Karnataka 560066<br>
+                India<br>
+                Ph: +91 98765 43210
+              </p>
+              <div class="address-actions">
+                <button class="btn btn-ghost btn-sm" style="padding-left:0">Edit</button>
+                <button class="btn btn-ghost btn-sm text-danger">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Notifications Panel -->
+        <div class="dashboard-panel" id="panel-notifications">
+          <h2 class="text-2xl font-serif mb-6">Notifications</h2>
+          <div class="card">
+            <table class="dashboard-table">
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="font-medium">Order Shipped</div>
+                    <div class="text-sm text-ink-secondary mt-1">Your order #ORD-89012 has been shipped and is on its way.</div>
+                  </td>
+                  <td class="text-right text-sm text-ink-tertiary">Oct 25, 2024</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="font-medium">New Arrival Alert</div>
+                    <div class="text-sm text-ink-secondary mt-1">The new Autumn Collection is now live. Explore now!</div>
+                  </td>
+                  <td class="text-right text-sm text-ink-tertiary">Oct 10, 2024</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="font-medium">Password Updated</div>
+                    <div class="text-sm text-ink-secondary mt-1">Your account password was successfully changed.</div>
+                  </td>
+                  <td class="text-right text-sm text-ink-tertiary">Sep 28, 2024</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container-wide">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-4);padding-bottom:var(--space-8);border-bottom:1px solid rgba(250,249,246,0.08)">
+      <div class="footer-logo">MAISON</div>
+      <div class="footer-legal">
+        <a href="index.html" class="footer-legal-link">Home</a>
+        <a href="faq.html" class="footer-legal-link">Help</a>
+        <a href="contact.html" class="footer-legal-link">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2024 MAISON. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // Simple tab switching logic for Dashboard
+  document.addEventListener('DOMContentLoaded', () => {
+    const navLinks = document.querySelectorAll('.dashboard-nav-link[data-target]');
+    const panels = document.querySelectorAll('.dashboard-panel');
+    
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        // Remove active class from all links and panels
+        navLinks.forEach(l => l.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        
+        // Add active class to clicked link and corresponding panel
+        link.classList.add('active');
+        const targetId = link.getAttribute('data-target');
+        const targetPanel = document.getElementById(targetId);
+        if (targetPanel) {
+          targetPanel.classList.add('active');
+        }
+      });
+    });
+  });
+</script>
+</body>
+</html>

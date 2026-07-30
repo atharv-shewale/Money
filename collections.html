@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MAISON Collections — Explore our curated seasonal and permanent collections. From Summer Resort to Archive Essentials.">
+  <title>Collections — MAISON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    /* ---- Hero ---- */
+    .collections-hero {
+      height: 520px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .collections-hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform var(--duration-slower) var(--ease-out);
+    }
+    .collections-hero:hover .collections-hero-bg {
+      transform: scale(1.03);
+    }
+    .collections-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,14,12,0.7) 0%, rgba(15,14,12,0.1) 60%, transparent 100%);
+    }
+    .collections-hero-content {
+      position: relative;
+      z-index: 1;
+      padding: var(--space-10) var(--space-10) var(--space-10);
+      color: var(--color-white);
+      width: 100%;
+    }
+    @media (max-width: 767px) {
+      .collections-hero { height: 380px; }
+      .collections-hero-content { padding: var(--space-6); }
+    }
+
+    /* ---- Featured Collection Grid ---- */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 560px 380px;
+      gap: var(--space-3);
+    }
+    .featured-grid-main { grid-row: 1 / 3; }
+    @media (max-width: 767px) {
+      .featured-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+      .featured-grid-main { grid-row: auto; height: 420px; }
+      .featured-grid-sub { height: 300px; }
+    }
+
+    /* ---- Season Grid ---- */
+    .seasons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+    }
+    @media (max-width: 1023px) { .seasons-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px)  { .seasons-grid { grid-template-columns: 1fr; } }
+
+    .season-card {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      cursor: pointer;
+    }
+    .season-card-image {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform var(--duration-slower) var(--ease-out);
+    }
+    .season-card:hover .season-card-image { transform: scale(1.06); }
+    .season-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,14,12,0.75) 0%, transparent 55%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: var(--space-6);
+      color: var(--color-white);
+    }
+    .season-card-eyebrow {
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      opacity: 0.6;
+      margin-bottom: var(--space-2);
+    }
+    .season-card-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.2rem, 2.5vw, 1.75rem);
+      font-weight: var(--weight-light);
+      line-height: 1.15;
+      margin-bottom: var(--space-3);
+    }
+    .season-card-count {
+      font-size: var(--text-xs);
+      opacity: 0.55;
+      margin-bottom: var(--space-4);
+    }
+    .season-card-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      background: rgba(250,249,246,0.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(250,249,246,0.25);
+      color: var(--color-white);
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-medium);
+      width: fit-content;
+      transition: all var(--duration-fast);
+    }
+    .season-card:hover .season-card-btn {
+      background: rgba(250,249,246,0.3);
+    }
+
+    /* ---- Category Strip ---- */
+    .category-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-3);
+    }
+    @media (max-width: 767px) { .category-strip { grid-template-columns: repeat(2, 1fr); } }
+
+    .category-tile {
+      position: relative;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+    }
+    .category-tile-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform var(--duration-slow) var(--ease-out);
+    }
+    .category-tile:hover .category-tile-img { transform: scale(1.08); }
+    .category-tile-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15,14,12,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--duration-fast);
+    }
+    .category-tile:hover .category-tile-overlay { background: rgba(15,14,12,0.5); }
+    .category-tile-label {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: var(--weight-light);
+      color: var(--color-white);
+      letter-spacing: var(--tracking-tight);
+    }
+
+    /* ---- Cart items shared ---- */
+    .cart-item { display:flex; gap:var(--space-4); padding:var(--space-4) 0; border-bottom:1px solid var(--color-border); position:relative; }
+    .cart-item-image { width:72px; height:90px; border-radius:var(--radius-sm); overflow:hidden; flex-shrink:0; background:var(--color-canvas-subtle); }
+    .cart-item-image img { width:100%; height:100%; object-fit:cover; }
+    .cart-item-details { flex:1; min-width:0; }
+    .cart-item-name { font-size:var(--text-sm); font-weight:var(--weight-medium); margin-bottom:var(--space-1); }
+    .cart-item-meta { margin-bottom:var(--space-3); }
+    .cart-item-footer { display:flex; align-items:center; justify-content:space-between; }
+    .cart-item-price { font-family:var(--font-mono); font-size:var(--text-sm); font-weight:var(--weight-semibold); }
+    .cart-item-remove { position:absolute; top:var(--space-4); right:0; width:24px; height:24px; display:flex; align-items:center; justify-content:center; color:var(--color-ink-tertiary); border-radius:var(--radius-sm); transition:all var(--duration-fast); }
+    .cart-item-remove:hover { color:var(--color-error); background:var(--color-error-bg); }
+  </style>
+</head>
+<body>
+
+<!-- Announcement bar -->
+<div id="announcement-bar" class="announcement-bar">
+  <span>✦ Free shipping on orders above ₹2,999 · Use <strong>MAISON10</strong> for 10% off</span>
+  <button id="announcement-close" class="announcement-close" aria-label="Close"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button>
+</div>
+
+<!-- Nav -->
+<nav id="main-nav" class="nav">
+  <div class="container-wide nav-inner">
+    <button id="nav-mobile-btn" class="nav-mobile-btn nav-action-btn" aria-label="Menu"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a href="index.html" class="nav-logo">MAISON</a>
+    <div class="nav-links">
+      <a href="shop.html" class="nav-link underline-grow">Shop</a>
+      <a href="collections.html" class="nav-link underline-grow active">Collections</a>
+      <a href="lookbook.html" class="nav-link underline-grow">Lookbook</a>
+      <a href="brand-story.html" class="nav-link underline-grow">Our Story</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-action-btn" data-open-search aria-label="Search"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg></button>
+      <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></a>
+      <a href="account/login.html" class="nav-action-btn" aria-label="Account"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></a>
+      <button class="nav-action-btn" data-open-cart aria-label="Cart"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg><span class="nav-badge" data-cart-count style="display:none">0</span></button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-nav-overlay" class="mobile-nav-overlay"></div>
+<div id="mobile-nav-drawer" class="mobile-nav-drawer">
+  <div class="mobile-nav-header"><span class="nav-logo" style="font-size:1.4rem">MAISON</span><button id="mobile-nav-close" class="nav-action-btn" aria-label="Close"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <nav class="mobile-nav-links">
+    <a href="index.html" class="mobile-nav-link">Home <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+    <a href="shop.html" class="mobile-nav-link">Shop <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+    <a href="collections.html" class="mobile-nav-link">Collections <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+    <a href="lookbook.html" class="mobile-nav-link">Lookbook <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+  </nav>
+</div>
+
+<div id="search-overlay" class="search-overlay">
+  <div class="search-panel"><div class="container"><div class="search-input-wrap"><svg width="24" height="24" fill="none" viewBox="0 0 24 24" style="color:var(--color-ink-tertiary);flex-shrink:0"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg><input id="search-input-main" class="search-input-main" type="search" placeholder="Search for pieces…" autocomplete="off"><button id="search-overlay-close" class="btn btn-ghost btn-sm">ESC</button></div><div id="search-results"></div></div></div>
+</div>
+
+<div id="cart-drawer-overlay" class="drawer-overlay"></div>
+<div id="cart-drawer" class="drawer">
+  <div class="drawer-header"><div><h2 style="font-family:var(--font-display);font-size:var(--text-xl)">Your Cart</h2></div><button id="cart-drawer-close" class="modal-close"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div id="cart-drawer-body" class="drawer-body" style="padding-top:0"></div>
+  <div id="cart-drawer-footer" class="drawer-footer" style="display:none"><div style="display:flex;justify-content:space-between;margin-bottom:var(--space-4)"><span class="text-sm font-medium">Subtotal</span><span id="cart-drawer-total" style="font-family:var(--font-mono);font-weight:600">₹0</span></div><a href="checkout.html" class="btn btn-primary btn-full btn-lg">Checkout</a><a href="cart.html" class="btn btn-secondary btn-full" style="margin-top:var(--space-2)">View Cart</a></div>
+</div>
+
+<!-- ============================================================
+     PAGE HERO
+     ============================================================ -->
+<section class="nav-offset" aria-label="Collections">
+  <div style="padding:var(--space-16) 0 var(--space-8);text-align:center;background:var(--color-canvas-subtle);border-bottom:1px solid var(--color-border)">
+    <div class="container">
+      <div class="section-eyebrow reveal" style="margin-bottom:var(--space-3)">MAISON</div>
+      <h1 class="reveal" style="font-family:var(--font-display);font-size:clamp(2.5rem,6vw,5rem);font-weight:var(--weight-light);letter-spacing:-0.02em;line-height:1;margin-bottom:var(--space-5)">
+        Our Collections
+      </h1>
+      <p class="reveal delay-100 text-secondary" style="max-width:42ch;margin:0 auto;font-size:var(--text-lg);line-height:var(--leading-relaxed)">
+        Each collection is a chapter — a careful edit of pieces designed to work together and endure beyond the season.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURED COLLECTION — Full-bleed editorial
+     ============================================================ -->
+<section class="section" aria-label="Featured collection">
+  <div class="container-wide">
+    <div class="featured-grid stagger-children">
+      <!-- Main -->
+      <a href="shop.html?col=summer-24" class="collection-card featured-grid-main reveal" style="border-radius:var(--radius-xl);overflow:hidden">
+        <img class="collection-card-image" src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=900&q=85" alt="Summer Resort '24">
+        <div class="collection-card-overlay" style="padding:var(--space-8)">
+          <div class="collection-card-eyebrow" style="font-size:var(--text-2xs);letter-spacing:var(--tracking-widest)">New Season</div>
+          <h2 class="collection-card-title" style="font-size:clamp(2rem,3.5vw,3.5rem)">Summer<br>Resort '24</h2>
+          <p style="font-size:var(--text-sm);opacity:0.6;margin-bottom:var(--space-5);max-width:28ch;line-height:var(--leading-relaxed)">Effortless pieces for warm days and golden evenings.</p>
+          <span class="collection-card-cta">
+            Explore Collection
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </div>
+      </a>
+      <!-- Sub 1 -->
+      <a href="shop.html?col=essentials" class="collection-card featured-grid-sub reveal delay-100" style="border-radius:var(--radius-xl);overflow:hidden">
+        <img class="collection-card-image" src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=700&q=80" alt="Everyday Essentials">
+        <div class="collection-card-overlay" style="padding:var(--space-6)">
+          <div class="collection-card-eyebrow">Permanent Collection</div>
+          <h2 class="collection-card-title" style="font-size:var(--text-2xl)">The Essentials</h2>
+          <span class="collection-card-cta">Shop Now <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+      <!-- Sub 2 -->
+      <a href="shop.html?col=archive" class="collection-card featured-grid-sub reveal delay-200" style="border-radius:var(--radius-xl);overflow:hidden">
+        <img class="collection-card-image" src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=700&q=80" alt="The Archive">
+        <div class="collection-card-overlay" style="padding:var(--space-6)">
+          <div class="collection-card-eyebrow">Limited Edition</div>
+          <h2 class="collection-card-title" style="font-size:var(--text-2xl)">The Archive</h2>
+          <span class="collection-card-cta">Shop Now <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ALL SEASONS
+     ============================================================ -->
+<section class="section" aria-label="All collections" style="background:var(--color-canvas-subtle)">
+  <div class="container-wide">
+    <header class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">All Seasons</div>
+        <h2 class="section-title">Browse by Collection</h2>
+      </div>
+    </header>
+
+    <div class="seasons-grid stagger-children">
+      <!-- Card 1 -->
+      <a href="shop.html?col=summer-24" class="season-card reveal">
+        <img class="season-card-image" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Summer Resort '24" loading="lazy">
+        <div class="season-card-overlay">
+          <div class="season-card-eyebrow">SS 2024</div>
+          <div class="season-card-title">Summer Resort</div>
+          <div class="season-card-count">32 pieces</div>
+          <div class="season-card-btn">
+            Explore
+            <svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 2 -->
+      <a href="shop.html?col=essentials" class="season-card reveal delay-100">
+        <img class="season-card-image" src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=600&q=80" alt="The Essentials" loading="lazy">
+        <div class="season-card-overlay">
+          <div class="season-card-eyebrow">Permanent</div>
+          <div class="season-card-title">The Essentials</div>
+          <div class="season-card-count">48 pieces</div>
+          <div class="season-card-btn">Explore <svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+      </a>
+
+      <!-- Card 3 -->
+      <a href="shop.html?col=archive" class="season-card reveal delay-200">
+        <img class="season-card-image" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600&q=80" alt="The Archive" loading="lazy">
+        <div class="season-card-overlay">
+          <div class="season-card-eyebrow">Limited</div>
+          <div class="season-card-title">The Archive</div>
+          <div class="season-card-count">12 pieces</div>
+          <div class="season-card-btn">Explore <svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+      </a>
+
+      <!-- Card 4 -->
+      <a href="shop.html?col=resort" class="season-card reveal delay-300">
+        <img class="season-card-image" src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?w=600&q=80" alt="Resort Collection" loading="lazy">
+        <div class="season-card-overlay">
+          <div class="season-card-eyebrow">AW 2023</div>
+          <div class="season-card-title">Winter Warmth</div>
+          <div class="season-card-count">27 pieces</div>
+          <div class="season-card-btn">Explore <svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+      </a>
+
+      <!-- Card 5 -->
+      <a href="shop.html?col=knitwear" class="season-card reveal delay-400">
+        <img class="season-card-image" src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80" alt="Knitwear Collection" loading="lazy">
+        <div class="season-card-overlay">
+          <div class="season-card-eyebrow">Signature</div>
+          <div class="season-card-title">The Knitwear Edit</div>
+          <div class="season-card-count">19 pieces</div>
+          <div class="season-card-btn">Explore <svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+      </a>
+
+      <!-- Card 6 -->
+      <a href="shop.html?col=linen" class="season-card reveal delay-500">
+        <img class="season-card-image" src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80" alt="Linen Stories" loading="lazy">
+        <div class="season-card-overlay">
+          <div class="season-card-eyebrow">Fabric Story</div>
+          <div class="season-card-title">Linen Stories</div>
+          <div class="season-card-count">23 pieces</div>
+          <div class="season-card-btn">Explore <svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SHOP BY CATEGORY
+     ============================================================ -->
+<section class="section" aria-label="Shop by category">
+  <div class="container-wide">
+    <header class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">Browse</div>
+        <h2 class="section-title">Shop by Category</h2>
+      </div>
+    </header>
+    <div class="category-strip stagger-children">
+      <a href="shop.html?cat=women" class="category-tile reveal">
+        <img class="category-tile-img" src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=400&q=75" alt="Women" loading="lazy">
+        <div class="category-tile-overlay"><span class="category-tile-label">Women</span></div>
+      </a>
+      <a href="shop.html?cat=men" class="category-tile reveal delay-100">
+        <img class="category-tile-img" src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=400&q=75" alt="Men" loading="lazy">
+        <div class="category-tile-overlay"><span class="category-tile-label">Men</span></div>
+      </a>
+      <a href="shop.html?cat=dresses" class="category-tile reveal delay-200">
+        <img class="category-tile-img" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=75" alt="Dresses" loading="lazy">
+        <div class="category-tile-overlay"><span class="category-tile-label">Dresses</span></div>
+      </a>
+      <a href="shop.html?sort=sale" class="category-tile reveal delay-300">
+        <img class="category-tile-img" src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=400&q=75" alt="Sale" loading="lazy">
+        <div class="category-tile-overlay"><span class="category-tile-label">Sale</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BRAND PHILOSOPHY — PULL QUOTE
+     ============================================================ -->
+<section style="background:var(--color-ink);padding:var(--space-24) 0;text-align:center" aria-label="Brand philosophy">
+  <div class="container-narrow">
+    <div class="reveal">
+      <div style="width:48px;height:1px;background:var(--color-accent);margin:0 auto var(--space-8)"></div>
+      <blockquote style="font-family:var(--font-display);font-size:clamp(1.4rem,3vw,2.5rem);font-weight:var(--weight-light);color:var(--color-canvas);line-height:1.3;letter-spacing:-0.01em;margin-bottom:var(--space-6)">
+        "A collection is not about more — it's about the right things, perfectly made."
+      </blockquote>
+      <div style="font-size:var(--text-xs);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:rgba(250,249,246,0.4)">
+        — MAISON Design Ethos
+      </div>
+      <a href="brand-story.html" class="btn btn-white-outline btn-sm" style="margin-top:var(--space-8)">Read Our Story</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container-wide">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">MAISON</div>
+        <p class="footer-tagline">Premium clothing crafted with intention.</p>
+        <div class="footer-social">
+          <a href="#" class="footer-social-link" aria-label="Instagram"><svg width="16" height="16" fill="none" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+      <div><h3 class="footer-col-title">Shop</h3><ul class="footer-links"><li><a href="shop.html" class="footer-link">New Arrivals</a></li><li><a href="shop.html?cat=women" class="footer-link">Women</a></li><li><a href="shop.html?cat=men" class="footer-link">Men</a></li><li><a href="collections.html" class="footer-link">Collections</a></li></ul></div>
+      <div><h3 class="footer-col-title">Help</h3><ul class="footer-links"><li><a href="faq.html" class="footer-link">FAQ</a></li><li><a href="contact.html" class="footer-link">Contact Us</a></li><li><a href="faq.html#shipping" class="footer-link">Shipping Info</a></li><li><a href="faq.html#returns" class="footer-link">Returns</a></li></ul></div>
+      <div><h3 class="footer-col-title">Brand</h3><ul class="footer-links"><li><a href="brand-story.html" class="footer-link">Our Story</a></li><li><a href="sustainability.html" class="footer-link">Sustainability</a></li><li><a href="lookbook.html" class="footer-link">Lookbook</a></li><li><a href="blog.html" class="footer-link">Journal</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2024 MAISON. All rights reserved.</p>
+      <div class="footer-legal"><a href="#" class="footer-legal-link">Privacy Policy</a><a href="#" class="footer-legal-link">Terms of Service</a></div>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top" style="position:fixed;bottom:var(--space-6);right:var(--space-6);width:44px;height:44px;background:var(--color-ink);color:var(--color-canvas);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:all var(--duration-base);z-index:var(--z-raised)" aria-label="Back to top">
+  <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+<script src="js/main.js"></script>
+</body>
+</html>

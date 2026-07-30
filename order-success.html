@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Order confirmed — Thank you for your MAISON order.">
+  <title>Order Confirmed — MAISON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .success-hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-12) var(--space-6);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Confetti particle */
+    .confetti-wrap {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .confetti-dot {
+      position: absolute;
+      width: 8px; height: 8px;
+      border-radius: 2px;
+      opacity: 0;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0%   { opacity: 1; transform: translateY(-10px) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
+    }
+
+    /* Success checkmark */
+    .success-icon-wrap {
+      width: 80px; height: 80px;
+      background: var(--color-success);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto var(--space-6);
+      animation: scaleIn 0.5s var(--ease-spring) both;
+    }
+    @keyframes scaleIn {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .success-icon-wrap svg { animation: checkDraw 0.6s 0.3s ease-in-out both; }
+    @keyframes checkDraw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+    /* Order number */
+    .order-number-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      background: var(--color-canvas-subtle);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      padding: var(--space-2) var(--space-4);
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      margin-bottom: var(--space-6);
+    }
+
+    /* Delivery timeline */
+    .delivery-timeline {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      margin: var(--space-8) 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .timeline-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+      flex: 0 0 auto;
+    }
+    .timeline-dot {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--color-canvas-subtle);
+      border: 2px solid var(--color-border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--color-ink-tertiary);
+    }
+    .timeline-dot.active {
+      background: var(--color-success);
+      border-color: var(--color-success);
+      color: var(--color-white);
+    }
+    .timeline-line { width: 60px; height: 2px; background: var(--color-border); }
+    .timeline-label { font-size: var(--text-xs); color: var(--color-ink-tertiary); white-space: nowrap; }
+    .timeline-step.active .timeline-label { color: var(--color-success); font-weight: var(--weight-medium); }
+
+    /* Order summary mini card */
+    .success-card {
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      background: var(--color-canvas);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+    .success-card-body { padding: var(--space-6); }
+    .success-detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--color-border);
+      font-size: var(--text-sm);
+    }
+    .success-detail-row:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+
+<!-- Minimal nav -->
+<nav id="main-nav" class="nav" style="border-bottom:1px solid var(--color-border);position:fixed;top:0;left:0;right:0;z-index:var(--z-sticky);background:var(--color-canvas)">
+  <div class="container-wide nav-inner" style="justify-content:center">
+    <a href="index.html" class="nav-logo">MAISON</a>
+  </div>
+</nav>
+
+<!-- Confetti -->
+<div class="confetti-wrap" id="confetti-wrap"></div>
+
+<!-- Main -->
+<main class="success-hero" style="padding-top:calc(var(--nav-height) + var(--space-12))">
+  <div style="position:relative;z-index:1;width:100%;max-width:600px">
+
+    <!-- Check icon -->
+    <div class="success-icon-wrap">
+      <svg width="36" height="36" fill="none" viewBox="0 0 24 24" stroke-dasharray="100">
+        <path stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/>
+      </svg>
+    </div>
+
+    <!-- Heading -->
+    <div class="label-sm text-tertiary" style="margin-bottom:var(--space-3)">Order Confirmed</div>
+    <h1 style="font-family:var(--font-display);font-size:clamp(2rem,5vw,3.5rem);font-weight:var(--weight-light);line-height:1.1;letter-spacing:-0.02em;margin-bottom:var(--space-4)">
+      Thank you,<br>your order is placed!
+    </h1>
+    <p class="text-sm text-secondary" style="max-width:42ch;margin:0 auto var(--space-6)">
+      You'll receive an email confirmation shortly. We'll notify you when your order ships.
+    </p>
+
+    <!-- Order number -->
+    <div class="order-number-badge">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/></svg>
+      Order #<span id="order-number">MSN240528001</span>
+    </div>
+
+    <!-- Delivery timeline -->
+    <div class="delivery-timeline">
+      <div class="timeline-step active">
+        <div class="timeline-dot active">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M20 6L9 17l-5-5"/></svg>
+        </div>
+        <span class="timeline-label">Order Placed</span>
+      </div>
+      <div class="timeline-line"></div>
+      <div class="timeline-step">
+        <div class="timeline-dot">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <span class="timeline-label">Processing</span>
+      </div>
+      <div class="timeline-line"></div>
+      <div class="timeline-step">
+        <div class="timeline-dot">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" d="M16 8h4l3 3v5h-7V8zM1 12h4M5.5 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM18.5 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>
+        </div>
+        <span class="timeline-label">Shipped</span>
+      </div>
+      <div class="timeline-line"></div>
+      <div class="timeline-step">
+        <div class="timeline-dot">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path stroke="currentColor" stroke-width="1.8" d="M9 22V12h6v10"/></svg>
+        </div>
+        <span class="timeline-label">Delivered</span>
+      </div>
+    </div>
+
+    <!-- Order Details Card -->
+    <div class="success-card">
+      <div style="background:var(--color-canvas-subtle);padding:var(--space-4) var(--space-6);border-bottom:1px solid var(--color-border)">
+        <div class="text-xs font-semibold" style="letter-spacing:0.06em;text-transform:uppercase;color:var(--color-ink-tertiary)">Order Details</div>
+      </div>
+      <div class="success-card-body">
+        <div class="success-detail-row">
+          <span class="text-tertiary">Order Number</span>
+          <span class="font-mono font-medium" id="card-order-number">MSN240528001</span>
+        </div>
+        <div class="success-detail-row">
+          <span class="text-tertiary">Order Date</span>
+          <span id="card-order-date">—</span>
+        </div>
+        <div class="success-detail-row">
+          <span class="text-tertiary">Estimated Delivery</span>
+          <span class="font-medium" id="card-delivery-date">—</span>
+        </div>
+        <div class="success-detail-row">
+          <span class="text-tertiary">Payment</span>
+          <span class="text-success flex gap-1 items-center">
+            <svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M20 6L9 17l-5-5"/></svg>
+            Confirmed
+          </span>
+        </div>
+        <div class="success-detail-row">
+          <span class="text-tertiary">Total Paid</span>
+          <span class="font-semibold font-mono" id="card-total">₹0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Buttons -->
+    <div style="display:flex;gap:var(--space-3);margin-top:var(--space-8);flex-wrap:wrap;justify-content:center">
+      <a href="account/orders.html" class="btn btn-primary btn-lg">View My Orders</a>
+      <a href="shop.html" class="btn btn-secondary btn-lg">Continue Shopping</a>
+    </div>
+
+    <!-- Help text -->
+    <p class="text-xs text-tertiary" style="margin-top:var(--space-8)">
+      Need help? <a href="contact.html" style="color:var(--color-ink);text-decoration:underline">Contact us</a> or email <a href="mailto:care@maison.in" style="color:var(--color-ink);text-decoration:underline">care@maison.in</a>
+    </p>
+
+  </div>
+</main>
+
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+<script src="js/main.js"></script>
+<script>
+// Confetti burst
+document.addEventListener('DOMContentLoaded', () => {
+  const wrap = document.getElementById('confetti-wrap');
+  const colors = ['#C4A882','#B5BEC9','#7B8B6F','#E8D5C4','#D4A5A5','#F5F0E8'];
+
+  for (let i = 0; i < 80; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'confetti-dot';
+    dot.style.left = `${Math.random() * 100}%`;
+    dot.style.top = '-10px';
+    dot.style.background = colors[Math.floor(Math.random() * colors.length)];
+    dot.style.width = `${4 + Math.random() * 8}px`;
+    dot.style.height = `${4 + Math.random() * 12}px`;
+    dot.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    dot.style.animationDuration = `${1.5 + Math.random() * 2.5}s`;
+    dot.style.animationDelay = `${Math.random() * 1}s`;
+    wrap.appendChild(dot);
+  }
+
+  // Parse order number from URL
+  const params = new URLSearchParams(window.location.search);
+  const orderNum = params.get('order') || 'MSN240528001';
+  document.getElementById('order-number').textContent = orderNum;
+  document.getElementById('card-order-number').textContent = orderNum;
+
+  // Dates
+  const now = new Date();
+  document.getElementById('card-order-date').textContent = now.toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
+  const delivery = new Date(now);
+  delivery.setDate(now.getDate() + 6);
+  document.getElementById('card-delivery-date').textContent = delivery.toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
+
+  // Total from state
+  const total = window.Cart?.total() || 7999;
+  document.getElementById('card-total').textContent = `₹${total.toLocaleString('en-IN')}`;
+});
+</script>
+</body>
+</html>

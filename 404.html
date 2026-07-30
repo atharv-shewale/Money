@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found — MAISON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .error-page-container {
+      min-height: calc(100vh - 80px); /* minus nav */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--space-8);
+    }
+    
+    .error-code {
+      font-size: 8rem;
+      line-height: 1;
+      font-family: var(--font-serif);
+      font-weight: 300;
+      color: var(--color-ink-tertiary);
+      margin-bottom: var(--space-6);
+    }
+    
+    .error-title {
+      font-size: var(--text-3xl);
+      font-family: var(--font-serif);
+      margin-bottom: var(--space-4);
+    }
+    
+    .error-desc {
+      color: var(--color-ink-secondary);
+      max-width: 400px;
+      margin: 0 auto var(--space-8);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav (Simplified for error page) -->
+<nav id="main-nav" class="nav">
+  <div class="container-wide nav-inner" style="justify-content: center;">
+    <a href="index.html" class="nav-logo">MAISON</a>
+  </div>
+</nav>
+
+<main class="main-content">
+  <div class="error-page-container">
+    <div class="error-code fade-up">404</div>
+    <h1 class="error-title fade-up" style="animation-delay: 0.1s">Page Not Found</h1>
+    <p class="error-desc fade-up" style="animation-delay: 0.2s">The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.</p>
+    <div class="fade-up" style="animation-delay: 0.3s">
+      <a href="index.html" class="btn btn-primary">Return to Homepage</a>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

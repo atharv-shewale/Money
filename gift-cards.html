@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gift Cards — MAISON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .giftcard-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-16);
+      padding: var(--space-12) 0;
+      align-items: center;
+    }
+    
+    @media (max-width: 767px) {
+      .giftcard-layout {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
+      }
+    }
+    
+    .giftcard-img-wrap {
+      background: var(--color-canvas-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1;
+    }
+    
+    .giftcard-img {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      box-shadow: var(--shadow-lg);
+      border-radius: var(--radius-base);
+    }
+    
+    .value-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+    
+    .value-btn {
+      padding: var(--space-3);
+      border: 1px solid var(--color-border);
+      background: var(--color-canvas);
+      text-align: center;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 500;
+      transition: all var(--duration-fast);
+    }
+    
+    .value-btn:hover {
+      border-color: var(--color-ink);
+    }
+    
+    .value-btn.active {
+      border-color: var(--color-ink);
+      background: var(--color-ink);
+      color: var(--color-canvas);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav id="main-nav" class="nav">
+  <div class="container-wide nav-inner">
+    <button id="nav-mobile-btn" class="nav-mobile-btn nav-action-btn" aria-label="Menu">
+      <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <a href="index.html" class="nav-logo">MAISON</a>
+    <div class="nav-links">
+      <a href="shop.html" class="nav-link underline-grow">Shop</a>
+      <a href="collections.html" class="nav-link underline-grow">Collections</a>
+      <a href="lookbook.html" class="nav-link underline-grow">Lookbook</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-action-btn" data-open-search aria-label="Search"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg></button>
+      <button class="nav-action-btn" data-open-cart aria-label="Cart">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="main-content container pb-20">
+  <div class="giftcard-layout">
+    <div class="giftcard-img-wrap fade-up">
+      <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800&q=80" alt="MAISON Gift Card" class="giftcard-img">
+    </div>
+    
+    <div class="giftcard-details fade-up" style="animation-delay: 0.1s">
+      <h1 class="text-4xl font-serif mb-2">Digital Gift Card</h1>
+      <p class="text-ink-secondary mb-8">The perfect gift for any occasion. Delivered instantly via email.</p>
+      
+      <div class="mb-4">
+        <label class="form-label">Select Value</label>
+        <div class="value-selector">
+          <button class="value-btn active">₹2,000</button>
+          <button class="value-btn">₹5,000</button>
+          <button class="value-btn">₹10,000</button>
+          <button class="value-btn">₹15,000</button>
+          <button class="value-btn">₹20,000</button>
+          <button class="value-btn">Custom</button>
+        </div>
+      </div>
+      
+      <div class="form-group mb-6">
+        <label class="form-label">Recipient Email</label>
+        <input type="email" class="input" placeholder="Enter recipient's email address">
+      </div>
+      
+      <div class="form-group mb-8">
+        <label class="form-label">Personal Message (Optional)</label>
+        <textarea class="input" rows="3" placeholder="Add a note to your gift"></textarea>
+      </div>
+      
+      <button class="btn btn-primary w-full">Add to Cart — ₹2,000</button>
+      
+      <div class="mt-8 pt-8" style="border-top: 1px solid var(--color-border)">
+        <h4 class="font-medium mb-2">How it works</h4>
+        <ul class="text-sm text-ink-secondary" style="list-style-type:disc;padding-left:var(--space-4);line-height:1.6">
+          <li>Delivered instantly to the recipient's email address.</li>
+          <li>Never expires and carries no fees.</li>
+          <li>Redeemable online at maison.com.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container-wide">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-4);padding-bottom:var(--space-8);border-bottom:1px solid rgba(250,249,246,0.08)">
+      <div class="footer-logo">MAISON</div>
+      <div class="footer-legal">
+        <a href="index.html" class="footer-legal-link">Home</a>
+        <a href="faq.html" class="footer-legal-link">Help</a>
+        <a href="contact.html" class="footer-legal-link">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2024 MAISON. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  // Simple value selector logic
+  document.querySelectorAll('.value-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      document.querySelectorAll('.value-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      const addBtn = document.querySelector('.btn-primary');
+      if(e.target.innerText !== 'Custom') {
+        addBtn.innerText = `Add to Cart — ${e.target.innerText}`;
+      } else {
+        addBtn.innerText = `Enter Custom Amount`;
+      }
+    });
+  });
+</script>
+</body>
+</html>

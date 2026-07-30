@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The MAISON story — how we came to be, why we make what we make, and the values that guide every decision.">
+  <title>Our Story — MAISON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .story-hero {
+      height: 80vh; min-height: 520px;
+      position: relative;
+      display: flex; align-items: flex-end;
+      overflow: hidden;
+    }
+    .story-hero img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .story-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(15,14,12,0.75) 0%, rgba(15,14,12,0.1) 60%, transparent 100%);
+    }
+    .story-hero-content {
+      position: relative; z-index: 1;
+      padding: var(--space-14);
+      color: var(--color-white);
+      max-width: 680px;
+    }
+    @media (max-width: 767px) { .story-hero-content { padding: var(--space-8); } }
+
+    .prose {
+      max-width: 680px;
+      font-size: var(--text-base);
+      line-height: 1.8;
+      color: var(--color-ink-secondary);
+    }
+    .prose h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+      font-weight: var(--weight-light);
+      color: var(--color-ink);
+      margin: var(--space-10) 0 var(--space-4);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+    .prose p { margin-bottom: var(--space-5); }
+    .prose blockquote {
+      border-left: 2px solid var(--color-accent);
+      padding-left: var(--space-6);
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: var(--weight-light);
+      color: var(--color-ink);
+      line-height: 1.4;
+      margin: var(--space-10) 0;
+      font-style: italic;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
+      margin: var(--space-10) 0;
+    }
+    @media (max-width: 1023px) { .values-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px)  { .values-grid { grid-template-columns: 1fr; } }
+
+    .value-card {
+      padding: var(--space-6);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      transition: all var(--duration-base) var(--ease-out);
+    }
+    .value-card:hover { border-color: var(--color-accent); background: var(--color-accent-subtle); }
+    .value-icon { font-size: 2rem; margin-bottom: var(--space-4); }
+    .value-title { font-family: var(--font-display); font-size: var(--text-xl); font-weight: var(--weight-light); margin-bottom: var(--space-3); }
+    .value-desc { font-size: var(--text-sm); color: var(--color-ink-tertiary); line-height: var(--leading-relaxed); }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
+    }
+    @media (max-width: 767px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .team-card { text-align: center; }
+    .team-photo { aspect-ratio: 1; border-radius: var(--radius-full); overflow: hidden; margin: 0 auto var(--space-4); width: 120px; }
+    .team-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .team-name { font-weight: var(--weight-semibold); margin-bottom: 4px; }
+    .team-role { font-size: var(--text-xs); color: var(--color-ink-tertiary); text-transform: uppercase; letter-spacing: var(--tracking-wider); }
+
+    .cart-item { display:flex; gap:var(--space-4); padding:var(--space-4) 0; border-bottom:1px solid var(--color-border); position:relative; }
+    .cart-item-image { width:72px; height:90px; border-radius:var(--radius-sm); overflow:hidden; flex-shrink:0; background:var(--color-canvas-subtle); }
+    .cart-item-image img { width:100%; height:100%; object-fit:cover; }
+    .cart-item-details { flex:1; min-width:0; }
+    .cart-item-name { font-size:var(--text-sm); font-weight:var(--weight-medium); margin-bottom:var(--space-1); }
+    .cart-item-meta { margin-bottom:var(--space-3); }
+    .cart-item-footer { display:flex; align-items:center; justify-content:space-between; }
+    .cart-item-price { font-family:var(--font-mono); font-size:var(--text-sm); font-weight:var(--weight-semibold); }
+    .cart-item-remove { position:absolute; top:var(--space-4); right:0; width:24px; height:24px; display:flex; align-items:center; justify-content:center; color:var(--color-ink-tertiary); border-radius:var(--radius-sm); transition:all var(--duration-fast); }
+    .cart-item-remove:hover { color:var(--color-error); background:var(--color-error-bg); }
+  </style>
+</head>
+<body>
+
+<div id="announcement-bar" class="announcement-bar">
+  <span>✦ Free shipping on orders above ₹2,999 · Use <strong>MAISON10</strong> for 10% off</span>
+  <button id="announcement-close" class="announcement-close" aria-label="Close"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button>
+</div>
+
+<nav id="main-nav" class="nav nav-transparent">
+  <div class="container-wide nav-inner">
+    <button id="nav-mobile-btn" class="nav-mobile-btn nav-action-btn" aria-label="Menu"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a href="index.html" class="nav-logo">MAISON</a>
+    <div class="nav-links">
+      <a href="shop.html" class="nav-link underline-grow">Shop</a>
+      <a href="collections.html" class="nav-link underline-grow">Collections</a>
+      <a href="lookbook.html" class="nav-link underline-grow">Lookbook</a>
+      <a href="brand-story.html" class="nav-link underline-grow active">Our Story</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-action-btn" data-open-search aria-label="Search"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg></button>
+      <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></a>
+      <a href="account/login.html" class="nav-action-btn" aria-label="Account"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></a>
+      <button class="nav-action-btn" data-open-cart aria-label="Cart"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg><span class="nav-badge" data-cart-count style="display:none">0</span></button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-nav-overlay" class="mobile-nav-overlay"></div>
+<div id="mobile-nav-drawer" class="mobile-nav-drawer"><div class="mobile-nav-header"><span class="nav-logo" style="font-size:1.4rem">MAISON</span><button id="mobile-nav-close" class="nav-action-btn" aria-label="Close"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button></div><nav class="mobile-nav-links"><a href="shop.html" class="mobile-nav-link">Shop <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a><a href="collections.html" class="mobile-nav-link">Collections <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a></nav></div>
+
+<div id="search-overlay" class="search-overlay"><div class="search-panel"><div class="container"><div class="search-input-wrap"><svg width="24" height="24" fill="none" viewBox="0 0 24 24" style="color:var(--color-ink-tertiary);flex-shrink:0"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg><input id="search-input-main" class="search-input-main" type="search" placeholder="Search for pieces…" autocomplete="off"><button id="search-overlay-close" class="btn btn-ghost btn-sm">ESC</button></div><div id="search-results"></div></div></div></div>
+<div id="cart-drawer-overlay" class="drawer-overlay"></div>
+<div id="cart-drawer" class="drawer"><div class="drawer-header"><div><h2 style="font-family:var(--font-display);font-size:var(--text-xl)">Your Cart</h2></div><button id="cart-drawer-close" class="modal-close"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button></div><div id="cart-drawer-body" class="drawer-body" style="padding-top:0"></div><div id="cart-drawer-footer" class="drawer-footer" style="display:none"><div style="display:flex;justify-content:space-between;margin-bottom:var(--space-4)"><span class="text-sm font-medium">Subtotal</span><span id="cart-drawer-total" style="font-family:var(--font-mono);font-weight:600">₹0</span></div><a href="checkout.html" class="btn btn-primary btn-full btn-lg">Checkout</a></div></div>
+
+<!-- HERO -->
+<section class="story-hero" aria-label="Brand story hero">
+  <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1920&q=85" alt="MAISON studio — light-filled atelier" loading="eager">
+  <div class="story-hero-overlay"></div>
+  <div class="story-hero-content anim-fade-up">
+    <div style="width:40px;height:1px;background:var(--color-accent);margin-bottom:var(--space-6)"></div>
+    <div style="font-size:var(--text-2xs);letter-spacing:var(--tracking-widest);text-transform:uppercase;opacity:0.5;margin-bottom:var(--space-4)">Est. 2018 · Mumbai</div>
+    <h1 style="font-family:var(--font-display);font-size:clamp(2.5rem,6vw,5rem);font-weight:var(--weight-light);line-height:1;letter-spacing:-0.02em;margin-bottom:var(--space-5)">
+      The MAISON<br>Story
+    </h1>
+    <p style="font-size:var(--text-base);opacity:0.65;max-width:42ch;line-height:var(--leading-relaxed)">
+      A fashion house born from the belief that clothing should be honest — honest in its materials, its making, and its intent.
+    </p>
+  </div>
+</section>
+
+<!-- CONTENT -->
+<main>
+  <!-- Origin Story -->
+  <section class="section">
+    <div class="container" style="display:grid;grid-template-columns:1fr 2fr;gap:var(--space-16);align-items:start">
+      <div class="reveal" style="position:sticky;top:calc(var(--nav-height)+var(--space-8))">
+        <div class="section-eyebrow">The Beginning</div>
+        <div style="width:48px;height:1px;background:var(--color-border);margin-top:var(--space-3)"></div>
+      </div>
+      <div class="prose reveal">
+        <h2>We started in a 200 sq.ft studio in Bandra.</h2>
+        <p>MAISON was born in 2018 from a simple observation: the Indian wardrobe was underserved. Not in volume — in quality and character. We saw a gap between fast fashion and the inaccessible luxury market, and decided to occupy that space with something genuine.</p>
+        <p>Our founder, Riya Mehta, had spent nearly a decade studying fashion in Paris and working for European luxury houses before returning to India with a clear mission: to create a brand that understood the Indian context — the climate, the culture, the scale of living — while meeting the highest global standards of craft.</p>
+        <blockquote>"We weren't trying to be a cheaper version of a European brand. We were trying to build something distinctly ours — with Indian hands, Indian sensibilities, and a global eye."</blockquote>
+        <p>We started with six pieces. A linen shirt, a silk blouse, two pairs of trousers, a light knit, and a wrap dress. Each one took three months to develop. Every seam was argued over. Every button was sourced with intention.</p>
+        <h2>The philosophy behind every piece.</h2>
+        <p>We believe in the power of the wardrobe — not as a collection of trends, but as a carefully curated set of tools for living. Each MAISON piece is designed to work across contexts: the meeting and the market, the dinner and the drive. We call this "dress for your life, not for the occasion."</p>
+        <p>Our process begins with fabric. We spend months sourcing materials from small mills in Rajasthan, Tamil Nadu, and occasionally from specialist weavers in Japan and Portugal. The fabric informs the silhouette, not the other way around.</p>
+        <h2>Craft without compromise.</h2>
+        <p>All of our pieces are made in India. Our manufacturing partners are small, family-run workshops in Mumbai and Jaipur who have been working with us since we launched. We visit every quarter. We know the names of the people who cut and sew our clothes.</p>
+        <p>We pay above-market wages, offer guaranteed order volumes, and have never asked a partner to rush an order at the cost of quality. That's not a marketing statement — it's a business decision we believe is right and sustainable.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section" style="background:var(--color-canvas-subtle)">
+    <div class="container-wide">
+      <header class="reveal" style="margin-bottom:var(--space-10);text-align:center">
+        <div class="section-eyebrow">What We Stand For</div>
+        <h2 style="font-family:var(--font-display);font-size:clamp(2rem,3.5vw,3rem);font-weight:var(--weight-light);letter-spacing:-0.01em">Our Values</h2>
+      </header>
+      <div class="values-grid stagger-children">
+        <div class="value-card reveal">
+          <div class="value-icon">✦</div>
+          <div class="value-title">Honest Materials</div>
+          <div class="value-desc">We use what we say we use. Every fabric is verified, every care label tells the truth. No greenwashing, no blends misrepresented as pure.</div>
+        </div>
+        <div class="value-card reveal delay-100">
+          <div class="value-icon">◆</div>
+          <div class="value-title">Slow Design</div>
+          <div class="value-desc">We release two collections a year. Each piece is designed to endure beyond the season and to improve as it ages — a linen that softens, a knit that forms to you.</div>
+        </div>
+        <div class="value-card reveal delay-200">
+          <div class="value-icon">○</div>
+          <div class="value-title">Transparent Pricing</div>
+          <div class="value-desc">We could charge more. We choose not to. Our prices reflect the cost of ethical production plus a sustainable margin — nothing more, nothing hidden.</div>
+        </div>
+        <div class="value-card reveal delay-300">
+          <div class="value-icon">□</div>
+          <div class="value-title">Craft Partnership</div>
+          <div class="value-desc">We see our manufacturers as collaborators. Long-term relationships, fair contracts, regular visits, and shared accountability for every piece we make.</div>
+        </div>
+        <div class="value-card reveal delay-400">
+          <div class="value-icon">△</div>
+          <div class="value-title">Inclusive Sizing</div>
+          <div class="value-desc">We design for real bodies. Our range runs from XS to 3XL, with fit notes that reflect how the garment actually works on the body.</div>
+        </div>
+        <div class="value-card reveal delay-500">
+          <div class="value-icon">⬡</div>
+          <div class="value-title">Lifetime Repair</div>
+          <div class="value-desc">If a MAISON piece wears out, send it back. We'll repair it for free. Clothing built to last should be supported to last.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Numbers -->
+  <section style="background:var(--color-ink);padding:var(--space-20) 0">
+    <div class="container-wide">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-8);text-align:center" class="stagger-children">
+        <div class="reveal">
+          <div style="font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);font-weight:var(--weight-light);color:var(--color-canvas);line-height:1;margin-bottom:var(--space-2)">2018</div>
+          <div style="font-size:var(--text-xs);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:rgba(250,249,246,0.4)">Founded</div>
+        </div>
+        <div class="reveal delay-100">
+          <div style="font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);font-weight:var(--weight-light);color:var(--color-canvas);line-height:1;margin-bottom:var(--space-2)">12</div>
+          <div style="font-size:var(--text-xs);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:rgba(250,249,246,0.4)">Manufacturing Partners</div>
+        </div>
+        <div class="reveal delay-200">
+          <div style="font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);font-weight:var(--weight-light);color:var(--color-canvas);line-height:1;margin-bottom:var(--space-2)">2</div>
+          <div style="font-size:var(--text-xs);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:rgba(250,249,246,0.4)">Collections Per Year</div>
+        </div>
+        <div class="reveal delay-300">
+          <div style="font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);font-weight:var(--weight-light);color:var(--color-canvas);line-height:1;margin-bottom:var(--space-2)">100%</div>
+          <div style="font-size:var(--text-xs);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:rgba(250,249,246,0.4)">Made in India</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section">
+    <div class="container-wide">
+      <header class="reveal" style="margin-bottom:var(--space-10);text-align:center">
+        <div class="section-eyebrow">The People</div>
+        <h2 style="font-family:var(--font-display);font-size:clamp(2rem,3vw,2.8rem);font-weight:var(--weight-light)">Behind MAISON</h2>
+      </header>
+      <div class="team-grid stagger-children">
+        <div class="team-card reveal">
+          <div class="team-photo"><img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=200&q=75" alt="Riya Mehta, Founder"></div>
+          <div class="team-name">Riya Mehta</div>
+          <div class="team-role">Founder & Creative Director</div>
+        </div>
+        <div class="team-card reveal delay-100">
+          <div class="team-photo"><img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=200&q=75" alt="Priya Nair, Design Lead"></div>
+          <div class="team-name">Priya Nair</div>
+          <div class="team-role">Head of Design</div>
+        </div>
+        <div class="team-card reveal delay-200">
+          <div class="team-photo"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&q=75" alt="Aisha Kapoor, Sustainability"></div>
+          <div class="team-name">Aisha Kapoor</div>
+          <div class="team-role">Sustainability & Ethics</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background:var(--color-canvas-subtle);padding:var(--space-20) 0;text-align:center;border-top:1px solid var(--color-border)">
+    <div class="container-narrow">
+      <div class="reveal">
+        <h2 style="font-family:var(--font-display);font-size:clamp(1.75rem,3vw,2.5rem);font-weight:var(--weight-light);margin-bottom:var(--space-4)">Wear what we believe in.</h2>
+        <p class="text-secondary" style="margin-bottom:var(--space-8);max-width:40ch;margin-left:auto;margin-right:auto">Explore our current collection and discover pieces made with everything described on this page.</p>
+        <div style="display:flex;gap:var(--space-3);justify-content:center;flex-wrap:wrap">
+          <a href="shop.html" class="btn btn-primary btn-lg">Shop Now</a>
+          <a href="sustainability.html" class="btn btn-secondary btn-lg">Our Sustainability Commitment</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container-wide">
+    <div class="footer-grid">
+      <div><div class="footer-logo">MAISON</div><p class="footer-tagline">Premium clothing crafted with intention.</p></div>
+      <div><h3 class="footer-col-title">Shop</h3><ul class="footer-links"><li><a href="shop.html" class="footer-link">New Arrivals</a></li><li><a href="collections.html" class="footer-link">Collections</a></li></ul></div>
+      <div><h3 class="footer-col-title">Help</h3><ul class="footer-links"><li><a href="faq.html" class="footer-link">FAQ</a></li><li><a href="contact.html" class="footer-link">Contact</a></li></ul></div>
+      <div><h3 class="footer-col-title">Brand</h3><ul class="footer-links"><li><a href="sustainability.html" class="footer-link">Sustainability</a></li><li><a href="lookbook.html" class="footer-link">Lookbook</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copyright">© 2024 MAISON. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<button id="back-to-top" style="position:fixed;bottom:var(--space-6);right:var(--space-6);width:44px;height:44px;background:var(--color-ink);color:var(--color-canvas);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:all var(--duration-base);z-index:var(--z-raised)" aria-label="Back to top"><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+<script src="js/main.js"></script>
+</body>
+</html>

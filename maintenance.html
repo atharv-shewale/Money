@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Under Maintenance — MAISON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .maintenance-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--space-8);
+      background-color: var(--color-canvas-subtle);
+    }
+    
+    .maintenance-logo {
+      font-size: var(--text-3xl);
+      font-family: var(--font-serif);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-12);
+    }
+    
+    .maintenance-title {
+      font-size: var(--text-4xl);
+      font-family: var(--font-serif);
+      margin-bottom: var(--space-4);
+    }
+    
+    .maintenance-desc {
+      color: var(--color-ink-secondary);
+      max-width: 480px;
+      margin: 0 auto var(--space-10);
+      line-height: 1.6;
+      font-size: var(--text-lg);
+    }
+  </style>
+</head>
+<body>
+
+<main class="main-content">
+  <div class="maintenance-container">
+    <div class="maintenance-logo fade-up">MAISON</div>
+    <h1 class="maintenance-title fade-up" style="animation-delay: 0.1s">We'll be back soon</h1>
+    <p class="maintenance-desc fade-up" style="animation-delay: 0.2s">We are currently updating our website to bring you a better shopping experience. Thank you for your patience.</p>
+    
+    <div class="fade-up" style="animation-delay: 0.3s">
+      <p class="text-sm text-ink-tertiary">Need immediate assistance?</p>
+      <a href="mailto:support@maison.com" class="text-link mt-2 inline-block">support@maison.com</a>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

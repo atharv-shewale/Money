@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your MAISON shopping cart — review your items and proceed to checkout.">
+  <title>Cart — MAISON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: var(--space-10);
+      padding: var(--space-10) 0 var(--space-24);
+      align-items: start;
+    }
+    @media (max-width: 1023px) {
+      .cart-layout { grid-template-columns: 1fr; }
+    }
+    .cart-item-full {
+      display: grid;
+      grid-template-columns: 110px 1fr auto;
+      gap: var(--space-5);
+      padding: var(--space-6) 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    @media (max-width: 600px) {
+      .cart-item-full { grid-template-columns: 80px 1fr; }
+      .cart-item-full .cart-item-action { grid-column: 1 / -1; }
+    }
+    .cart-item-img {
+      aspect-ratio: 3/4;
+      width: 110px;
+      object-fit: cover;
+      border-radius: var(--radius-base);
+      background: var(--color-canvas-subtle);
+    }
+    @media (max-width: 600px) { .cart-item-img { width: 80px; } }
+    .order-summary-card {
+      background: var(--color-canvas-subtle);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      position: sticky;
+      top: calc(var(--nav-height) + var(--space-6));
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-3) 0;
+      font-size: var(--text-sm);
+    }
+    .summary-row.total {
+      border-top: 1px solid var(--color-border);
+      margin-top: var(--space-2);
+      padding-top: var(--space-5);
+      font-size: var(--text-base);
+      font-weight: var(--weight-semibold);
+    }
+    .promo-row {
+      display: flex;
+      gap: var(--space-2);
+      margin: var(--space-4) 0;
+    }
+    /* Upsell strip */
+    .upsell-strip {
+      display: flex;
+      gap: var(--space-4);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .upsell-strip::-webkit-scrollbar { display: none; }
+    .upsell-item {
+      flex-shrink: 0;
+      width: 140px;
+      cursor: pointer;
+    }
+    .upsell-item-img {
+      width: 100%; aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: var(--radius-base);
+      margin-bottom: var(--space-2);
+      background: var(--color-canvas-subtle);
+    }
+    /* Cart item (shared global) */
+    .cart-item { display:flex; gap:var(--space-4); padding:var(--space-4) 0; border-bottom:1px solid var(--color-border); position:relative; }
+    .cart-item-image { width:72px; height:90px; border-radius:var(--radius-sm); overflow:hidden; flex-shrink:0; background:var(--color-canvas-subtle); }
+    .cart-item-image img { width:100%; height:100%; object-fit:cover; }
+    .cart-item-details { flex:1; min-width:0; }
+    .cart-item-brand { margin-bottom:2px; }
+    .cart-item-name { font-size:var(--text-sm); font-weight:var(--weight-medium); margin-bottom:var(--space-1); }
+    .cart-item-meta { margin-bottom:var(--space-3); }
+    .cart-item-footer { display:flex; align-items:center; justify-content:space-between; gap:var(--space-3); }
+    .cart-item-price { font-family:var(--font-mono); font-size:var(--text-sm); font-weight:var(--weight-semibold); }
+    .cart-item-remove { position:absolute; top:var(--space-4); right:0; width:24px; height:24px; display:flex; align-items:center; justify-content:center; color:var(--color-ink-tertiary); border-radius:var(--radius-sm); transition:all var(--duration-fast); }
+    .cart-item-remove:hover { color:var(--color-error); background:var(--color-error-bg); }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav id="main-nav" class="nav">
+  <div class="container-wide nav-inner">
+    <button id="nav-mobile-btn" class="nav-mobile-btn nav-action-btn" aria-label="Menu"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a href="index.html" class="nav-logo">MAISON</a>
+    <div class="nav-links">
+      <a href="shop.html" class="nav-link underline-grow">Shop</a>
+      <a href="collections.html" class="nav-link underline-grow">Collections</a>
+      <a href="lookbook.html" class="nav-link underline-grow">Lookbook</a>
+      <a href="brand-story.html" class="nav-link underline-grow">Our Story</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-action-btn" data-open-search aria-label="Search"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg></button>
+      <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></a>
+      <a href="account/login.html" class="nav-action-btn" aria-label="Account"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></a>
+      <button class="nav-action-btn" data-open-cart aria-label="Cart">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+        <span class="nav-badge" data-cart-count style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile nav -->
+<div id="mobile-nav-overlay" class="mobile-nav-overlay"></div>
+<div id="mobile-nav-drawer" class="mobile-nav-drawer">
+  <div class="mobile-nav-header"><span class="nav-logo" style="font-size:1.4rem">MAISON</span><button id="mobile-nav-close" class="nav-action-btn" aria-label="Close"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <nav class="mobile-nav-links"><a href="shop.html" class="mobile-nav-link">Shop <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a></nav>
+</div>
+
+<!-- Search overlay -->
+<div id="search-overlay" class="search-overlay">
+  <div class="search-panel"><div class="container"><div class="search-input-wrap"><svg width="24" height="24" fill="none" viewBox="0 0 24 24" style="color:var(--color-ink-tertiary);flex-shrink:0"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg><input id="search-input-main" class="search-input-main" type="search" placeholder="Search for pieces…" autocomplete="off"><button id="search-overlay-close" class="btn btn-ghost btn-sm">ESC</button></div><div id="search-results"></div></div></div>
+</div>
+
+<!-- Cart drawer -->
+<div id="cart-drawer-overlay" class="drawer-overlay"></div>
+<div id="cart-drawer" class="drawer">
+  <div class="drawer-header"><div><h2 style="font-family:var(--font-display);font-size:var(--text-xl)">Your Cart</h2></div><button id="cart-drawer-close" class="modal-close"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div id="cart-drawer-body" class="drawer-body" style="padding-top:0"></div>
+  <div id="cart-drawer-footer" class="drawer-footer" style="display:none"><div style="display:flex;justify-content:space-between;margin-bottom:var(--space-4)"><span class="text-sm font-medium">Subtotal</span><span id="cart-drawer-total" style="font-family:var(--font-mono);font-weight:600">₹0</span></div><a href="checkout.html" class="btn btn-primary btn-full btn-lg">Checkout</a><a href="cart.html" class="btn btn-secondary btn-full" style="margin-top:var(--space-2)">View Cart</a></div>
+</div>
+
+<!-- ============================================================
+     PAGE CONTENT
+     ============================================================ -->
+<main class="nav-offset">
+  <div class="container-wide">
+
+    <!-- Page Header -->
+    <div style="padding:var(--space-8) 0 var(--space-2)">
+      <nav class="breadcrumb" style="margin-bottom:var(--space-4)" aria-label="Breadcrumb">
+        <a href="index.html" class="breadcrumb-item">Home</a>
+        <span class="breadcrumb-sep">·</span>
+        <span class="breadcrumb-current">Cart</span>
+      </nav>
+      <h1 class="display-md" style="margin-bottom:var(--space-1)">Your Cart</h1>
+      <span id="cart-page-count" class="text-sm text-tertiary">0 items</span>
+    </div>
+
+    <!-- Cart Layout -->
+    <div class="cart-layout" id="cart-page-layout">
+
+      <!-- Left: Cart Items -->
+      <div id="cart-page-items">
+        <!-- Loading placeholder -->
+        <div style="display:flex;flex-direction:column;gap:0">
+          <!-- Items will be rendered by JS -->
+        </div>
+
+        <!-- Empty state -->
+        <div id="cart-page-empty" class="empty-state" style="display:none;padding:var(--space-20) 0">
+          <svg class="empty-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+          <div class="empty-title">Your cart is empty</div>
+          <div class="empty-description">Add some beautiful pieces to your cart and come back here.</div>
+          <a href="shop.html" class="btn btn-primary">Start Shopping</a>
+        </div>
+
+        <!-- Upsell section -->
+        <div id="cart-upsell" style="display:none;margin-top:var(--space-10)">
+          <h3 style="font-family:var(--font-display);font-size:var(--text-xl);font-weight:400;margin-bottom:var(--space-5)">Complete the Look</h3>
+          <div class="upsell-strip">
+            <div class="upsell-item">
+              <img class="upsell-item-img" src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=200&q=70" alt="Relaxed Linen Shirt" loading="lazy">
+              <div class="text-xs text-secondary font-medium">Relaxed Linen Shirt</div>
+              <div class="text-xs text-tertiary" style="font-family:var(--font-mono)">₹3,499</div>
+              <button class="btn btn-secondary btn-xs" style="margin-top:var(--space-2);width:100%" data-add-to-cart="p1" data-product-name="Relaxed Linen Shirt" data-product-price="3499">+ Add</button>
+            </div>
+            <div class="upsell-item">
+              <img class="upsell-item-img" src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=200&q=70" alt="Wide-Leg Trouser" loading="lazy">
+              <div class="text-xs text-secondary font-medium">Wide-Leg Trouser</div>
+              <div class="text-xs text-tertiary" style="font-family:var(--font-mono)">₹4,999</div>
+              <button class="btn btn-secondary btn-xs" style="margin-top:var(--space-2);width:100%" data-add-to-cart="p3" data-product-name="Wide-Leg Trouser" data-product-price="4999">+ Add</button>
+            </div>
+            <div class="upsell-item">
+              <img class="upsell-item-img" src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=200&q=70" alt="Merino Pullover" loading="lazy">
+              <div class="text-xs text-secondary font-medium">Merino Pullover</div>
+              <div class="text-xs text-tertiary" style="font-family:var(--font-mono)">₹5,499</div>
+              <button class="btn btn-secondary btn-xs" style="margin-top:var(--space-2);width:100%" data-add-to-cart="p5" data-product-name="Merino Pullover" data-product-price="5499">+ Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Order Summary -->
+      <div id="cart-summary-col">
+        <div class="order-summary-card">
+          <h2 style="font-family:var(--font-display);font-size:var(--text-xl);font-weight:400;margin-bottom:var(--space-5)">Order Summary</h2>
+
+          <!-- Promo code -->
+          <form id="promo-form" class="promo-row">
+            <input type="text" id="promo-input" class="input input-sm" placeholder="Promo / Gift code" style="flex:1" aria-label="Promo code">
+            <button type="submit" class="btn btn-secondary btn-sm">Apply</button>
+          </form>
+
+          <!-- Summary lines -->
+          <div class="summary-row">
+            <span class="text-tertiary">Subtotal</span>
+            <span id="summary-subtotal" style="font-family:var(--font-mono)">₹0</span>
+          </div>
+          <div class="summary-row promo-line hidden" id="promo-line" style="display:none">
+            <span class="text-success flex gap-1"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 6L9 17l-5-5"/></svg> Promo discount</span>
+            <span id="promo-discount" style="font-family:var(--font-mono);color:var(--color-success)"></span>
+          </div>
+          <div class="summary-row">
+            <span class="text-tertiary">Delivery</span>
+            <span id="summary-shipping">FREE</span>
+          </div>
+          <div class="summary-row">
+            <span class="text-tertiary">GST (included)</span>
+            <span id="summary-tax" style="font-family:var(--font-mono)">₹0</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total</span>
+            <span id="summary-total" style="font-family:var(--font-mono)">₹0</span>
+          </div>
+
+          <a href="checkout.html" class="btn btn-primary btn-full btn-lg" style="margin-top:var(--space-5)">
+            Proceed to Checkout
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+
+          <!-- Trust -->
+          <div class="trust-badges" style="margin-top:var(--space-5);justify-content:center">
+            <div class="trust-badge">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Secure checkout
+            </div>
+            <div class="trust-badge">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+              Free returns
+            </div>
+          </div>
+
+          <!-- Payment methods -->
+          <div style="margin-top:var(--space-5);text-align:center">
+            <div class="text-xs text-tertiary" style="margin-bottom:var(--space-3)">We accept</div>
+            <div class="payment-logos" style="justify-content:center;gap:var(--space-3)">
+              <div style="height:20px;padding:2px 6px;border:1px solid var(--color-border);border-radius:3px;font-size:10px;font-weight:700;color:var(--color-ink-tertiary);display:flex;align-items:center">VISA</div>
+              <div style="height:20px;padding:2px 6px;border:1px solid var(--color-border);border-radius:3px;font-size:10px;font-weight:700;color:var(--color-ink-tertiary);display:flex;align-items:center">MC</div>
+              <div style="height:20px;padding:2px 6px;border:1px solid var(--color-border);border-radius:3px;font-size:10px;font-weight:700;color:var(--color-ink-tertiary);display:flex;align-items:center">UPI</div>
+              <div style="height:20px;padding:2px 6px;border:1px solid var(--color-border);border-radius:3px;font-size:9px;font-weight:700;color:var(--color-ink-tertiary);display:flex;align-items:center">COD</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- Footer minimal -->
+<footer class="footer">
+  <div class="container-wide">
+    <div class="footer-bottom" style="border-top:1px solid rgba(250,249,246,0.08);padding-top:var(--space-8)">
+      <p class="footer-copyright">© 2024 MAISON. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="faq.html#returns" class="footer-legal-link">Returns</a>
+        <a href="faq.html#shipping" class="footer-legal-link">Shipping</a>
+        <a href="contact.html" class="footer-legal-link">Help</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+<script src="js/main.js"></script>
+<script>
+// Cart page rendering
+document.addEventListener('DOMContentLoaded', () => {
+  renderCartPage();
+});
+
+function renderCartPage() {
+  const items = window.State?.cart || [];
+  const itemsContainer = document.getElementById('cart-page-items');
+  const emptyEl = document.getElementById('cart-page-empty');
+  const upsellEl = document.getElementById('cart-upsell');
+  const countEl = document.getElementById('cart-page-count');
+  const summaryColEl = document.getElementById('cart-summary-col');
+
+  const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const count = items.reduce((s, i) => s + i.qty, 0);
+
+  if (countEl) countEl.textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+
+  if (items.length === 0) {
+    if (emptyEl) emptyEl.style.display = 'flex';
+    if (upsellEl) upsellEl.style.display = 'none';
+    if (summaryColEl) summaryColEl.style.display = 'none';
+    return;
+  }
+
+  if (emptyEl) emptyEl.style.display = 'none';
+  if (upsellEl) upsellEl.style.display = 'block';
+  if (summaryColEl) summaryColEl.style.display = 'block';
+
+  // Render items (before upsell el)
+  const listEl = itemsContainer.querySelector('div');
+  if (listEl) {
+    listEl.innerHTML = items.map(item => `
+      <div class="cart-item-full" data-id="${item.id}" data-size="${item.size}" data-color="${item.color}">
+        <img class="cart-item-img" src="${item.image || 'https://placehold.co/110x147/f3f1ec/7a7669?text=IMG'}" alt="${item.name}">
+        <div>
+          <div class="text-2xs text-tertiary label" style="margin-bottom:var(--space-1)">${item.brand || 'MAISON'}</div>
+          <div class="text-base font-medium" style="margin-bottom:var(--space-2)">${item.name}</div>
+          <div class="text-xs text-tertiary" style="margin-bottom:var(--space-4)">${[item.color, item.size].filter(Boolean).join(' · ')}</div>
+          <div style="display:flex;align-items:center;gap:var(--space-6)">
+            <div class="qty-stepper">
+              <button class="qty-btn" data-action="decrease" aria-label="Decrease"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14"/></svg></button>
+              <span class="qty-value">${item.qty}</span>
+              <button class="qty-btn" data-action="increase" aria-label="Increase"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button>
+            </div>
+            <button class="btn btn-ghost btn-xs" data-action="save" style="font-size:var(--text-xs);color:var(--color-ink-tertiary)">Save for later</button>
+          </div>
+        </div>
+        <div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:var(--space-3)">
+          <span style="font-family:var(--font-mono);font-size:var(--text-base);font-weight:600">₹${(item.price * item.qty).toLocaleString('en-IN')}</span>
+          <button class="btn btn-ghost btn-xs" data-action="remove" style="color:var(--color-error)">Remove</button>
+        </div>
+      </div>
+    `).join('');
+
+    listEl.querySelectorAll('[data-action]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('.cart-item-full');
+        const id = row?.dataset.id, size = row?.dataset.size, color = row?.dataset.color;
+        const qty = parseInt(row?.querySelector('.qty-value')?.textContent || 1);
+        const action = btn.dataset.action;
+
+        if (action === 'remove') { window.Cart?.remove(id, size, color); renderCartPage(); }
+        else if (action === 'decrease') { window.Cart?.updateQty(id, size, color, qty - 1); renderCartPage(); }
+        else if (action === 'increase') { window.Cart?.updateQty(id, size, color, qty + 1); renderCartPage(); }
+      });
+    });
+  }
+
+  // Update summary
+  const tax = Math.round(total * 0.12);
+  document.getElementById('summary-subtotal').textContent = `₹${total.toLocaleString('en-IN')}`;
+  document.getElementById('summary-total').textContent = `₹${total.toLocaleString('en-IN')}`;
+  document.getElementById('summary-tax').textContent = `₹${tax.toLocaleString('en-IN')}`;
+  document.getElementById('summary-shipping').textContent = total >= 2999 ? 'FREE' : '₹99';
+}
+</script>
+</body>
+</html>

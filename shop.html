@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop MAISON — Browse our complete collection of premium women's and men's clothing. Filter by category, size, colour, and price.">
+  <title>Shop — MAISON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .shop-layout {
+      display: flex;
+      gap: var(--space-10);
+      align-items: flex-start;
+      padding-top: var(--space-8);
+    }
+    .shop-main { flex: 1; min-width: 0; }
+    .shop-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-6);
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+    .toolbar-left, .toolbar-right {
+      display: flex; align-items: center; gap: var(--space-3);
+    }
+    .product-count { font-size: var(--text-sm); color: var(--color-ink-tertiary); }
+    .view-toggle-btn {
+      width: 34px; height: 34px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-base);
+      color: var(--color-ink-tertiary);
+      transition: all var(--duration-fast);
+    }
+    .view-toggle-btn:hover, .view-toggle-btn.active {
+      border-color: var(--color-ink); color: var(--color-ink);
+      background: var(--color-canvas-subtle);
+    }
+    /* List view */
+    .product-grid-list { grid-template-columns: 1fr; }
+    .product-grid-list .product-card {
+      display: flex; gap: var(--space-6); align-items: flex-start;
+    }
+    .product-grid-list .product-card-image-wrap {
+      width: 160px; height: 200px; flex-shrink: 0; aspect-ratio: unset;
+    }
+    .product-grid-list .product-card-info { padding-top: 0; }
+
+    @media (max-width: 1023px) {
+      .filters-sidebar { display: none; }
+      .shop-layout { gap: 0; }
+    }
+    @media (max-width: 767px) {
+      .shop-toolbar { flex-direction: column; align-items: flex-start; }
+    }
+    /* Mobile filter drawer */
+    #filters-drawer {
+      position: fixed; top: 0; bottom: 0; left: 0;
+      width: min(320px, 90vw);
+      background: var(--color-canvas);
+      z-index: var(--z-modal);
+      transform: translateX(-100%);
+      transition: transform var(--duration-slow) var(--ease-out);
+      overflow-y: auto;
+      display: flex; flex-direction: column;
+    }
+    #filters-drawer.is-open { transform: translateX(0); }
+    #filters-overlay {
+      position: fixed; inset: 0;
+      background: var(--color-overlay-md);
+      z-index: var(--z-overlay);
+      opacity: 0; pointer-events: none;
+      transition: opacity var(--duration-base) var(--ease-out);
+    }
+    #filters-overlay.is-open { opacity: 1; pointer-events: auto; }
+    .filter-panel { padding: var(--space-6); }
+    .filter-panel-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: var(--space-5) var(--space-6);
+      border-bottom: 1px solid var(--color-border);
+    }
+    /* Grid empty state */
+    #grid-empty {
+      grid-column: 1 / -1;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: var(--space-20) var(--space-6);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Announcement bar -->
+<div id="announcement-bar" class="announcement-bar">
+  <span>✦ Free shipping on orders above ₹2,999 · Use <strong>MAISON10</strong> for 10% off</span>
+  <button id="announcement-close" class="announcement-close" aria-label="Close">
+    <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+</div>
+
+<!-- Nav -->
+<nav id="main-nav" class="nav">
+  <div class="container-wide nav-inner">
+    <button id="nav-mobile-btn" class="nav-mobile-btn nav-action-btn" aria-label="Menu">
+      <svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <a href="index.html" class="nav-logo">MAISON</a>
+    <div class="nav-links">
+      <a href="shop.html" class="nav-link underline-grow active">Shop</a>
+      <a href="collections.html" class="nav-link underline-grow">Collections</a>
+      <a href="lookbook.html" class="nav-link underline-grow">Lookbook</a>
+      <a href="brand-story.html" class="nav-link underline-grow">Our Story</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-action-btn" data-open-search aria-label="Search"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg></button>
+      <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></a>
+      <a href="account/login.html" class="nav-action-btn" aria-label="Account"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></a>
+      <button class="nav-action-btn" data-open-cart aria-label="Cart">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
+        <span class="nav-badge" data-cart-count style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile nav overlay/drawer (simplified) -->
+<div id="mobile-nav-overlay" class="mobile-nav-overlay"></div>
+<div id="mobile-nav-drawer" class="mobile-nav-drawer">
+  <div class="mobile-nav-header">
+    <span class="nav-logo" style="font-size:1.4rem">MAISON</span>
+    <button id="mobile-nav-close" class="nav-action-btn" aria-label="Close"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <nav class="mobile-nav-links">
+    <a href="index.html" class="mobile-nav-link">Home <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+    <a href="shop.html" class="mobile-nav-link">Shop <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+    <a href="collections.html" class="mobile-nav-link">Collections <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+    <a href="lookbook.html" class="mobile-nav-link">Lookbook <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+  </nav>
+</div>
+
+<!-- Search overlay -->
+<div id="search-overlay" class="search-overlay">
+  <div class="search-panel">
+    <div class="container">
+      <div class="search-input-wrap">
+        <svg width="24" height="24" fill="none" viewBox="0 0 24 24" style="color:var(--color-ink-tertiary);flex-shrink:0"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+        <input id="search-input-main" class="search-input-main" type="search" placeholder="Search for pieces…" autocomplete="off">
+        <button id="search-overlay-close" class="btn btn-ghost btn-sm">ESC</button>
+      </div>
+      <div id="search-results"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart drawer (shared) -->
+<div id="cart-drawer-overlay" class="drawer-overlay"></div>
+<div id="cart-drawer" class="drawer">
+  <div class="drawer-header">
+    <div><h2 style="font-family:var(--font-display);font-size:var(--text-xl)">Your Cart</h2></div>
+    <button id="cart-drawer-close" class="modal-close"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div id="cart-drawer-body" class="drawer-body" style="padding-top:0"></div>
+  <div id="cart-drawer-footer" class="drawer-footer" style="display:none">
+    <div style="display:flex;justify-content:space-between;margin-bottom:var(--space-4)"><span class="text-sm font-medium">Subtotal</span><span id="cart-drawer-total" style="font-family:var(--font-mono);font-weight:600">₹0</span></div>
+    <a href="checkout.html" class="btn btn-primary btn-full btn-lg">Checkout</a>
+    <a href="cart.html" class="btn btn-secondary btn-full" style="margin-top:var(--space-2)">View Cart</a>
+  </div>
+</div>
+
+<!-- Filters overlay / drawer (mobile) -->
+<div id="filters-overlay"></div>
+<div id="filters-drawer">
+  <div class="filter-panel-header">
+    <span style="font-family:var(--font-display);font-size:var(--text-lg)">Filters</span>
+    <button id="close-filters" class="modal-close"><svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="filter-panel" style="flex:1;overflow-y:auto">
+    <!-- Same filter content as sidebar, rendered by JS or duplicated -->
+    <div id="mobile-filter-content"></div>
+  </div>
+  <div style="padding:var(--space-5) var(--space-6);border-top:1px solid var(--color-border)">
+    <button class="btn btn-primary btn-full" id="close-filters-apply">Apply Filters</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE CONTENT
+     ============================================================ -->
+<main class="nav-offset" style="min-height:80vh">
+  <div class="container-wide">
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" style="padding:var(--space-5) 0 0" aria-label="Breadcrumb">
+      <a href="index.html" class="breadcrumb-item">Home</a>
+      <span class="breadcrumb-sep">·</span>
+      <span class="breadcrumb-current" aria-current="page">Shop</span>
+    </nav>
+
+    <!-- Page Header -->
+    <div style="padding:var(--space-6) 0 0">
+      <h1 class="display-md" style="margin-bottom:var(--space-2)">All Products</h1>
+      <p class="text-sm text-tertiary">Timeless pieces, thoughtfully made.</p>
+    </div>
+
+    <!-- Category quick-tabs -->
+    <div style="padding:var(--space-5) 0;border-bottom:1px solid var(--color-border);overflow-x:auto;white-space:nowrap">
+      <div class="chips-row" style="flex-wrap:nowrap">
+        <button class="chip active" data-filter="category" data-filter-value="">All</button>
+        <button class="chip" data-filter="category" data-filter-value="dresses">Dresses</button>
+        <button class="chip" data-filter="category" data-filter-value="shirts">Shirts</button>
+        <button class="chip" data-filter="category" data-filter-value="trousers">Trousers</button>
+        <button class="chip" data-filter="category" data-filter-value="outerwear">Outerwear</button>
+        <button class="chip" data-filter="category" data-filter-value="knitwear">Knitwear</button>
+        <button class="chip" data-filter="category" data-filter-value="tees">T-Shirts</button>
+        <button class="chip" data-filter="category" data-filter-value="sets">Co-ords</button>
+        <button class="chip" data-filter="category" data-filter-value="skirts">Skirts</button>
+      </div>
+    </div>
+
+    <div class="shop-layout">
+
+      <!-- Sidebar Filters -->
+      <aside class="filters-sidebar" aria-label="Product filters">
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6)">
+          <span style="font-family:var(--font-display);font-size:var(--text-lg)">Filters</span>
+          <button id="clear-all-filters" class="btn btn-ghost btn-xs" style="color:var(--color-error)">Clear All</button>
+        </div>
+
+        <!-- Gender -->
+        <div class="filter-section">
+          <div class="filter-title">Gender</div>
+          <div class="filter-options">
+            <button class="chip" data-filter="gender" data-filter-value="women">Women</button>
+            <button class="chip" data-filter="gender" data-filter-value="men">Men</button>
+          </div>
+        </div>
+
+        <!-- Size -->
+        <div class="filter-section">
+          <div class="filter-title">Size</div>
+          <div class="filter-options">
+            <button class="chip" data-filter="size" data-filter-value="xs">XS</button>
+            <button class="chip" data-filter="size" data-filter-value="s">S</button>
+            <button class="chip" data-filter="size" data-filter-value="m">M</button>
+            <button class="chip" data-filter="size" data-filter-value="l">L</button>
+            <button class="chip" data-filter="size" data-filter-value="xl">XL</button>
+          </div>
+        </div>
+
+        <!-- Color -->
+        <div class="filter-section">
+          <div class="filter-title">Color</div>
+          <div class="filter-options">
+            <button class="chip" data-filter="color" data-filter-value="black">Black</button>
+            <button class="chip" data-filter="color" data-filter-value="white">White</button>
+            <button class="chip" data-filter="color" data-filter-value="navy">Navy</button>
+            <button class="chip" data-filter="color" data-filter-value="beige">Beige</button>
+          </div>
+        </div>
+
+        <!-- Price -->
+        <div class="filter-section">
+          <div class="filter-title" style="display:flex; justify-content:space-between; align-items:center;">
+            <span>Max Price</span>
+            <span id="price-slider-val" style="font-weight:var(--weight-bold); font-size:var(--text-sm);">₹15000</span>
+          </div>
+          <div class="price-range-wrap" style="padding-top: var(--space-2);">
+            <input type="range" id="price-slider" class="range-slider" min="0" max="25000" step="500" value="15000" style="width: 100%; cursor: pointer;">
+          </div>
+        </div>
+
+        <!-- In Stock -->
+        <div class="filter-section">
+          <label class="checkbox-group" style="cursor:pointer">
+            <input type="checkbox" id="filter-instock">
+            <span class="text-sm">In Stock Only</span>
+          </label>
+        </div>
+
+        <!-- Badge / Offers -->
+        <div class="filter-section">
+          <div class="filter-title">Offers</div>
+          <div class="filter-options">
+            <button class="chip" data-filter="badge" data-filter-value="sale">On Sale</button>
+            <button class="chip" data-filter="badge" data-filter-value="new">New Arrivals</button>
+            <button class="chip" data-filter="badge" data-filter-value="bestseller">Bestsellers</button>
+          </div>
+        </div>
+
+      </aside>
+
+      <!-- Main Grid Area -->
+      <div class="shop-main">
+
+        <!-- Toolbar -->
+        <div class="shop-toolbar">
+          <div class="toolbar-left">
+            <!-- Mobile filter btn (shown on mobile) -->
+            <button id="open-filters" class="btn btn-secondary btn-sm hide-tablet" style="display:flex;align-items:center;gap:var(--space-2)" aria-label="Open filters">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 6h16M7 12h10M10 18h4"/></svg>
+              Filters
+            </button>
+            <span id="product-count" class="product-count">Loading…</span>
+          </div>
+          <div class="toolbar-right">
+            <div class="select-wrapper" style="min-width:160px">
+              <select id="sort-select" class="select input-sm" aria-label="Sort products">
+                <option value="newest">Newest First</option>
+                <option value="popular">Most Popular</option>
+                <option value="rating">Top Rated</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+            <div class="flex gap-1">
+              <button id="view-grid" class="view-toggle-btn active" title="Grid view" aria-label="Grid view">
+                <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1" stroke="currentColor" stroke-width="2"/></svg>
+              </button>
+              <button id="view-list" class="view-toggle-btn" title="List view" aria-label="List view">
+                <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Filter Chips -->
+        <div id="active-filters" class="chips-row" style="margin-bottom:var(--space-4)"></div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="product-grid" aria-live="polite" aria-label="Products">
+          <!-- Rendered by shop.js -->
+          <div id="grid-empty" class="empty-state" style="grid-column:1/-1;display:none">
+            <svg class="empty-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.5" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+            <div class="empty-title">No products found</div>
+            <div class="empty-description">Try adjusting your filters or browse all products.</div>
+            <button class="btn btn-primary btn-sm" id="clear-all-filters">Clear Filters</button>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div id="pagination-wrap" style="margin-top:var(--space-10);display:flex;justify-content:center"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container-wide">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-4);padding-bottom:var(--space-8);border-bottom:1px solid rgba(250,249,246,0.08)">
+      <div class="footer-logo">MAISON</div>
+      <div class="footer-legal">
+        <a href="index.html" class="footer-legal-link">Home</a>
+        <a href="faq.html" class="footer-legal-link">Help</a>
+        <a href="contact.html" class="footer-legal-link">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">© 2024 MAISON. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<button id="back-to-top" style="position:fixed;bottom:var(--space-6);right:var(--space-6);width:44px;height:44px;background:var(--color-ink);color:var(--color-canvas);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:all var(--duration-base);z-index:var(--z-raised)" aria-label="Back to top">
+  <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+<script src="js/main.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>

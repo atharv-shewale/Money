@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MAISON FAQ — Answers to your questions about shipping, returns, sizing, payments, and care.">
+  <title>FAQ & Help — MAISON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: var(--space-12);
+      padding: var(--space-10) 0 var(--space-24);
+      align-items: start;
+    }
+    @media (max-width: 1023px) { .faq-layout { grid-template-columns: 1fr; } }
+
+    .faq-nav {
+      position: sticky;
+      top: calc(var(--nav-height) + var(--space-8));
+    }
+    .faq-nav-link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-base);
+      font-size: var(--text-sm);
+      color: var(--color-ink-secondary);
+      transition: all var(--duration-fast);
+      cursor: pointer;
+    }
+    .faq-nav-link:hover { color: var(--color-ink); background: var(--color-canvas-subtle); }
+    .faq-nav-link.active { color: var(--color-ink); background: var(--color-canvas-subtle); font-weight: var(--weight-medium); }
+
+    .faq-section { margin-bottom: var(--space-12); scroll-margin-top: calc(var(--nav-height) + var(--space-8)); }
+    .faq-section-title {
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      font-weight: var(--weight-light);
+      margin-bottom: var(--space-5);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .search-faq {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3) var(--space-4);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background: var(--color-canvas);
+      margin-bottom: var(--space-8);
+      transition: border-color var(--duration-fast);
+    }
+    .search-faq:focus-within { border-color: var(--color-ink); }
+    .search-faq input { flex: 1; border: none; outline: none; background: transparent; font-size: var(--text-sm); }
+
+    .cart-item { display:flex; gap:var(--space-4); padding:var(--space-4) 0; border-bottom:1px solid var(--color-border); position:relative; }
+    .cart-item-image { width:72px; height:90px; border-radius:var(--radius-sm); overflow:hidden; flex-shrink:0; background:var(--color-canvas-subtle); }
+    .cart-item-image img { width:100%; height:100%; object-fit:cover; }
+    .cart-item-details { flex:1; min-width:0; }
+    .cart-item-name { font-size:var(--text-sm); font-weight:var(--weight-medium); margin-bottom:var(--space-1); }
+    .cart-item-meta { margin-bottom:var(--space-3); }
+    .cart-item-footer { display:flex; align-items:center; justify-content:space-between; }
+    .cart-item-price { font-family:var(--font-mono); font-size:var(--text-sm); font-weight:var(--weight-semibold); }
+    .cart-item-remove { position:absolute; top:var(--space-4); right:0; width:24px; height:24px; display:flex; align-items:center; justify-content:center; color:var(--color-ink-tertiary); border-radius:var(--radius-sm); transition:all var(--duration-fast); }
+    .cart-item-remove:hover { color:var(--color-error); background:var(--color-error-bg); }
+  </style>
+</head>
+<body>
+
+<div id="announcement-bar" class="announcement-bar">
+  <span>✦ Free shipping on orders above ₹2,999 · Use <strong>MAISON10</strong> for 10% off</span>
+  <button id="announcement-close" class="announcement-close" aria-label="Close"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button>
+</div>
+
+<nav id="main-nav" class="nav">
+  <div class="container-wide nav-inner">
+    <button id="nav-mobile-btn" class="nav-mobile-btn nav-action-btn" aria-label="Menu"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a href="index.html" class="nav-logo">MAISON</a>
+    <div class="nav-links">
+      <a href="shop.html" class="nav-link underline-grow">Shop</a>
+      <a href="collections.html" class="nav-link underline-grow">Collections</a>
+      <a href="lookbook.html" class="nav-link underline-grow">Lookbook</a>
+      <a href="brand-story.html" class="nav-link underline-grow">Our Story</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-action-btn" data-open-search aria-label="Search"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg></button>
+      <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></a>
+      <a href="account/login.html" class="nav-action-btn" aria-label="Account"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></a>
+      <button class="nav-action-btn" data-open-cart aria-label="Cart"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg><span class="nav-badge" data-cart-count style="display:none">0</span></button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-nav-overlay" class="mobile-nav-overlay"></div>
+<div id="mobile-nav-drawer" class="mobile-nav-drawer"><div class="mobile-nav-header"><span class="nav-logo" style="font-size:1.4rem">MAISON</span><button id="mobile-nav-close" class="nav-action-btn" aria-label="Close"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button></div><nav class="mobile-nav-links"><a href="shop.html" class="mobile-nav-link">Shop <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a></nav></div>
+<div id="search-overlay" class="search-overlay"><div class="search-panel"><div class="container"><div class="search-input-wrap"><svg width="24" height="24" fill="none" viewBox="0 0 24 24" style="color:var(--color-ink-tertiary);flex-shrink:0"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg><input id="search-input-main" class="search-input-main" type="search" placeholder="Search for pieces…" autocomplete="off"><button id="search-overlay-close" class="btn btn-ghost btn-sm">ESC</button></div><div id="search-results"></div></div></div></div>
+<div id="cart-drawer-overlay" class="drawer-overlay"></div>
+<div id="cart-drawer" class="drawer"><div class="drawer-header"><div><h2 style="font-family:var(--font-display);font-size:var(--text-xl)">Your Cart</h2></div><button id="cart-drawer-close" class="modal-close"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button></div><div id="cart-drawer-body" class="drawer-body" style="padding-top:0"></div><div id="cart-drawer-footer" class="drawer-footer" style="display:none"><div style="display:flex;justify-content:space-between;margin-bottom:var(--space-4)"><span class="text-sm font-medium">Subtotal</span><span id="cart-drawer-total" style="font-family:var(--font-mono);font-weight:600">₹0</span></div><a href="checkout.html" class="btn btn-primary btn-full btn-lg">Checkout</a></div></div>
+
+<!-- HEADER -->
+<div class="nav-offset" style="background:var(--color-canvas-subtle);border-bottom:1px solid var(--color-border);padding:var(--space-12) 0 var(--space-8)">
+  <div class="container">
+    <h1 class="display-md reveal" style="margin-bottom:var(--space-3)">Help & FAQ</h1>
+    <p class="text-secondary reveal delay-100">Everything you need to know about shopping with MAISON.</p>
+  </div>
+</div>
+
+<main>
+  <div class="container-wide">
+    <div class="faq-layout">
+
+      <!-- Sidebar nav -->
+      <aside class="faq-nav" role="navigation" aria-label="FAQ sections">
+        <div class="text-xs font-semibold text-tertiary" style="letter-spacing:var(--tracking-wider);text-transform:uppercase;margin-bottom:var(--space-3);padding-left:var(--space-3)">Topics</div>
+        <div class="faq-nav-link active" onclick="scrollToSection('shipping')">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Shipping & Delivery
+        </div>
+        <div class="faq-nav-link" onclick="scrollToSection('returns')">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+          Returns & Exchanges
+        </div>
+        <div class="faq-nav-link" onclick="scrollToSection('sizing')">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" d="M3 9h18M3 15h18M9 3v18"/></svg>
+          Sizing
+        </div>
+        <div class="faq-nav-link" onclick="scrollToSection('payment')">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" d="M1 10h22"/></svg>
+          Payment
+        </div>
+        <div class="faq-nav-link" onclick="scrollToSection('care')">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Care & Quality
+        </div>
+        <div class="faq-nav-link" onclick="scrollToSection('account')">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+          Account
+        </div>
+        <div style="margin-top:var(--space-8);padding:var(--space-4);background:var(--color-canvas-subtle);border-radius:var(--radius-lg);border:1px solid var(--color-border)">
+          <div class="text-xs font-semibold" style="margin-bottom:var(--space-2)">Still have questions?</div>
+          <div class="text-xs text-tertiary" style="margin-bottom:var(--space-3)">Our team is available Mon–Sat, 10am–6pm IST.</div>
+          <a href="contact.html" class="btn btn-primary btn-sm btn-full">Contact Us</a>
+        </div>
+      </aside>
+
+      <!-- FAQ Content -->
+      <div>
+        <!-- Search -->
+        <div class="search-faq">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
+          <input type="search" id="faq-search" placeholder="Search help articles…" aria-label="Search FAQs">
+        </div>
+
+        <!-- Shipping -->
+        <section id="shipping" class="faq-section">
+          <h2 class="faq-section-title">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" d="M5 12h14M12 5l7 7-7 7"/></svg>
+            Shipping & Delivery
+          </h2>
+          <div class="accordion-list">
+            <div class="accordion-item"><button class="accordion-trigger">How long does standard delivery take? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary" style="line-height:var(--leading-relaxed)">Standard delivery takes 4–6 business days across most major Indian cities. Orders placed before 2pm IST on weekdays are dispatched the same day. During sale periods or peak seasons, delivery may take an additional 1–2 days.</div></div></div>
+            <div class="accordion-item"><button class="accordion-trigger">Is shipping free? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Yes — standard shipping is free on all orders above ₹2,999. For orders below ₹2,999, a flat shipping fee of ₹99 applies. Express shipping (1–2 days) is available for ₹299 regardless of order value.</div></div></div>
+            <div class="accordion-item"><button class="accordion-trigger">Do you ship internationally? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Currently, we ship to India only. We are working on international shipping options — sign up for our newsletter to be notified when this launches.</div></div></div>
+            <div class="accordion-item"><button class="accordion-trigger">How do I track my order? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Once your order ships, you'll receive an email with your tracking number and a link to the courier's tracking page. You can also track your order from your <a href="account/orders.html" style="text-decoration:underline">account orders page</a>.</div></div></div>
+          </div>
+        </section>
+
+        <!-- Returns -->
+        <section id="returns" class="faq-section">
+          <h2 class="faq-section-title">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+            Returns & Exchanges
+          </h2>
+          <div class="accordion-list">
+            <div class="accordion-item"><button class="accordion-trigger">What is your returns policy? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">We offer free returns within 30 days of delivery. Items must be unworn, unwashed, and returned with all original tags attached. Items marked as "Final Sale" cannot be returned.</div></div></div>
+            <div class="accordion-item"><button class="accordion-trigger">How do I start a return? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Go to your <a href="account/orders.html" style="text-decoration:underline">Orders page</a>, select the item you'd like to return, and click "Initiate Return". We'll send a courier to collect the item free of charge within 2–3 days.</div></div></div>
+            <div class="accordion-item"><button class="accordion-trigger">How long does a refund take? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Refunds are processed within 3–5 business days of us receiving your return. The amount will be credited to your original payment method. For UPI and bank transfers, it may take an additional 2–3 business days to appear in your account.</div></div></div>
+            <div class="accordion-item"><button class="accordion-trigger">Can I exchange for a different size or colour? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Yes! Select "Exchange" instead of "Return" when initiating your request. We'll dispatch the replacement as soon as we receive your original item. If the replacement is a different price, we'll adjust accordingly.</div></div></div>
+          </div>
+        </section>
+
+        <!-- Sizing -->
+        <section id="sizing" class="faq-section">
+          <h2 class="faq-section-title">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" d="M3 9h18M3 15h18M9 3v18"/></svg>
+            Sizing
+          </h2>
+          <div class="accordion-list">
+            <div class="accordion-item"><button class="accordion-trigger">How does MAISON sizing run? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">MAISON sizing is true to standard Indian/Asian sizing. If you're between sizes, we recommend sizing up for a more relaxed fit or sizing down for a more fitted look. Each product page has specific fit notes.</div></div></div>
+            <div class="accordion-item"><button class="accordion-trigger">Where can I find the size guide? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Every product page has a "Size Guide" link near the size selector. The guide includes measurements for bust, waist, and hip in centimetres for each size. You can also contact us if you need help choosing a size.</div></div></div>
+            <div class="accordion-item"><button class="accordion-trigger">Do you offer plus sizes? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Yes — our range goes from XS to 3XL for most styles. Some limited-edition pieces may have a narrower range. We are continually expanding our size offering and value your feedback on this.</div></div></div>
+          </div>
+        </section>
+
+        <!-- Payment -->
+        <section id="payment" class="faq-section">
+          <h2 class="faq-section-title">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" d="M1 10h22"/></svg>
+            Payment
+          </h2>
+          <div class="accordion-list">
+            <div class="accordion-item"><button class="accordion-trigger">What payment methods do you accept? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">We accept Visa, Mastercard, all major UPI apps (GPay, Paytm, PhonePe), net banking from 20+ banks, and Cash on Delivery for orders up to ₹20,000. EMI options are available for orders above ₹5,000 via select banks.</div></div></div>
+            <div class="accordion-item"><button class="accordion-trigger">Is it safe to save my payment information? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Yes. We use 256-bit SSL encryption and partner with RazorPay for payment processing — one of India's most trusted payment gateways. We never store your full card details on our servers.</div></div></div>
+            <div class="accordion-item"><button class="accordion-trigger">Can I use multiple payment methods? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Currently, each order supports one payment method. However, you can use a promo code or gift card in combination with any payment method to reduce your total.</div></div></div>
+          </div>
+        </section>
+
+        <!-- Care -->
+        <section id="care" class="faq-section">
+          <h2 class="faq-section-title">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Care & Quality
+          </h2>
+          <div class="accordion-list">
+            <div class="accordion-item"><button class="accordion-trigger">How should I care for my MAISON pieces? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Care instructions are printed on each garment's label and listed on the product page. As a general rule: wash at cool temperatures (30°C or below), avoid tumble drying, and iron inside out. For silk and wool pieces, dry cleaning is recommended.</div></div></div>
+            <div class="accordion-item"><button class="accordion-trigger">Do you offer a lifetime repair service? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Yes! If your MAISON piece develops a fault due to normal wear (loose seams, button replacement, minor tears), send it back to us and we'll repair it free of charge. We believe in clothing that lasts, and we stand behind that commitment.</div></div></div>
+            <div class="accordion-item"><button class="accordion-trigger">Where are your clothes made? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">All MAISON pieces are made in India by our partner workshops in Mumbai and Jaipur. We visit our manufacturing partners every quarter and ensure fair wages, safe working conditions, and no excessive overtime. Read more on our <a href="sustainability.html" style="text-decoration:underline">Sustainability page</a>.</div></div></div>
+          </div>
+        </section>
+
+        <!-- Account -->
+        <section id="account" class="faq-section">
+          <h2 class="faq-section-title">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+            Account
+          </h2>
+          <div class="accordion-list">
+            <div class="accordion-item"><button class="accordion-trigger">Do I need an account to order? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">No — you can check out as a guest. However, creating an account lets you track orders, save wishlists, manage returns, and receive personalised recommendations.</div></div></div>
+            <div class="accordion-item"><button class="accordion-trigger">How do I reset my password? <svg class="accordion-icon" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg></button><div class="accordion-content"><div class="accordion-body text-sm text-secondary">Go to the <a href="account/login.html" style="text-decoration:underline">Sign In page</a> and click "Forgot Password". We'll send a reset link to your registered email address within 2 minutes.</div></div></div>
+          </div>
+        </section>
+
+        <!-- Still need help -->
+        <div style="background:var(--color-canvas-subtle);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-8);text-align:center">
+          <svg width="32" height="32" fill="none" viewBox="0 0 24 24" style="margin:0 auto var(--space-4);color:var(--color-ink-tertiary)"><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          <h3 style="font-family:var(--font-display);font-size:var(--text-xl);font-weight:var(--weight-light);margin-bottom:var(--space-2)">Didn't find your answer?</h3>
+          <p class="text-sm text-secondary" style="margin-bottom:var(--space-6);max-width:36ch;margin-left:auto;margin-right:auto">Our team is ready to help. Reach out via our contact form or email us directly.</p>
+          <div style="display:flex;gap:var(--space-3);justify-content:center;flex-wrap:wrap">
+            <a href="contact.html" class="btn btn-primary btn-sm">Contact Us</a>
+            <a href="mailto:care@maison.in" class="btn btn-secondary btn-sm">care@maison.in</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container-wide">
+    <div class="footer-grid">
+      <div><div class="footer-logo">MAISON</div><p class="footer-tagline">Premium clothing crafted with intention.</p></div>
+      <div><h3 class="footer-col-title">Shop</h3><ul class="footer-links"><li><a href="shop.html" class="footer-link">New Arrivals</a></li><li><a href="collections.html" class="footer-link">Collections</a></li></ul></div>
+      <div><h3 class="footer-col-title">Help</h3><ul class="footer-links"><li><a href="faq.html" class="footer-link">FAQ</a></li><li><a href="contact.html" class="footer-link">Contact Us</a></li></ul></div>
+      <div><h3 class="footer-col-title">Brand</h3><ul class="footer-links"><li><a href="brand-story.html" class="footer-link">Our Story</a></li><li><a href="sustainability.html" class="footer-link">Sustainability</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copyright">© 2024 MAISON. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+<script src="js/main.js"></script>
+<script>
+// Sidebar scroll spy
+function scrollToSection(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+// Highlight active section on scroll
+const sections = document.querySelectorAll('.faq-section');
+const navLinks = document.querySelectorAll('.faq-nav-link');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const activeLink = document.querySelector(`[onclick*="${entry.target.id}"]`);
+      activeLink?.classList.add('active');
+    }
+  });
+}, { threshold: 0.3, rootMargin: '-80px 0px -60% 0px' });
+
+sections.forEach(s => observer.observe(s));
+
+// FAQ search
+document.getElementById('faq-search')?.addEventListener('input', e => {
+  const q = e.target.value.toLowerCase().trim();
+  document.querySelectorAll('.accordion-item').forEach(item => {
+    const text = item.textContent.toLowerCase();
+    item.style.display = (!q || text.includes(q)) ? '' : 'none';
+  });
+});
+</script>
+</body>
+</html>

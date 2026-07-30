@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Reviews — MAISON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <style>
+    body {
+      background: var(--color-canvas-subtle);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      min-height: 100vh;
+    }
+    
+    .admin-sidebar {
+      width: 260px;
+      background: var(--color-white);
+      border-right: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 10;
+    }
+    
+    .admin-logo {
+      padding: var(--space-6);
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      border-bottom: 1px solid var(--color-border);
+      text-decoration: none;
+      color: var(--color-ink);
+    }
+    
+    .admin-nav {
+      flex: 1;
+      padding: var(--space-4) 0;
+      overflow-y: auto;
+    }
+    
+    .admin-nav-item {
+      display: block;
+      padding: var(--space-3) var(--space-6);
+      color: var(--color-ink-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all var(--duration-fast);
+      border-left: 3px solid transparent;
+    }
+    
+    .admin-nav-item:hover {
+      background: var(--color-canvas-subtle);
+      color: var(--color-ink);
+    }
+    
+    .admin-nav-item.active {
+      background: var(--color-canvas-muted);
+      color: var(--color-ink);
+      border-left-color: var(--color-ink);
+    }
+    
+    .admin-main {
+      flex: 1;
+      margin-left: 260px;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .admin-header {
+      background: var(--color-white);
+      border-bottom: 1px solid var(--color-border);
+      padding: var(--space-4) var(--space-8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    
+    .admin-content {
+      padding: var(--space-8);
+      flex: 1;
+    }
+    
+    @media (max-width: 767px) {
+      .admin-sidebar { display: none; }
+      .admin-main { margin-left: 0; }
+    }
+    
+    .admin-table-wrapper {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .admin-table th, .admin-table td {
+      padding: var(--space-4) var(--space-5);
+      text-align: left;
+      border-bottom: 1px solid var(--color-border);
+      font-size: var(--text-sm);
+    }
+    
+    .admin-table th {
+      color: var(--color-ink-secondary);
+      font-weight: 500;
+      background: var(--color-canvas-subtle);
+    }
+    
+    .admin-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .admin-table tbody tr:hover {
+      background: var(--color-canvas-subtle);
+    }
+    
+    .review-stars {
+      color: #E2B254;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<aside class="admin-sidebar">
+  <a href="index.html" class="admin-logo">MAISON<br><span style="font-size:12px;font-family:var(--font-sans);color:var(--color-ink-tertiary)">ADMIN PORTAL</span></a>
+  <nav class="admin-nav">
+    <a href="admin-dashboard.html" class="admin-nav-item">Dashboard</a>
+    <a href="admin-orders.html" class="admin-nav-item">Orders</a>
+    <a href="admin-products.html" class="admin-nav-item">Products</a>
+    <a href="admin-customers.html" class="admin-nav-item">Customers</a>
+    <a href="admin-returns.html" class="admin-nav-item">Returns</a>
+    <a href="admin-reviews.html" class="admin-nav-item active">Reviews</a>
+  </nav>
+  <div style="padding: var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--text-xs); color: var(--color-ink-tertiary);">
+    Logged in as Admin
+  </div>
+</aside>
+
+<main class="admin-main">
+  <header class="admin-header">
+    <div style="font-size: var(--text-lg); font-weight: 600;">Reviews</div>
+    <div style="display: flex; align-items: center; gap: var(--space-4);">
+      <a href="index.html" class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: var(--text-xs);">View Store</a>
+      <div style="width: 32px; height: 32px; background: var(--color-ink); border-radius: 50%; color: var(--color-white); display: flex; align-items: center; justify-content: center; font-size: 12px;">A</div>
+    </div>
+  </header>
+  
+  <div class="admin-content fade-up">
+    <div class="admin-table-wrapper">
+      <div class="table-toolbar">
+        <div class="table-toolbar-left">
+          <input type="text" class="table-search-input" placeholder="Search reviews...">
+          <select class="input" style="padding: var(--space-2); width: auto;">
+            <option>All Ratings</option>
+            <option>5 Stars</option>
+            <option>4 Stars</option>
+            <option>3 Stars & Below</option>
+          </select>
+        </div>
+      </div>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th style="width: 40px;"><input type="checkbox"></th>
+            <th>Product</th>
+            <th>Customer</th>
+            <th>Rating</th>
+            <th>Review</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="checkbox"></td>
+            <td style="font-weight: 500;">The Tailored Wool Coat</td>
+            <td>Amanda R.</td>
+            <td><div class="review-stars">★★★★★</div></td>
+            <td><div style="max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Absolutely stunning coat. The quality is unmatched and it fits perfectly.</div></td>
+            <td><span class="badge" style="background:var(--color-success);color:white">Published</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox"></td>
+            <td style="font-weight: 500;">Silk Blend Camisole</td>
+            <td>Jessica T.</td>
+            <td><div class="review-stars">★★★★☆</div></td>
+            <td><div style="max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Beautiful material, but runs slightly small. I recommend sizing up.</div></td>
+            <td><span class="badge" style="background:var(--color-success);color:white">Published</span></td>
+          </tr>
+          <tr>
+            <td><input type="checkbox"></td>
+            <td style="font-weight: 500;">Cashmere Turtleneck</td>
+            <td>Anonymous</td>
+            <td><div class="review-stars" style="color:var(--color-ink-tertiary)">★★★☆☆</div></td>
+            <td><div style="max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">The color is a bit different from the picture. Otherwise very soft.</div></td>
+            <td><span class="badge" style="background:var(--color-warning)">Pending</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

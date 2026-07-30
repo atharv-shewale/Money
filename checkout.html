@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Secure checkout — MAISON">
+  <title>Checkout — MAISON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: var(--space-12);
+      padding: var(--space-8) 0 var(--space-24);
+      align-items: start;
+    }
+    @media (max-width: 1023px) {
+      .checkout-layout {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+      }
+      .checkout-summary-col { order: -1; }
+    }
+
+    /* Progress steps */
+    .checkout-progress {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: var(--space-8);
+    }
+    .progress-step {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex: 1;
+      position: relative;
+    }
+    .progress-step:not(:last-child)::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--color-border);
+      margin: 0 var(--space-2);
+    }
+    .progress-step-dot {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 2px solid var(--color-border);
+      background: var(--color-canvas);
+      display: flex; align-items: center; justify-content: center;
+      font-size: var(--text-xs); font-weight: var(--weight-semibold);
+      color: var(--color-ink-disabled);
+      transition: all var(--duration-base);
+      flex-shrink: 0;
+    }
+    .progress-step.is-active .progress-step-dot {
+      background: var(--color-ink);
+      border-color: var(--color-ink);
+      color: var(--color-canvas);
+    }
+    .progress-step.is-complete .progress-step-dot {
+      background: var(--color-success);
+      border-color: var(--color-success);
+      color: var(--color-white);
+    }
+    .progress-step.is-complete::after { background: var(--color-success); }
+    .progress-step-label {
+      font-size: var(--text-xs);
+      font-weight: var(--weight-medium);
+      color: var(--color-ink-disabled);
+      white-space: nowrap;
+    }
+    .progress-step.is-active .progress-step-label { color: var(--color-ink); }
+    .progress-step.is-complete .progress-step-label { color: var(--color-success); }
+
+    @media (max-width: 600px) {
+      .progress-step-label { display: none; }
+    }
+
+    /* Step panels */
+    .checkout-step-panel { display: none; }
+    .checkout-step-panel.active { display: block; }
+
+    /* Form grids */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+    }
+    @media (max-width: 600px) { .form-grid-2 { grid-template-columns: 1fr; } }
+    .form-full { grid-column: 1 / -1; }
+
+    /* Payment method tabs */
+    .payment-methods {
+      display: flex;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-5);
+    }
+    .payment-method-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-4);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-base);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+      cursor: pointer;
+      transition: all var(--duration-fast);
+      background: var(--color-white);
+    }
+    .payment-method-btn:hover { border-color: var(--color-ink); }
+    .payment-method-btn.active {
+      border-color: var(--color-ink);
+      background: var(--color-canvas-subtle);
+    }
+
+    /* Summary sidebar */
+    .checkout-summary {
+      background: var(--color-canvas-subtle);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      position: sticky;
+      top: calc(var(--nav-height) + var(--space-4));
+      max-height: calc(100vh - var(--nav-height) - var(--space-12));
+      overflow-y: auto;
+    }
+
+    .checkout-summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-2) 0;
+      font-size: var(--text-sm);
+    }
+    .checkout-summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-4) 0 0;
+      margin-top: var(--space-3);
+      border-top: 1px solid var(--color-border);
+      font-size: var(--text-md);
+      font-weight: var(--weight-semibold);
+    }
+
+    /* Section title */
+    .checkout-section-title {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: var(--weight-regular);
+      margin-bottom: var(--space-6);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    /* Filled info rows (review before payment) */
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .info-row-label { font-size: var(--text-xs); font-weight: var(--weight-semibold); letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-ink-tertiary); }
+    .info-row-value { font-size: var(--text-sm); color: var(--color-ink-secondary); }
+
+    /* Card input styling */
+    .card-input-row { display: flex; gap: var(--space-3); }
+    .card-input-row .form-group { flex: 1; }
+
+    /* Shared cart item -->  */
+    .cart-item { display:flex; gap:var(--space-4); padding:var(--space-4) 0; border-bottom:1px solid var(--color-border); position:relative; }
+    .cart-item-image { width:72px; height:90px; border-radius:var(--radius-sm); overflow:hidden; flex-shrink:0; background:var(--color-canvas-subtle); }
+    .cart-item-image img { width:100%; height:100%; object-fit:cover; }
+    .cart-item-details { flex:1; min-width:0; }
+    .cart-item-name { font-size:var(--text-sm); font-weight:var(--weight-medium); margin-bottom:var(--space-1); }
+    .cart-item-meta { margin-bottom:var(--space-3); }
+    .cart-item-footer { display:flex; align-items:center; justify-content:space-between; gap:var(--space-3); }
+    .cart-item-price { font-family:var(--font-mono); font-size:var(--text-sm); font-weight:var(--weight-semibold); }
+    .cart-item-remove { position:absolute; top:var(--space-4); right:0; width:24px; height:24px; display:flex; align-items:center; justify-content:center; color:var(--color-ink-tertiary); border-radius:var(--radius-sm); transition:all var(--duration-fast); }
+  </style>
+</head>
+<body>
+
+<!-- Minimal checkout nav -->
+<nav id="main-nav" class="nav" style="border-bottom:1px solid var(--color-border)">
+  <div class="container-wide nav-inner" style="justify-content:space-between">
+    <a href="index.html" class="nav-logo">MAISON</a>
+    <div class="flex items-center gap-3" style="color:var(--color-ink-tertiary);font-size:var(--text-xs)">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Secure Checkout
+    </div>
+    <a href="cart.html" class="nav-action-btn" aria-label="Back to cart" style="font-size:var(--text-xs);display:flex;align-items:center;gap:var(--space-1);color:var(--color-ink-tertiary)">
+      <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15 18l-6-6 6-6"/></svg>
+      Back to Cart
+    </a>
+  </div>
+</nav>
+
+<!-- Search + Cart overlays (hidden on checkout but initialized) -->
+<div id="search-overlay" class="search-overlay"><div class="search-panel"><div class="container"><div class="search-input-wrap"><svg width="24" height="24" fill="none" viewBox="0 0 24 24" style="color:var(--color-ink-tertiary);flex-shrink:0"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg><input id="search-input-main" class="search-input-main" type="search" placeholder="Search…" autocomplete="off"><button id="search-overlay-close" class="btn btn-ghost btn-sm">ESC</button></div><div id="search-results"></div></div></div></div>
+<div id="cart-drawer-overlay" class="drawer-overlay"></div>
+<div id="cart-drawer" class="drawer"><div class="drawer-header"><div><h2 style="font-family:var(--font-display);font-size:var(--text-xl)">Your Cart</h2></div><button id="cart-drawer-close" class="modal-close"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button></div><div id="cart-drawer-body" class="drawer-body" style="padding-top:0"></div><div id="cart-drawer-footer" class="drawer-footer" style="display:none"><div style="display:flex;justify-content:space-between;margin-bottom:var(--space-4)"><span class="text-sm font-medium">Subtotal</span><span id="cart-drawer-total" style="font-family:var(--font-mono);font-weight:600">₹0</span></div><a href="checkout.html" class="btn btn-primary btn-full btn-lg">Checkout</a></div></div>
+
+<!-- ============================================================
+     MAIN
+     ============================================================ -->
+<main id="checkout-main" class="nav-offset" style="min-height:80vh">
+  <div class="container-wide">
+    <div class="checkout-layout">
+
+      <!-- LEFT: Checkout Steps -->
+      <div>
+        <!-- Step progress indicator -->
+        <div class="checkout-progress" role="list" aria-label="Checkout steps">
+          <div class="progress-step" data-step="1" role="listitem">
+            <div class="progress-step-dot">1</div>
+            <span class="progress-step-label">Contact</span>
+          </div>
+          <div style="flex:1;height:1px;background:var(--color-border);margin:0 var(--space-2)"></div>
+          <div class="progress-step" data-step="2" role="listitem">
+            <div class="progress-step-dot">2</div>
+            <span class="progress-step-label">Shipping</span>
+          </div>
+          <div style="flex:1;height:1px;background:var(--color-border);margin:0 var(--space-2)"></div>
+          <div class="progress-step" data-step="3" role="listitem">
+            <div class="progress-step-dot">3</div>
+            <span class="progress-step-label">Payment</span>
+          </div>
+        </div>
+
+        <h1 id="checkout-step-title" class="display-sm" style="margin-bottom:var(--space-6)">Contact</h1>
+
+        <!-- ================== STEP 1: CONTACT ================== -->
+        <div class="checkout-step-panel active" data-step="1">
+          <div class="card card-padded card-shadow" style="margin-bottom:var(--space-5)">
+            <div class="checkout-section-title">Contact Information</div>
+            <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+              <div class="form-group">
+                <label class="form-label" for="contact-email">Email Address <span class="required">*</span></label>
+                <input class="input" id="contact-email" type="email" placeholder="you@example.com" autocomplete="email" required>
+                <div class="form-error" style="display:none"><svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="contact-phone">Phone Number <span class="required">*</span></label>
+                <div class="input-group">
+                  <span class="input-icon" style="font-size:var(--text-xs);font-weight:500">+91</span>
+                  <input class="input" id="contact-phone" type="tel" placeholder="10-digit mobile number" autocomplete="tel" required style="padding-left:3rem">
+                </div>
+                <div class="form-error" style="display:none"></div>
+              </div>
+              <label class="checkbox-group">
+                <input type="checkbox" checked>
+                <span class="text-xs text-secondary">Keep me updated with order status and offers</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Guest / Account -->
+          <div style="margin-bottom:var(--space-5)">
+            <div class="divider-text" style="margin-bottom:var(--space-4)">or</div>
+            <a href="account/login.html" class="btn btn-secondary btn-full">Sign in to your account</a>
+          </div>
+
+          <button id="btn-to-shipping" class="btn btn-primary btn-full btn-lg">
+            Continue to Shipping
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- ================== STEP 2: SHIPPING ================== -->
+        <div class="checkout-step-panel" data-step="2">
+
+          <!-- Filled contact row -->
+          <div class="card card-padded card-shadow" style="margin-bottom:var(--space-5)">
+            <div class="info-row">
+              <span class="info-row-label">Contact</span>
+              <span class="info-row-value" id="summary-email">—</span>
+              <button class="btn btn-ghost btn-xs" onclick="goToStep(1)" style="color:var(--color-ink-tertiary)">Edit</button>
+            </div>
+          </div>
+
+          <!-- Shipping form -->
+          <div class="card card-padded card-shadow" style="margin-bottom:var(--space-5)">
+            <div class="checkout-section-title">Shipping Address</div>
+            <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+              <div class="form-group">
+                <label class="form-label" for="ship-name">Full Name <span class="required">*</span></label>
+                <input class="input" id="ship-name" type="text" placeholder="First and last name" autocomplete="name" required>
+                <div class="form-error" style="display:none"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ship-address">Address <span class="required">*</span></label>
+                <input class="input" id="ship-address" type="text" placeholder="House no., street, area" autocomplete="street-address" required>
+                <div class="form-error" style="display:none"></div>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="ship-pincode">Pincode <span class="required">*</span></label>
+                  <input class="input" id="ship-pincode" type="text" placeholder="6-digit pincode" autocomplete="postal-code" maxlength="6" required>
+                  <div class="form-error" style="display:none"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="ship-city">City <span class="required">*</span></label>
+                  <input class="input" id="ship-city" type="text" placeholder="City" autocomplete="address-level2" required>
+                  <div class="form-error" style="display:none"></div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="ship-state">State <span class="required">*</span></label>
+                <div class="select-wrapper">
+                  <select class="select input" id="ship-state" autocomplete="address-level1" required>
+                    <option value="">Select State</option>
+                    <option>Andhra Pradesh</option><option>Assam</option><option>Bihar</option>
+                    <option>Delhi</option><option>Gujarat</option><option>Haryana</option>
+                    <option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option>
+                    <option>Maharashtra</option><option>Punjab</option><option>Rajasthan</option>
+                    <option>Tamil Nadu</option><option>Telangana</option><option>Uttar Pradesh</option>
+                    <option>West Bengal</option>
+                  </select>
+                </div>
+                <div class="form-error" style="display:none"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Delivery method -->
+          <div class="card card-padded card-shadow" style="margin-bottom:var(--space-5)">
+            <div class="checkout-section-title">Delivery Method</div>
+            <div style="display:flex;flex-direction:column;gap:var(--space-3)">
+              <label style="display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--color-ink);border-radius:var(--radius-base);padding:var(--space-4);cursor:pointer;background:var(--color-canvas-subtle)">
+                <div style="display:flex;align-items:center;gap:var(--space-3)">
+                  <input type="radio" name="delivery" value="standard" checked style="accent-color:var(--color-ink)">
+                  <div>
+                    <div class="text-sm font-medium">Standard Delivery</div>
+                    <div class="text-xs text-tertiary">4–6 business days</div>
+                  </div>
+                </div>
+                <span class="text-sm font-medium" style="font-family:var(--font-mono)">FREE</span>
+              </label>
+              <label style="display:flex;align-items:center;justify-content:space-between;border:1.5px solid var(--color-border);border-radius:var(--radius-base);padding:var(--space-4);cursor:pointer">
+                <div style="display:flex;align-items:center;gap:var(--space-3)">
+                  <input type="radio" name="delivery" value="express" style="accent-color:var(--color-ink)">
+                  <div>
+                    <div class="text-sm font-medium">Express Delivery</div>
+                    <div class="text-xs text-tertiary">1–2 business days</div>
+                  </div>
+                </div>
+                <span class="text-sm font-medium" style="font-family:var(--font-mono)">₹299</span>
+              </label>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:var(--space-3)">
+            <button id="btn-back-to-contact" class="btn btn-secondary" style="width:120px">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              Back
+            </button>
+            <button id="btn-to-payment" class="btn btn-primary btn-lg" style="flex:1">
+              Continue to Payment
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ================== STEP 3: PAYMENT ================== -->
+        <div class="checkout-step-panel" data-step="3">
+
+          <!-- Filled rows -->
+          <div class="card card-padded card-shadow" style="margin-bottom:var(--space-5)">
+            <div class="info-row">
+              <span class="info-row-label">Contact</span>
+              <span class="info-row-value" id="summary-email-2">—</span>
+              <button class="btn btn-ghost btn-xs" onclick="goToStep(1)" style="color:var(--color-ink-tertiary)">Edit</button>
+            </div>
+            <div class="info-row" style="border-bottom:none">
+              <span class="info-row-label">Ship to</span>
+              <span class="info-row-value" id="summary-address" style="max-width:240px;text-align:right">—</span>
+              <button class="btn btn-ghost btn-xs" onclick="goToStep(2)" style="color:var(--color-ink-tertiary)">Edit</button>
+            </div>
+          </div>
+
+          <!-- Payment methods -->
+          <div class="card card-padded card-shadow" style="margin-bottom:var(--space-5)">
+            <div class="checkout-section-title">Payment Method</div>
+            <div class="payment-methods">
+              <button class="payment-method-btn active" data-panel="pay-card">
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" d="M1 10h22"/></svg>
+                Card
+              </button>
+              <button class="payment-method-btn" data-panel="pay-upi">
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+                UPI
+              </button>
+              <button class="payment-method-btn" data-panel="pay-netbanking">
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 21v-2a4 4 0 014-4h10a4 4 0 014 4v2M12 3L3 9h18L12 3z"/></svg>
+                Net Banking
+              </button>
+              <button class="payment-method-btn" data-panel="pay-cod">
+                <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zM9 12l2 2 4-4"/></svg>
+                Cash on Delivery
+              </button>
+            </div>
+
+            <!-- Card panel -->
+            <div id="pay-card">
+              <div style="display:flex;flex-direction:column;gap:var(--space-4)">
+                <div class="form-group">
+                  <label class="form-label">Card Number</label>
+                  <input class="input" type="text" placeholder="1234 5678 9012 3456" maxlength="19" autocomplete="cc-number">
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label">Expiry Date</label>
+                    <input class="input" type="text" placeholder="MM / YY" maxlength="7" autocomplete="cc-exp">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">CVV</label>
+                    <input class="input" type="password" placeholder="•••" maxlength="4" autocomplete="cc-csc">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Name on Card</label>
+                  <input class="input" type="text" placeholder="As printed on card" autocomplete="cc-name">
+                </div>
+              </div>
+            </div>
+
+            <!-- UPI panel -->
+            <div id="pay-upi" style="display:none">
+              <div class="form-group">
+                <label class="form-label">UPI ID</label>
+                <input class="input" type="text" placeholder="yourname@upi">
+                <div class="form-hint">Enter your UPI ID (e.g. name@paytm, name@gpay)</div>
+              </div>
+            </div>
+
+            <!-- Net banking panel -->
+            <div id="pay-netbanking" style="display:none">
+              <div class="form-group">
+                <label class="form-label">Select Bank</label>
+                <div class="select-wrapper">
+                  <select class="select input">
+                    <option value="">Choose your bank</option>
+                    <option>State Bank of India</option>
+                    <option>HDFC Bank</option>
+                    <option>ICICI Bank</option>
+                    <option>Axis Bank</option>
+                    <option>Kotak Mahindra Bank</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- COD panel -->
+            <div id="pay-cod" style="display:none">
+              <div style="background:var(--color-warning-bg);border:1px solid var(--color-warning);border-radius:var(--radius-md);padding:var(--space-4);display:flex;gap:var(--space-3)">
+                <svg width="18" height="18" fill="none" viewBox="0 0 24 24" style="color:var(--color-warning);flex-shrink:0;margin-top:1px"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 9v3m0 3h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+                <div class="text-sm text-secondary">Cash on delivery is available for orders up to ₹20,000. An additional fee of ₹50 applies. Payment must be in exact change.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Order note -->
+          <div class="card card-padded card-shadow" style="margin-bottom:var(--space-5)">
+            <div class="form-group">
+              <label class="form-label" for="order-note">Order Note (Optional)</label>
+              <textarea class="input textarea" id="order-note" placeholder="Any specific delivery instructions…" rows="3"></textarea>
+            </div>
+          </div>
+
+          <!-- Security notice -->
+          <div style="display:flex;align-items:center;gap:var(--space-2);margin-bottom:var(--space-5);font-size:var(--text-xs);color:var(--color-ink-tertiary)">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Your payment information is encrypted and secure. We never store card details.
+          </div>
+
+          <div style="display:flex;gap:var(--space-3)">
+            <button id="btn-back-to-shipping" class="btn btn-secondary" style="width:120px">
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              Back
+            </button>
+            <button id="place-order-btn" class="btn btn-primary btn-lg" style="flex:1">
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Place Order
+            </button>
+          </div>
+
+          <p class="text-xs text-tertiary" style="margin-top:var(--space-4);text-align:center">
+            By placing your order, you agree to MAISON's <a href="#" style="text-decoration:underline">Terms of Service</a> and <a href="#" style="text-decoration:underline">Privacy Policy</a>.
+          </p>
+        </div>
+
+      </div><!-- end left -->
+
+      <!-- RIGHT: Order Summary -->
+      <div class="checkout-summary-col">
+        <div class="checkout-summary">
+          <h2 style="font-family:var(--font-display);font-size:var(--text-xl);font-weight:400;margin-bottom:var(--space-5)">Order Summary</h2>
+
+          <!-- Items -->
+          <div id="checkout-items-list" style="margin-bottom:var(--space-4)">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- Promo -->
+          <form id="promo-form" style="display:flex;gap:var(--space-2);margin-bottom:var(--space-4)">
+            <input type="text" id="promo-input" class="input input-sm" placeholder="Promo code" style="flex:1" aria-label="Promo code">
+            <button type="submit" class="btn btn-secondary btn-sm">Apply</button>
+          </form>
+
+          <div class="checkout-summary-row"><span class="text-tertiary">Subtotal</span><span id="checkout-subtotal" style="font-family:var(--font-mono)">₹0</span></div>
+          <div class="checkout-summary-row promo-line hidden" style="display:none" id="promo-line"><span class="text-success">Discount</span><span id="promo-discount" style="font-family:var(--font-mono);color:var(--color-success)"></span></div>
+          <div class="checkout-summary-row"><span class="text-tertiary">Delivery</span><span id="checkout-shipping">FREE</span></div>
+          <div class="checkout-summary-row"><span class="text-tertiary">GST (incl.)</span><span id="checkout-tax" style="font-family:var(--font-mono)">₹0</span></div>
+          <div class="checkout-summary-total">
+            <span>Total</span>
+            <span id="checkout-total" style="font-family:var(--font-mono)">₹0</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end checkout-layout -->
+  </div>
+</main>
+
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+<script src="js/main.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>

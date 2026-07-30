@@ -1,0 +1,613 @@
+/* ============================================================
+   MAISON — Animations & Motion System
+   ============================================================ */
+
+/* ============================================================
+   1. KEYFRAME DEFINITIONS
+   ============================================================ */
+
+/* Entrance animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeLeft {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeRight {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.85) translateY(12px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Exits */
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes fadeOutDown {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(16px); }
+}
+
+/* Looping */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+@keyframes shimmer {
+  from { background-position: -400px 0; }
+  to   { background-position: 400px 0; }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes heartBeat {
+  0%   { transform: scale(1); }
+  25%  { transform: scale(1.4); }
+  50%  { transform: scale(1); }
+  75%  { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+@keyframes bounceIn {
+  0%   { transform: scale(0.3); opacity: 0; }
+  50%  { transform: scale(1.05); }
+  70%  { transform: scale(0.95); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes slideOutRight {
+  from { transform: translateX(0); }
+  to   { transform: translateX(100%); }
+}
+
+@keyframes geomReveal {
+  0% { clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 1; }
+}
+
+@keyframes geomRevealAlt {
+  0% { clip-path: polygon(0 50%, 100% 50%, 100% 50%, 0 50%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes slideInBottom {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes slideOutBottom {
+  from { transform: translateY(0); }
+  to   { transform: translateY(100%); }
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes confettiFall {
+  0%   { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes progressFill {
+  from { width: 0; }
+  to   { width: var(--target-width, 100%); }
+}
+
+@keyframes drawLine {
+  from { stroke-dashoffset: 1000; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* ============================================================
+   2. ANIMATION UTILITY CLASSES
+   ============================================================ */
+
+/* Base animation properties */
+.animate {
+  animation-fill-mode: both;
+  animation-timing-function: var(--ease-out);
+}
+
+.anim-fade-in      { animation: fadeIn      var(--duration-base) var(--ease-out) both; }
+.anim-fade-up      { animation: fadeUp      var(--duration-slow) var(--ease-out) both; }
+.anim-fade-down    { animation: fadeDown    var(--duration-base) var(--ease-out) both; }
+.anim-fade-left    { animation: fadeLeft    var(--duration-slow) var(--ease-out) both; }
+.anim-fade-right   { animation: fadeRight   var(--duration-slow) var(--ease-out) both; }
+.anim-scale-in     { animation: scaleIn     var(--duration-base) var(--ease-spring) both; }
+.anim-scale-up     { animation: scaleUp     var(--duration-slow) var(--ease-spring) both; }
+.anim-bounce-in    { animation: bounceIn    var(--duration-slower) var(--ease-out) both; }
+
+.anim-geom-reveal  { animation: geomReveal  var(--duration-slow) var(--ease-out) both; }
+.anim-geom-reveal-alt { animation: geomRevealAlt var(--duration-slow) var(--ease-out) both; }
+
+@keyframes slowZoomHero {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+.continuous-zoom {
+  animation: geomReveal var(--duration-slow) var(--ease-out) both, slowZoomHero 30s 1.2s linear forwards !important;
+}
+
+/* Delays */
+.delay-0   { animation-delay: 0ms; }
+.delay-50  { animation-delay: 50ms; }
+.delay-100 { animation-delay: 100ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-800 { animation-delay: 800ms; }
+
+/* ============================================================
+   3. SCROLL REVEAL (via IntersectionObserver in JS)
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity var(--duration-slower) var(--ease-out),
+    transform var(--duration-slower) var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-32px);
+  transition:
+    opacity var(--duration-slower) var(--ease-out),
+    transform var(--duration-slower) var(--ease-out);
+}
+
+.reveal-left.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(32px);
+  transition:
+    opacity var(--duration-slower) var(--ease-out),
+    transform var(--duration-slower) var(--ease-out);
+}
+
+.reveal-right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity var(--duration-slower) var(--ease-out),
+    transform var(--duration-slower) var(--ease-out);
+}
+
+.reveal-scale.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Staggered children */
+.stagger-children > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.stagger-children.is-visible > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0ms; }
+.stagger-children.is-visible > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 80ms; }
+.stagger-children.is-visible > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 160ms; }
+.stagger-children.is-visible > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 240ms; }
+.stagger-children.is-visible > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 320ms; }
+.stagger-children.is-visible > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 400ms; }
+.stagger-children.is-visible > *:nth-child(7) { opacity: 1; transform: none; transition-delay: 480ms; }
+.stagger-children.is-visible > *:nth-child(8) { opacity: 1; transform: none; transition-delay: 560ms; }
+
+/* ============================================================
+   4. SKELETON LOADERS
+   ============================================================ */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-canvas-muted) 25%,
+    var(--color-canvas-subtle) 50%,
+    var(--color-canvas-muted) 75%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: var(--radius-base);
+}
+
+.skeleton-text {
+  height: 1em;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-2);
+}
+
+.skeleton-text-sm  { height: 0.8em; }
+.skeleton-text-lg  { height: 1.5em; }
+.skeleton-image    { aspect-ratio: 3/4; }
+.skeleton-circle   { border-radius: 50%; }
+
+/* ============================================================
+   5. LOADERS & SPINNERS
+   ============================================================ */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-ink);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.spinner-sm { width: 14px; height: 14px; border-width: 1.5px; }
+.spinner-lg { width: 28px; height: 28px; border-width: 3px; }
+.spinner-accent { border-color: var(--color-accent-light); border-top-color: var(--color-accent-dark); }
+.spinner-white  { border-color: rgba(255,255,255,0.3); border-top-color: var(--color-white); }
+
+/* Dot pulse */
+.dot-loader {
+  display: flex;
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.dot-loader span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-ink-tertiary);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.dot-loader span:nth-child(2) { animation-delay: 0.2s; }
+.dot-loader span:nth-child(3) { animation-delay: 0.4s; }
+
+/* ============================================================
+   6. PAGE TRANSITIONS
+   ============================================================ */
+.page-enter {
+  animation: fadeUp var(--duration-slow) var(--ease-out) both;
+}
+
+/* ============================================================
+   7. MARQUEE / TICKER
+   ============================================================ */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ============================================================
+   8. HOVER / MICRO-INTERACTIONS
+   ============================================================ */
+
+/* Lift on hover */
+.hover-lift {
+  transition: transform var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Image zoom container */
+.img-zoom {
+  overflow: hidden;
+}
+
+.img-zoom img {
+  transition: transform var(--duration-slower) var(--ease-out);
+}
+
+.img-zoom:hover img {
+  transform: scale(1.05);
+}
+
+/* Underline grow */
+.underline-grow {
+  position: relative;
+  display: inline-block;
+}
+
+.underline-grow::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width var(--duration-base) var(--ease-out);
+}
+
+.underline-grow:hover::after,
+.underline-grow.active::after {
+  width: 100%;
+}
+
+/* Heart beat wishlist */
+.wishlist-btn.is-active svg {
+  animation: heartBeat 0.5s var(--ease-spring) both;
+}
+
+/* Add to cart success */
+@keyframes cartSuccess {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(0.9); }
+  60%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.btn-add-cart.is-success {
+  animation: cartSuccess 0.4s var(--ease-spring) both;
+}
+
+/* ============================================================
+   9. PROGRESS BAR
+   ============================================================ */
+.progress-bar {
+  width: 100%;
+  height: 3px;
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--color-ink);
+  border-radius: var(--radius-full);
+  transition: width var(--duration-slower) var(--ease-out);
+}
+
+/* Loading bar (top of page) */
+.page-loading-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: var(--color-accent);
+  z-index: var(--z-top);
+  animation: progressFill 2s var(--ease-out) forwards;
+  --target-width: 85%;
+}
+
+/* ============================================================
+   10. CONFETTI (Order Success)
+   ============================================================ */
+.confetti-piece {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  animation: confettiFall 3s ease-in forwards;
+  pointer-events: none;
+  z-index: var(--z-toast);
+}
+
+/* ============================================================
+   11. FLOAT ANIMATION (Empty States, Hero elements)
+   ============================================================ */
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ============================================================
+   12. TRANSITIONS FOR COMMON ELEMENTS
+   ============================================================ */
+a, button, .btn, .card, input, select, textarea {
+  transition-property: color, background-color, border-color, opacity, transform, box-shadow;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-out);
+}
+
+/* Longer transition for images */
+img {
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+/* ============================================================
+   13. TOOLTIP FADE
+   ============================================================ */
+.tooltip-content {
+  animation: fadeUp var(--duration-fast) var(--ease-out) both;
+}
+
+/* ============================================================
+   14. MODAL / OVERLAY TRANSITIONS
+   ============================================================ */
+.overlay {
+  animation: overlayIn var(--duration-base) var(--ease-out) both;
+}
+
+.modal-content {
+  animation: scaleUp var(--duration-slow) var(--ease-spring) both;
+}
+
+.drawer-right {
+  animation: slideInRight var(--duration-slow) var(--ease-out) both;
+}
+
+.drawer-left {
+  animation: slideInLeft var(--duration-slow) var(--ease-out) both;
+}
+
+.drawer-bottom {
+  animation: slideInBottom var(--duration-slow) var(--ease-out) both;
+}
+
+/* ============================================================
+   15. TOAST NOTIFICATIONS
+   ============================================================ */
+.toast {
+  animation: fadeLeft var(--duration-base) var(--ease-out) both;
+}
+
+.toast.is-removing {
+  animation: fadeOut var(--duration-base) var(--ease-in) both;
+}
+
+/* ============================================================
+   16. SEARCH OVERLAY
+   Search overlay uses CSS transitions (opacity + scale + backdrop-filter)
+   defined directly in components.css — no keyframe override needed here.
+   ============================================================ */
+
+
+/* ============================================================
+   17. CHART ANIMATIONS
+   ============================================================ */
+.chart-line {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawLine 1.5s var(--ease-out) forwards;
+  animation-delay: 0.3s;
+}
+
+/* ============================================================
+   18. CUSTOM CURSOR
+   ============================================================ */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  background: var(--color-accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+  transition: width 0.3s var(--ease-out), height 0.3s var(--ease-out), background-color 0.3s var(--ease-out);
+  display: none;
+}
+@media (pointer: fine) {
+  body:hover .custom-cursor {
+    display: block;
+  }
+}
+.custom-cursor.is-hovering {
+  width: 48px;
+  height: 48px;
+  background: rgba(196, 168, 130, 0.4);
+  mix-blend-mode: normal;
+}
+body {
+  /* hide default cursor on interactive elements if custom cursor is active */
+  cursor: default; 
+}
+a, button, input, select, textarea, [role="button"] {
+  cursor: pointer;
+}
+
+/* ============================================================
+   19. SCROLL PROGRESS
+   ============================================================ */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--color-accent);
+  z-index: 9999;
+  width: 0%;
+  transition: width 0.1s linear;
+  pointer-events: none;
+}
+
+/* ============================================================
+   20. PAGE TRANSITIONS
+   ============================================================ */
+.page-transition-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--color-canvas);
+  z-index: 999999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+}
+.page-transition-overlay.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}

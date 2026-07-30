@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Inventory — MAISON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <style>
+    body {
+      background: var(--color-canvas-subtle);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      min-height: 100vh;
+    }
+    
+    .admin-sidebar {
+      width: 260px;
+      background: var(--color-white);
+      border-right: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 10;
+    }
+    
+    .admin-logo {
+      padding: var(--space-6);
+      font-family: var(--font-serif);
+      font-size: var(--text-2xl);
+      border-bottom: 1px solid var(--color-border);
+      text-decoration: none;
+      color: var(--color-ink);
+    }
+    
+    .admin-nav {
+      flex: 1;
+      padding: var(--space-4) 0;
+      overflow-y: auto;
+    }
+    
+    .admin-nav-item {
+      display: block;
+      padding: var(--space-3) var(--space-6);
+      color: var(--color-ink-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all var(--duration-fast);
+      border-left: 3px solid transparent;
+    }
+    
+    .admin-nav-item:hover {
+      background: var(--color-canvas-subtle);
+      color: var(--color-ink);
+    }
+    
+    .admin-nav-item.active {
+      background: var(--color-canvas-muted);
+      color: var(--color-ink);
+      border-left-color: var(--color-ink);
+    }
+    
+    .admin-main {
+      flex: 1;
+      margin-left: 260px;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .admin-header {
+      background: var(--color-white);
+      border-bottom: 1px solid var(--color-border);
+      padding: var(--space-4) var(--space-8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    
+    .admin-content {
+      padding: var(--space-8);
+      flex: 1;
+    }
+    
+    @media (max-width: 767px) {
+      .admin-sidebar { display: none; }
+      .admin-main { margin-left: 0; }
+    }
+    
+    .admin-table-wrapper {
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    .admin-table th, .admin-table td {
+      padding: var(--space-4) var(--space-5);
+      text-align: left;
+      border-bottom: 1px solid var(--color-border);
+      font-size: var(--text-sm);
+    }
+    
+    .admin-table th {
+      color: var(--color-ink-secondary);
+      font-weight: 500;
+      background: var(--color-canvas-subtle);
+    }
+    
+    .admin-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .admin-table tbody tr:hover {
+      background: var(--color-canvas-subtle);
+    }
+    
+    .product-cell {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    
+    .product-cell-img {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      background: var(--color-canvas-muted);
+    }
+    
+    .product-cell-name {
+      font-weight: 500;
+      color: var(--color-ink);
+    }
+    
+    .product-cell-sku {
+      font-size: var(--text-xs);
+      color: var(--color-ink-tertiary);
+    }
+    
+    .inventory-input {
+      width: 80px;
+      padding: var(--space-2);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+
+<aside class="admin-sidebar">
+  <a href="index.html" class="admin-logo">MAISON<br><span style="font-size:12px;font-family:var(--font-sans);color:var(--color-ink-tertiary)">ADMIN PORTAL</span></a>
+  <nav class="admin-nav">
+    <a href="admin-dashboard.html" class="admin-nav-item">Dashboard</a>
+    <a href="admin-products.html" class="admin-nav-item">Products</a>
+    <a href="admin-categories.html" class="admin-nav-item">Categories</a>
+    <a href="admin-collections.html" class="admin-nav-item">Collections</a>
+    <a href="admin-inventory.html" class="admin-nav-item active">Inventory</a>
+  </nav>
+  <div style="padding: var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--text-xs); color: var(--color-ink-tertiary);">
+    Logged in as Admin
+  </div>
+</aside>
+
+<main class="admin-main">
+  <header class="admin-header">
+    <div style="font-size: var(--text-lg); font-weight: 600;">Inventory Management</div>
+    <div style="display: flex; align-items: center; gap: var(--space-4);">
+      <a href="index.html" class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: var(--text-xs);">View Store</a>
+      <div style="width: 32px; height: 32px; background: var(--color-ink); border-radius: 50%; color: var(--color-white); display: flex; align-items: center; justify-content: center; font-size: 12px;">A</div>
+    </div>
+  </header>
+  
+  <div class="admin-content fade-up">
+    <div class="admin-table-wrapper">
+      <div class="table-toolbar">
+        <div class="table-toolbar-left">
+          <input type="text" class="table-search-input" placeholder="Search by SKU or Name...">
+          <select class="input" style="padding: var(--space-2); width: auto;">
+            <option>All Locations</option>
+            <option>Main Warehouse</option>
+            <option>Retail Store</option>
+          </select>
+        </div>
+        <div class="table-toolbar-right">
+          <button class="btn btn-primary">Save Changes</button>
+        </div>
+      </div>
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Product Variant</th>
+            <th>Location</th>
+            <th>Available</th>
+            <th>Update Quantity</th>
+            <th>Status Indicator</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="product-cell">
+                <img src="https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=100&q=80" alt="Tailored Wool Coat" class="product-cell-img">
+                <div>
+                  <div class="product-cell-name">The Tailored Wool Coat (Size: M, Color: Camel)</div>
+                  <div class="product-cell-sku">SKU: W-COAT-01-M-CML</div>
+                </div>
+              </div>
+            </td>
+            <td>Main Warehouse</td>
+            <td style="font-weight: 500;">34</td>
+            <td><input type="number" class="inventory-input" value="34"></td>
+            <td>
+              <div class="inventory-bar">
+                <div class="inventory-fill full" style="width: 80%"></div>
+              </div>
+              <span class="inventory-badge in-stock" style="margin-top: 4px;">In Stock</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="product-cell">
+                <img src="https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=100&q=80" alt="Tailored Wool Coat" class="product-cell-img">
+                <div>
+                  <div class="product-cell-name">The Tailored Wool Coat (Size: S, Color: Camel)</div>
+                  <div class="product-cell-sku">SKU: W-COAT-01-S-CML</div>
+                </div>
+              </div>
+            </td>
+            <td>Main Warehouse</td>
+            <td style="font-weight: 500; color: var(--color-warning);">5</td>
+            <td><input type="number" class="inventory-input" value="5"></td>
+            <td>
+              <div class="inventory-bar">
+                <div class="inventory-fill medium" style="width: 15%"></div>
+              </div>
+              <span class="inventory-badge low-stock" style="margin-top: 4px;">Low Stock</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="product-cell">
+                <div class="product-cell-img" style="background:var(--color-canvas-muted)"></div>
+                <div>
+                  <div class="product-cell-name">Cashmere Turtleneck (Size: L, Color: Navy)</div>
+                  <div class="product-cell-sku">SKU: M-KNT-05-L-NVY</div>
+                </div>
+              </div>
+            </td>
+            <td>Retail Store</td>
+            <td style="font-weight: 500; color: var(--color-error);">0</td>
+            <td><input type="number" class="inventory-input" value="0"></td>
+            <td>
+              <div class="inventory-bar">
+                <div class="inventory-fill low" style="width: 0%"></div>
+              </div>
+              <span class="inventory-badge out-stock" style="margin-top: 4px;">Out of Stock</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="product-cell">
+                <img src="https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?w=100&q=80" alt="Silk Camisole" class="product-cell-img">
+                <div>
+                  <div class="product-cell-name">Silk Blend Camisole (Size: XS, Color: Ivory)</div>
+                  <div class="product-cell-sku">SKU: W-TOP-14-XS-IVY</div>
+                </div>
+              </div>
+            </td>
+            <td>Main Warehouse</td>
+            <td style="font-weight: 500;">112</td>
+            <td><input type="number" class="inventory-input" value="112"></td>
+            <td>
+              <div class="inventory-bar">
+                <div class="inventory-fill full" style="width: 100%"></div>
+              </div>
+              <span class="inventory-badge in-stock" style="margin-top: 4px;">In Stock</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+</body>
+</html>

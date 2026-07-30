@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MAISON Lookbook — Explore our editorial photography shoots. Style stories told through light, fabric, and form.">
+  <title>Lookbook — MAISON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    /* ---- Hero ---- */
+    .lookbook-hero {
+      height: 100vh;
+      min-height: 600px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .lookbook-hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .lookbook-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15,14,12,0.45);
+    }
+    .lookbook-hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: var(--color-white);
+      padding: var(--space-8);
+    }
+
+    /* ---- Lookbook Chapters ---- */
+    .chapter-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-6);
+      padding: var(--space-12) 0 var(--space-8);
+    }
+    .chapter-number {
+      font-family: var(--font-mono);
+      font-size: var(--text-5xl);
+      font-weight: var(--weight-light);
+      color: var(--color-border);
+      line-height: 1;
+    }
+    .chapter-divider { flex: 1; height: 1px; background: var(--color-border); }
+
+    /* ---- Editorial Story Grids ---- */
+    /* Story 1: Full + side stack */
+    .story-grid-1 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 580px 320px;
+      gap: var(--space-3);
+    }
+    .story-grid-1 .cell-full { grid-row: 1 / 3; }
+    @media (max-width: 767px) {
+      .story-grid-1 { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .story-grid-1 .cell-full { grid-row: auto; height: 420px; }
+      .story-grid-1 .cell-sub { height: 280px; }
+    }
+
+    /* Story 2: Three across */
+    .story-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+    }
+    @media (max-width: 767px) { .story-grid-2 { grid-template-columns: 1fr; } }
+
+    /* Story 3: Wide + tall */
+    .story-grid-3 {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: 480px 480px;
+      gap: var(--space-3);
+    }
+    .story-grid-3 .cell-tall { grid-row: 1 / 3; }
+    @media (max-width: 767px) {
+      .story-grid-3 { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .story-grid-3 .cell-tall { grid-row: auto; height: 380px; }
+    }
+
+    /* Story 4: Masonry-style 4 */
+    .story-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-3);
+    }
+    @media (max-width: 1023px) { .story-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px)  { .story-grid-4 { grid-template-columns: 1fr 1fr; } }
+
+    /* Generic editorial image cell */
+    .editorial-cell {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: var(--color-canvas-subtle);
+      cursor: pointer;
+    }
+    .editorial-cell-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform var(--duration-slower) var(--ease-out);
+    }
+    .editorial-cell:hover .editorial-cell-img { transform: scale(1.05); }
+
+    .editorial-cell-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,14,12,0.6) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity var(--duration-base);
+    }
+    .editorial-cell:hover .editorial-cell-overlay { opacity: 1; }
+
+    .editorial-cell-shop {
+      position: absolute;
+      bottom: var(--space-4); left: var(--space-4);
+      display: flex; flex-direction: column; gap: var(--space-1);
+      transform: translateY(8px);
+      opacity: 0;
+      transition: all var(--duration-base) var(--ease-out);
+    }
+    .editorial-cell:hover .editorial-cell-shop { transform: translateY(0); opacity: 1; }
+    .editorial-shop-tag {
+      display: inline-flex; align-items: center; gap: var(--space-2);
+      background: rgba(250,249,246,0.92);
+      backdrop-filter: blur(4px);
+      color: var(--color-ink);
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-medium);
+      width: fit-content;
+      text-decoration: none;
+      transition: background var(--duration-fast);
+    }
+    .editorial-shop-tag:hover { background: var(--color-white); }
+
+    /* ---- Story text block ---- */
+    .story-text {
+      max-width: 560px;
+      padding: var(--space-10) 0;
+    }
+    .story-label {
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-ink-tertiary);
+      margin-bottom: var(--space-4);
+    }
+    .story-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3vw, 3rem);
+      font-weight: var(--weight-light);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: var(--space-4);
+    }
+    .story-body {
+      font-size: var(--text-sm);
+      color: var(--color-ink-secondary);
+      line-height: var(--leading-relaxed);
+      margin-bottom: var(--space-6);
+    }
+
+    /* ---- Lookbook Filter Tabs ---- */
+    .lookbook-tabs {
+      display: flex;
+      gap: var(--space-1);
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: var(--space-10);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .lookbook-tabs::-webkit-scrollbar { display: none; }
+    .lookbook-tab {
+      padding: var(--space-3) var(--space-5);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+      color: var(--color-ink-tertiary);
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all var(--duration-fast);
+    }
+    .lookbook-tab:hover { color: var(--color-ink); }
+    .lookbook-tab.active { color: var(--color-ink); border-bottom-color: var(--color-ink); }
+
+    /* ---- Cart shared ---- */
+    .cart-item { display:flex; gap:var(--space-4); padding:var(--space-4) 0; border-bottom:1px solid var(--color-border); position:relative; }
+    .cart-item-image { width:72px; height:90px; border-radius:var(--radius-sm); overflow:hidden; flex-shrink:0; background:var(--color-canvas-subtle); }
+    .cart-item-image img { width:100%; height:100%; object-fit:cover; }
+    .cart-item-details { flex:1; min-width:0; }
+    .cart-item-name { font-size:var(--text-sm); font-weight:var(--weight-medium); margin-bottom:var(--space-1); }
+    .cart-item-meta { margin-bottom:var(--space-3); }
+    .cart-item-footer { display:flex; align-items:center; justify-content:space-between; }
+    .cart-item-price { font-family:var(--font-mono); font-size:var(--text-sm); font-weight:var(--weight-semibold); }
+    .cart-item-remove { position:absolute; top:var(--space-4); right:0; width:24px; height:24px; display:flex; align-items:center; justify-content:center; color:var(--color-ink-tertiary); border-radius:var(--radius-sm); transition:all var(--duration-fast); }
+    .cart-item-remove:hover { color:var(--color-error); background:var(--color-error-bg); }
+  </style>
+</head>
+<body>
+
+<!-- Announcement bar -->
+<div id="announcement-bar" class="announcement-bar">
+  <span>✦ Free shipping on orders above ₹2,999 · Use <strong>MAISON10</strong> for 10% off</span>
+  <button id="announcement-close" class="announcement-close" aria-label="Close"><svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button>
+</div>
+
+<!-- Transparent nav on lookbook hero -->
+<nav id="main-nav" class="nav nav-transparent">
+  <div class="container-wide nav-inner">
+    <button id="nav-mobile-btn" class="nav-mobile-btn nav-action-btn" aria-label="Menu"><svg width="22" height="22" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a href="index.html" class="nav-logo">MAISON</a>
+    <div class="nav-links">
+      <a href="shop.html" class="nav-link underline-grow">Shop</a>
+      <a href="collections.html" class="nav-link underline-grow">Collections</a>
+      <a href="lookbook.html" class="nav-link underline-grow active">Lookbook</a>
+      <a href="brand-story.html" class="nav-link underline-grow">Our Story</a>
+    </div>
+    <div class="nav-actions">
+      <button class="nav-action-btn" data-open-search aria-label="Search"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg></button>
+      <a href="wishlist.html" class="nav-action-btn" aria-label="Wishlist"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></a>
+      <a href="account/login.html" class="nav-action-btn" aria-label="Account"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/></svg></a>
+      <button class="nav-action-btn" data-open-cart aria-label="Cart"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg><span class="nav-badge" data-cart-count style="display:none">0</span></button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-nav-overlay" class="mobile-nav-overlay"></div>
+<div id="mobile-nav-drawer" class="mobile-nav-drawer">
+  <div class="mobile-nav-header"><span class="nav-logo" style="font-size:1.4rem">MAISON</span><button id="mobile-nav-close" class="nav-action-btn" aria-label="Close"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <nav class="mobile-nav-links">
+    <a href="index.html" class="mobile-nav-link">Home <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+    <a href="shop.html" class="mobile-nav-link">Shop <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+    <a href="collections.html" class="mobile-nav-link">Collections <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+    <a href="lookbook.html" class="mobile-nav-link">Lookbook <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M9 18l6-6-6-6"/></svg></a>
+  </nav>
+</div>
+
+<div id="search-overlay" class="search-overlay">
+  <div class="search-panel"><div class="container"><div class="search-input-wrap"><svg width="24" height="24" fill="none" viewBox="0 0 24 24" style="color:var(--color-ink-tertiary);flex-shrink:0"><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg><input id="search-input-main" class="search-input-main" type="search" placeholder="Search for pieces…" autocomplete="off"><button id="search-overlay-close" class="btn btn-ghost btn-sm">ESC</button></div><div id="search-results"></div></div></div>
+</div>
+
+<div id="cart-drawer-overlay" class="drawer-overlay"></div>
+<div id="cart-drawer" class="drawer">
+  <div class="drawer-header"><div><h2 style="font-family:var(--font-display);font-size:var(--text-xl)">Your Cart</h2></div><button id="cart-drawer-close" class="modal-close"><svg width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M18 6L6 18M6 6l12 12"/></svg></button></div>
+  <div id="cart-drawer-body" class="drawer-body" style="padding-top:0"></div>
+  <div id="cart-drawer-footer" class="drawer-footer" style="display:none"><div style="display:flex;justify-content:space-between;margin-bottom:var(--space-4)"><span class="text-sm font-medium">Subtotal</span><span id="cart-drawer-total" style="font-family:var(--font-mono);font-weight:600">₹0</span></div><a href="checkout.html" class="btn btn-primary btn-full btn-lg">Checkout</a><a href="cart.html" class="btn btn-secondary btn-full" style="margin-top:var(--space-2)">View Cart</a></div>
+</div>
+
+<!-- ============================================================
+     HERO — Full viewport
+     ============================================================ -->
+<section class="lookbook-hero" aria-label="Lookbook hero">
+  <img class="lookbook-hero-bg" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1920&q=85" alt="MAISON Lookbook — Summer '24" loading="eager" fetchpriority="high">
+  <div class="lookbook-hero-overlay"></div>
+  <div class="lookbook-hero-content anim-fade-up">
+    <div style="width:1px;height:60px;background:rgba(250,249,246,0.4);margin:0 auto var(--space-6)"></div>
+    <div style="font-size:var(--text-2xs);letter-spacing:var(--tracking-widest);text-transform:uppercase;opacity:0.55;margin-bottom:var(--space-4)">Volume 08 · Summer 2024</div>
+    <h1 style="font-family:var(--font-display);font-size:clamp(3rem,8vw,7rem);font-weight:var(--weight-light);line-height:1;letter-spacing:-0.02em;margin-bottom:var(--space-6)">
+      Light<br>& Form
+    </h1>
+    <p style="font-size:var(--text-base);opacity:0.65;max-width:36ch;margin:0 auto var(--space-8);line-height:var(--leading-relaxed)">
+      An exploration of negative space, natural texture, and the ease of summer dressing.
+    </p>
+    <div style="display:flex;align-items:center;gap:var(--space-4);justify-content:center;flex-wrap:wrap">
+      <a href="#chapter-1" class="btn btn-white btn-lg">View Lookbook</a>
+      <a href="shop.html?col=summer-24" class="btn btn-white-outline btn-lg">Shop the Edit</a>
+    </div>
+  </div>
+  <!-- Scroll cue -->
+  <div style="position:absolute;bottom:var(--space-8);left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:var(--space-2);color:rgba(250,249,246,0.4)">
+    <span style="font-size:var(--text-2xs);letter-spacing:var(--tracking-widest);text-transform:uppercase">Scroll</span>
+    <div class="scroll-indicator-line" style="width:1px;height:40px;background:linear-gradient(to bottom,rgba(250,249,246,0.4),transparent)"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LOOKBOOK TABS
+     ============================================================ -->
+<div style="background:var(--color-canvas);border-bottom:1px solid var(--color-border)">
+  <div class="container-wide">
+    <div class="lookbook-tabs" role="tablist">
+      <button class="lookbook-tab active" role="tab" aria-selected="true" data-vol="08">Vol. 08 — Summer '24</button>
+      <button class="lookbook-tab" role="tab" data-vol="07">Vol. 07 — AW '23</button>
+      <button class="lookbook-tab" role="tab" data-vol="06">Vol. 06 — Resort '23</button>
+      <button class="lookbook-tab" role="tab" data-vol="05">Vol. 05 — SS '23</button>
+      <button class="lookbook-tab" role="tab" data-vol="archive">Archive</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     CHAPTER 1 — Opening editorial
+     ============================================================ -->
+<article id="chapter-1" class="container-wide">
+  <div class="chapter-header reveal">
+    <span class="chapter-number">01</span>
+    <div class="chapter-divider"></div>
+    <span style="font-size:var(--text-xs);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--color-ink-tertiary);white-space:nowrap">Morning Light</span>
+  </div>
+
+  <div class="story-grid-1">
+    <!-- Main large image -->
+    <div class="editorial-cell cell-full reveal" style="min-height:580px">
+      <img class="editorial-cell-img" src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=900&q=85" alt="Model in linen shirt at sunrise" loading="lazy">
+      <div class="editorial-cell-overlay"></div>
+      <div class="editorial-cell-shop">
+        <a href="product.html?id=p1" class="editorial-shop-tag">
+          <svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg>
+          Relaxed Linen Shirt — ₹3,499
+        </a>
+        <a href="product.html?id=b2" class="editorial-shop-tag">
+          <svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg>
+          Slim Fit Chinos — ₹3,799
+        </a>
+      </div>
+    </div>
+    <!-- Side images -->
+    <div class="editorial-cell cell-sub reveal delay-100" style="min-height:200px">
+      <img class="editorial-cell-img" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&q=80" alt="Silk Midi Dress detail" loading="lazy">
+      <div class="editorial-cell-overlay"></div>
+      <div class="editorial-cell-shop">
+        <a href="product.html?id=p2" class="editorial-shop-tag"><svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg> Silk Midi Dress — ₹7,999</a>
+      </div>
+    </div>
+    <div class="editorial-cell cell-sub reveal delay-200" style="min-height:200px">
+      <img class="editorial-cell-img" src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=600&q=80" alt="Wide-Leg Trousers close up" loading="lazy">
+      <div class="editorial-cell-overlay"></div>
+      <div class="editorial-cell-shop">
+        <a href="product.html?id=p3" class="editorial-shop-tag"><svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg> Wide-Leg Trouser — ₹4,999</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-text reveal">
+    <div class="story-label">Chapter 01 · Morning Light</div>
+    <h2 class="story-headline">Where the day begins — quietly, intentionally.</h2>
+    <p class="story-body">We started with the first hour of sunlight filtering through linen curtains. A palette of sand, mist, and warm ivory. Pieces that feel effortless to put on and hard to take off.</p>
+    <a href="shop.html?col=summer-24&look=morning" class="btn btn-secondary btn-sm">Shop This Look</a>
+  </div>
+</article>
+
+<!-- ============================================================
+     CHAPTER 2 — Midday
+     ============================================================ -->
+<article class="container-wide" style="border-top:1px solid var(--color-border)">
+  <div class="chapter-header reveal">
+    <span class="chapter-number">02</span>
+    <div class="chapter-divider"></div>
+    <span style="font-size:var(--text-xs);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--color-ink-tertiary);white-space:nowrap">Midday Ease</span>
+  </div>
+
+  <div class="story-grid-2">
+    <div class="editorial-cell reveal" style="aspect-ratio:3/4">
+      <img class="editorial-cell-img" src="https://images.unsplash.com/photo-1617952739569-8dfb5b240234?w=600&q=80" alt="Co-ord Set editorial" loading="lazy">
+      <div class="editorial-cell-overlay"></div>
+      <div class="editorial-cell-shop">
+        <a href="product.html?id=b1" class="editorial-shop-tag"><svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg> Classic Linen Co-ord — ₹6,499</a>
+      </div>
+    </div>
+    <div class="editorial-cell reveal delay-100" style="aspect-ratio:3/4">
+      <img class="editorial-cell-img" src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=600&q=80" alt="Structured Blazer editorial" loading="lazy">
+      <div class="editorial-cell-overlay"></div>
+      <div class="editorial-cell-shop">
+        <a href="product.html?id=p4" class="editorial-shop-tag"><svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg> Structured Blazer — ₹8,799</a>
+      </div>
+    </div>
+    <div class="editorial-cell reveal delay-200" style="aspect-ratio:3/4">
+      <img class="editorial-cell-img" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600&q=80" alt="Wrap Maxi Dress editorial" loading="lazy">
+      <div class="editorial-cell-overlay"></div>
+      <div class="editorial-cell-shop">
+        <a href="product.html?id=b4" class="editorial-shop-tag"><svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg> Wrap Maxi Dress — ₹8,499</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="story-text reveal" style="max-width:500px;text-align:right;margin-left:auto">
+    <div class="story-label">Chapter 02 · Midday Ease</div>
+    <h2 class="story-headline">From errands to impromptu lunches, dressed for both.</h2>
+    <p class="story-body">The midday edit. Pieces that move from context to context without missing a beat — styled up or down with the same innate ease.</p>
+    <a href="shop.html?col=summer-24&look=midday" class="btn btn-secondary btn-sm">Shop This Look</a>
+  </div>
+</article>
+
+<!-- ============================================================
+     CHAPTER 3 — Golden Hour
+     ============================================================ -->
+<article style="background:var(--color-canvas-subtle);padding:var(--space-2) 0" class="border-top">
+  <div class="container-wide">
+    <div class="chapter-header reveal">
+      <span class="chapter-number">03</span>
+      <div class="chapter-divider"></div>
+      <span style="font-size:var(--text-xs);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--color-ink-tertiary);white-space:nowrap">Golden Hour</span>
+    </div>
+
+    <div class="story-grid-3">
+      <div class="editorial-cell cell-tall reveal" style="min-height:480px">
+        <img class="editorial-cell-img" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&q=85" alt="Golden hour editorial — flowing dress" loading="lazy">
+        <div class="editorial-cell-overlay"></div>
+      </div>
+      <div class="editorial-cell reveal delay-100" style="min-height:480px">
+        <img class="editorial-cell-img" src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=600&q=80" alt="Model at golden hour" loading="lazy">
+        <div class="editorial-cell-overlay"></div>
+        <div class="editorial-cell-shop">
+          <a href="product.html?id=p2" class="editorial-shop-tag"><svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg> Silk Midi Dress — ₹7,999</a>
+        </div>
+      </div>
+      <div class="editorial-cell reveal delay-200" style="min-height:480px">
+        <img class="editorial-cell-img" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600&q=80" alt="Editorial portrait at sunset" loading="lazy">
+        <div class="editorial-cell-overlay"></div>
+        <div class="editorial-cell-shop">
+          <a href="product.html?id=b4" class="editorial-shop-tag"><svg width="12" height="12" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg> Wrap Maxi — ₹8,499</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-text reveal">
+      <div class="story-label">Chapter 03 · Golden Hour</div>
+      <h2 class="story-headline">When the light turns soft and the evening is everything.</h2>
+      <p class="story-body">The magic hour calls for silk and movement. Pieces that catch the light differently at every angle, designed to be remembered.</p>
+      <a href="shop.html?col=summer-24&look=evening" class="btn btn-secondary btn-sm">Shop This Look</a>
+    </div>
+  </div>
+</article>
+
+<!-- ============================================================
+     CHAPTER 4 — Detail Study
+     ============================================================ -->
+<article class="container-wide" style="border-top:1px solid var(--color-border)">
+  <div class="chapter-header reveal">
+    <span class="chapter-number">04</span>
+    <div class="chapter-divider"></div>
+    <span style="font-size:var(--text-xs);letter-spacing:var(--tracking-widest);text-transform:uppercase;color:var(--color-ink-tertiary);white-space:nowrap">The Details</span>
+  </div>
+  <p class="text-secondary reveal" style="max-width:48ch;margin-bottom:var(--space-8);font-size:var(--text-sm);line-height:var(--leading-relaxed)">A closer look at what makes each piece worth wearing: seams, buttons, weaves, and the quiet confidence of a well-chosen fabric.</p>
+  <div class="story-grid-4">
+    <div class="editorial-cell reveal" style="aspect-ratio:3/4">
+      <img class="editorial-cell-img" src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&q=75" alt="Fabric detail — linen weave" loading="lazy">
+    </div>
+    <div class="editorial-cell reveal delay-100" style="aspect-ratio:3/4;margin-top:var(--space-8)">
+      <img class="editorial-cell-img" src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=400&q=75" alt="Knitwear texture detail" loading="lazy">
+    </div>
+    <div class="editorial-cell reveal delay-200" style="aspect-ratio:3/4">
+      <img class="editorial-cell-img" src="https://images.unsplash.com/photo-1612336307429-8a898d10e223?w=400&q=75" alt="Cotton tee detail" loading="lazy">
+    </div>
+    <div class="editorial-cell reveal delay-300" style="aspect-ratio:3/4;margin-top:var(--space-8)">
+      <img class="editorial-cell-img" src="https://images.unsplash.com/photo-1594938298603-c8148e4c6a5f?w=400&q=75" alt="Shirt collar and button detail" loading="lazy">
+    </div>
+  </div>
+</article>
+
+<!-- ============================================================
+     SHOP THE LOOKBOOK CTA
+     ============================================================ -->
+<section style="background:var(--color-ink);padding:var(--space-24) 0;text-align:center" aria-label="Shop the lookbook">
+  <div class="container-narrow">
+    <div class="reveal">
+      <div class="section-eyebrow" style="color:var(--color-accent);margin-bottom:var(--space-3)">Summer '24</div>
+      <h2 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:var(--weight-light);color:var(--color-canvas);line-height:1.1;margin-bottom:var(--space-5)">
+        Every piece from this lookbook, now in your wardrobe.
+      </h2>
+      <p style="font-size:var(--text-sm);color:rgba(250,249,246,0.5);margin-bottom:var(--space-8);max-width:42ch;margin-left:auto;margin-right:auto">
+        Shop all 32 pieces from our Summer '24 collection. Free delivery above ₹2,999.
+      </p>
+      <div style="display:flex;gap:var(--space-3);justify-content:center;flex-wrap:wrap">
+        <a href="shop.html?col=summer-24" class="btn btn-white btn-lg">Shop the Full Collection</a>
+        <a href="collections.html" class="btn btn-white-outline btn-lg">All Collections</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container-wide">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">MAISON</div>
+        <p class="footer-tagline">Premium clothing crafted with intention.</p>
+        <div class="footer-social"><a href="#" class="footer-social-link" aria-label="Instagram"><svg width="16" height="16" fill="none" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a></div>
+      </div>
+      <div><h3 class="footer-col-title">Shop</h3><ul class="footer-links"><li><a href="shop.html" class="footer-link">New Arrivals</a></li><li><a href="shop.html?cat=women" class="footer-link">Women</a></li><li><a href="shop.html?cat=men" class="footer-link">Men</a></li><li><a href="collections.html" class="footer-link">Collections</a></li></ul></div>
+      <div><h3 class="footer-col-title">Help</h3><ul class="footer-links"><li><a href="faq.html" class="footer-link">FAQ</a></li><li><a href="contact.html" class="footer-link">Contact Us</a></li><li><a href="faq.html#shipping" class="footer-link">Shipping</a></li></ul></div>
+      <div><h3 class="footer-col-title">Brand</h3><ul class="footer-links"><li><a href="brand-story.html" class="footer-link">Our Story</a></li><li><a href="sustainability.html" class="footer-link">Sustainability</a></li><li><a href="lookbook.html" class="footer-link">Lookbook</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copyright">© 2024 MAISON. All rights reserved.</p><div class="footer-legal"><a href="#" class="footer-legal-link">Privacy Policy</a><a href="#" class="footer-legal-link">Terms</a></div></div>
+  </div>
+</footer>
+
+<button id="back-to-top" style="position:fixed;bottom:var(--space-6);right:var(--space-6);width:44px;height:44px;background:var(--color-ink);color:var(--color-canvas);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:all var(--duration-base);z-index:var(--z-raised)" aria-label="Back to top">
+  <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+<script src="js/main.js"></script>
+<script>
+// Lookbook tab switching (visual only)
+document.querySelectorAll('.lookbook-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.lookbook-tab').forEach(t => {
+      t.classList.remove('active');
+      t.setAttribute('aria-selected', 'false');
+    });
+    tab.classList.add('active');
+    tab.setAttribute('aria-selected', 'true');
+  });
+});
+</script>
+</body>
+</html>
