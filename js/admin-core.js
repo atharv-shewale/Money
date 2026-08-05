@@ -13,17 +13,43 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /**
- * Mobile Sidebar Toggle
+ * Mobile Sidebar Toggle & Backdrop Overlay
  */
 function initSidebar() {
   const sidebar = document.querySelector('.admin-sidebar');
   const toggleBtn = document.querySelector('#admin-sidebar-toggle');
-  
-  if (toggleBtn && sidebar) {
-    toggleBtn.addEventListener('click', () => {
-      sidebar.classList.toggle('open');
+  if (!sidebar) return;
+
+  // Auto-inject backdrop if missing
+  let backdrop = document.querySelector('.admin-sidebar-backdrop');
+  if (!backdrop) {
+    backdrop = document.createElement('div');
+    backdrop.className = 'admin-sidebar-backdrop';
+    document.body.appendChild(backdrop);
+  }
+
+  const toggleSidebar = (show) => {
+    const shouldOpen = show !== undefined ? show : !sidebar.classList.contains('open');
+    sidebar.classList.toggle('open', shouldOpen);
+    backdrop.classList.toggle('open', shouldOpen);
+    document.body.style.overflow = shouldOpen && window.innerWidth < 768 ? 'hidden' : '';
+  };
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleSidebar();
     });
   }
+
+  backdrop.addEventListener('click', () => toggleSidebar(false));
+
+  // Close sidebar on mobile item click
+  sidebar.querySelectorAll('.admin-nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      if (window.innerWidth < 768) toggleSidebar(false);
+    });
+  });
 }
 
 /**

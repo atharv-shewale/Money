@@ -159,15 +159,37 @@ const Toast = {
    ============================================================ */
 const Nav = {
   nav: null,
+  header: null,
   lastScrollY: 0,
+  ticking: false,
+
   init() {
     this.nav = $('#main-nav');
-    if (!this.nav) return;
+    this.header = $('.site-header') || (this.nav ? this.nav.closest('header') : null);
+    if (!this.nav && !this.header) return;
 
-    this.isLightNav = this.nav.classList.contains('nav-light-theme');
+    if (this.nav) {
+      this.isLightNav = this.nav.classList.contains('nav-light-theme');
+    }
 
-    // Scroll behavior
-    window.addEventListener('scroll', () => this.onScroll(), { passive: true });
+    // Insert scroll progress track on sticky header if not present
+    if (this.header && !document.getElementById('pill-scroll-progress')) {
+      const progressBar = document.createElement('div');
+      progressBar.id = 'pill-scroll-progress';
+      progressBar.className = 'pill-scroll-progress';
+      this.header.appendChild(progressBar);
+    }
+
+    // Scroll behavior with RAF for 60fps/120fps hardware smooth performance
+    window.addEventListener('scroll', () => {
+      if (!this.ticking) {
+        window.requestAnimationFrame(() => {
+          this.onScroll();
+          this.ticking = false;
+        });
+        this.ticking = true;
+      }
+    }, { passive: true });
 
     // Mobile drawer
     const mobileBtn = $('#nav-mobile-btn');
@@ -198,27 +220,45 @@ const Nav = {
       annBar?.remove();
       document.documentElement.style.setProperty('--announcement-height', '0px');
     });
+
+    // Run once on init
+    this.onScroll();
   },
+
   onScroll() {
-    const y = window.scrollY;
-    if (!this.nav) return;
-    
-    // Original is-scrolled logic
-    this.nav.classList.toggle('is-scrolled', y > 20);
-    
-    // Sticky/Floating header logic
-    const header = this.nav.closest('header') || this.nav;
-    if (y > 100) {
-      header.classList.add('is-sticky');
-    } else {
-      header.classList.remove('is-sticky');
+    const y = Math.max(0, window.scrollY || window.pageYOffset);
+    const header = this.header || (this.nav ? (this.nav.closest('header') || this.nav) : null);
+    const stickyNav = $('#sticky-nav-compact');
+
+    if (this.nav) {
+      this.nav.classList.toggle('is-scrolled', y > 20);
     }
-    
+
+    // Floating Pill: Sticky floating state at >40px, Compact Shrink morph at >90px
+    if (header) {
+      header.classList.toggle('is-sticky', y > 40);
+      header.classList.toggle('is-compact', y > 90);
+    }
+
+    if (stickyNav) {
+      stickyNav.classList.toggle('is-compact', y > 160);
+    }
+
+    // Floating Pill Scroll Progress Bar
+    const scrollMax = document.documentElement.scrollHeight - window.innerHeight;
+    if (scrollMax > 0) {
+      const progressPercent = Math.min(100, Math.max(0, (y / scrollMax) * 100));
+      const pillProgress = $('#pill-scroll-progress');
+      if (pillProgress) pillProgress.style.width = progressPercent + '%';
+    }
+
     // Toggle light theme back to dark on scroll if it started light
-    if (this.isLightNav) {
+    if (this.isLightNav && this.nav) {
       if (y > 50) this.nav.classList.remove('nav-light-theme');
       else this.nav.classList.add('nav-light-theme');
     }
+
+    this.lastScrollY = y;
   }
 };
 

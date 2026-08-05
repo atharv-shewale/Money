@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    MAISON â€” Component Library
    All reusable UI components
    ============================================================ */
@@ -2811,34 +2811,75 @@
 }
 
 /* ============================================================
-   31. STICKY / FLOATING HEADER
+   31. STICKY / FLOATING HEADER & COMPACT SHRINK PILL
    ============================================================ */
 .site-header {
-  transition: transform var(--duration-base) var(--ease-out),
-              background var(--duration-base) var(--ease-out),
-              box-shadow var(--duration-base) var(--ease-out),
-              padding var(--duration-base) var(--ease-out),
-              border-radius var(--duration-base) var(--ease-out);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              max-width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.3s ease,
+              box-shadow 0.3s ease,
+              padding 0.3s ease,
+              border-radius 0.3s ease,
+              border-color 0.3s ease;
   width: 100%;
   z-index: var(--z-sticky);
-  position: relative; /* Default state */
+  position: relative;
   background: var(--color-canvas);
+  overflow: hidden;
 }
 
 .site-header.is-sticky {
   position: fixed;
-  top: var(--space-4);
+  top: var(--space-3);
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) translateY(0);
   width: calc(100% - var(--space-8));
   max-width: 1400px;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  box-shadow: var(--shadow-lg);
-  border-radius: var(--radius-xl);
+  background: rgba(250, 249, 246, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(196, 168, 130, 0.25);
+  border-radius: 999px;
   padding: var(--space-2) var(--space-6);
-  border: 1px solid rgba(226, 222, 214, 0.4);
+  border: 1px solid rgba(226, 222, 214, 0.6);
+  pointer-events: auto;
+}
+
+/* Compact Shrink Scroll Effect */
+.site-header.is-sticky.is-compact {
+  max-width: 1180px;
+  padding: var(--space-1) var(--space-5);
+  background: rgba(250, 249, 246, 0.95);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.16), 0 0 18px rgba(196, 168, 130, 0.35);
+  border-color: rgba(196, 168, 130, 0.5);
+}
+
+.site-header.is-sticky.is-compact .nav-logo {
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  letter-spacing: 0.18em;
+  transition: font-size 0.3s ease, letter-spacing 0.3s ease;
+}
+
+.site-header.is-sticky.is-compact .nav-link {
+  font-size: 11px;
+  padding: 0 var(--space-1);
+}
+
+/* Scroll Effect 4: Scroll Progress Indicator Line on Floating Pill */
+.pill-scroll-progress {
+  position: absolute;
+  bottom: 0;
+  left: 24px;
+  right: 24px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-accent), #d4af37);
+  border-radius: 999px;
+  width: 0%;
+  transition: width 0.1s linear;
+  pointer-events: none;
+  opacity: 0.85;
 }
 
 @media (max-width: 767px) {
@@ -2846,6 +2887,10 @@
     top: var(--space-2);
     width: calc(100% - var(--space-4));
     padding: var(--space-2) var(--space-4);
+  }
+  .pill-scroll-progress {
+    left: 16px;
+    right: 16px;
   }
 }
 
@@ -3095,26 +3140,59 @@
 .editorial-nav-icon:hover { color: var(--color-white); }
 
 /* ---- Compact Sticky Nav ---- */
-.sticky-nav-compact { position: absolute;
-  top: -80px; /* hidden by default */
+.sticky-nav-compact {
+  position: fixed;
+  top: var(--space-3);
   left: 50%;
-  transform: translateX(-50%);
+  transform: translateX(-50%) translateY(-140%);
   width: calc(100% - var(--space-8));
   max-width: 1400px;
   height: 56px;
-  background: rgba(250,249,246,0.96);
+  background: rgba(250, 249, 246, 0.88);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-radius: 999px;
-  border: 1px solid rgba(226,222,214,0.5);
-  box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+  border: 1px solid rgba(226, 222, 214, 0.6);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(196, 168, 130, 0.25);
   z-index: calc(var(--z-sticky) + 5);
-  transition: top 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              max-width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s ease,
+              background 0.3s ease,
+              height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              padding 0.3s ease;
   padding: 0 var(--space-6);
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
 }
+
 .sticky-nav-compact.is-visible {
-  top: var(--space-3);
-  box-shadow: 0 16px 48px rgba(0,0,0,0.14);
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Compact Shrink Scroll Effect */
+.sticky-nav-compact.is-compact {
+  height: 44px;
+  max-width: 1180px;
+  padding: 0 var(--space-5);
+  background: rgba(250, 249, 246, 0.95);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.16), 0 0 18px rgba(196, 168, 130, 0.35);
+  border-color: rgba(196, 168, 130, 0.5);
+}
+
+.sticky-nav-compact.is-compact .sticky-nav-logo {
+  font-size: 1.15rem;
+  letter-spacing: 0.18em;
+  transition: font-size 0.3s ease;
+}
+
+.sticky-nav-compact.is-compact .sticky-nav-link {
+  font-size: 11px;
 }
 
 .sticky-nav-logo {

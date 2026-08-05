@@ -1056,34 +1056,31 @@ document.getElementById('offer-ticker-close')?.addEventListener('click', () => {
   const editorialHeader = document.getElementById('site-header-editorial');
   if (!stickyNav) return;
 
-  // Use absolute positioning driven by JS (workaround for body transform breaking fixed)
-  stickyNav.style.position = 'absolute';
-  stickyNav.style.top = '-80px';
-
   let isVisible = false;
 
   function onScroll() {
-    const scrollY = window.scrollY || window.pageYOffset;
+    const scrollY = Math.max(0, window.scrollY || window.pageYOffset);
     const headerHeight = editorialHeader ? editorialHeader.offsetHeight : 180;
     const shouldShow = scrollY > headerHeight - 20;
 
-    if (shouldShow !== isVisible) {
-      isVisible = shouldShow;
-      stickyNav.style.transition = 'top 0.4s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.4s ease';
-    }
-
     if (shouldShow) {
-      // Position at top of current scroll + offset
-      stickyNav.style.top = (scrollY + 12) + 'px';
-      stickyNav.classList.add('is-visible');
+      if (!isVisible) {
+        isVisible = true;
+        stickyNav.classList.add('is-visible');
+      }
+      // Compact shrink as scroll deepens
+      stickyNav.classList.toggle('is-compact', scrollY > headerHeight + 80);
     } else {
-      stickyNav.style.top = (scrollY - 80) + 'px';
-      stickyNav.classList.remove('is-visible');
+      if (isVisible) {
+        isVisible = false;
+        stickyNav.classList.remove('is-visible');
+        stickyNav.classList.remove('is-compact');
+      }
     }
   }
 
   window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll(); // run once on load
+  onScroll();
 
   /* Connect sticky mobile hamburger to the same drawer */
   document.getElementById('nav-mobile-btn-sticky')?.addEventListener('click', () => {
